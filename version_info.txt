@@ -1,0 +1,28 @@
+﻿VSVersionInfo(
+  ffi=FixedFileInfo(
+        filevers=(3, 43, 50, 0),
+        prodvers=(3, 43, 50, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo([
+      StringTable(
+        '041504B0',
+        [StringStruct('CompanyName', 'Smart Assistant Maciek'),
+         StringStruct('FileDescription', 'Smart Assistant Maciek'),
+         StringStruct('FileVersion', '3.43.50'),
+         StringStruct('InternalName', 'SmartAssistantMaciek'),
+         StringStruct('OriginalFilename', 'SmartAssistantMaciek.exe'),
+         StringStruct('ProductName', 'Smart Assistant Maciek'),
+         StringStruct('ProductVersion', '3.43.50')]
+      )
+    ]),
+    VarFileInfo([VarStruct('Translation', [1045, 1200])])
+  ]
+)
+

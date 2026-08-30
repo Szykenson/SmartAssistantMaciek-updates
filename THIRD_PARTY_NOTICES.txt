@@ -1,0 +1,20 @@
+SMART ASSISTANT MACIEK — INFORMACJE O SKŁADNIKACH ZEWNĘTRZNYCH
+
+GSmartControl 2.0.2
+Copyright (C) 2008–2024 Alexander Shaduri i współtwórcy.
+Licencja: GNU General Public License, wersja 3.
+Strona projektu i kod źródłowy:
+https://github.com/ashaduri/gsmartcontrol
+
+smartmontools / smartctl 7.4
+Copyright (C) Bruce Allen, Christian Franke i współtwórcy.
+Licencja: GNU General Public License, wersja 2 lub późniejsza.
+Strona projektu i kod źródłowy:
+https://www.smartmontools.org/
+
+Pełne teksty licencji dostarczane są również w katalogu
+GSmartControl\doc zainstalowanej aplikacji.
+
+GSmartControl i smartctl działają jako oddzielne programy. Smart Assistant
+Maciek odczytuje lokalnie wynik JSON programu smartctl i przedstawia skrócone
+informacje o kondycji dysków w zakładce Monitoring.

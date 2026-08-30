@@ -1,0 +1,41 @@
+# Local settings and authentication/session material
+.ai_consent
+.ai_provider
+.openai_model
+.ui_preferences.json
+autostart_log.txt
+*.log
+
+# Python and local build environments
+__pycache__/
+*.py[cod]
+.build_env/
+
+# Temporary and historical build outputs
+build/
+build-*/
+build-onefile/
+build-packaged/
+dist/
+dist-3.26.0/
+dist-3.26.1/
+installer/
+release/
+release-prep-v3.26.2/
+obfuscated-test/
+_site_audit/
+
+# Downloaded source trees and third-party working copies
+Bulk-Crap-Uninstaller-master/
+LibreHardwareMonitor-master/
+SDIO_1.18.0.830/
+SystemManager-main/
+gsmartcontrol-2.0.2-win64/
+winutil-main/
+
+# Keep the reproducible current release artifacts in the backup
+!dist-final/
+!dist-final/**
+!installer-final/
+!installer-final/SmartAssistantMaciek-Installer-3.43.50.exe
+!installer-final/SmartAssistantMaciek-Installer-3.43.50.exe.sha256
