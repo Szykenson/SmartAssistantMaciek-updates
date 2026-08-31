@@ -1,9 +1,9 @@
-﻿const { useState, useEffect, useRef, useCallback, useMemo } = React;
+const { useState, useEffect, useRef, useCallback, useMemo } = React;
 const APP_VERSION = '3.43.50';
 // Aktualizacje internetowe są włączone dla bieżącego wydania.
 const RELEASE_UPDATES_ENABLED = true;
 
-/* â”€â”€ Inline SVG icons â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Inline SVG icons ─────────────────────────────────── */
 const Ic = {
   home:   <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>,
   folder: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>,
@@ -46,9 +46,9 @@ const Ic = {
   chip:<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M19 9h4M19 15h4M1 9h4M1 15h4"/></svg>,
   plug:<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22v-5M9 8V2M15 8V2M18 8v3a6 6 0 0 1-12 0V8z"/></svg>};
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════
    AIConsentModal
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════════════════════ */
 function waitForApi() {
   return new Promise(resolve => {
     const check = () => {
@@ -64,10 +64,10 @@ async function api(method, ...args) {
   return a[method](...args);
 }
 
-/* â”€â”€ Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ── Helpers ─────────────────────────────────────────── */
+/* ══════════════════════════════════════════════════════
    AccountModal
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════════════════════ */
 function AccountModal({ onClose, showToast, accountData, setAccountData }) {
   const [loading, setLoading] = useState(true);
   const [checking, setChecking] = useState(false);
@@ -83,7 +83,7 @@ function AccountModal({ onClose, showToast, accountData, setAccountData }) {
       const result = await api('check_website_session', 'https://sam.fyy.pl');
       if (result.logged_in) {
         setAccountData(result.user_data);
-        showToast(`âś… Zalogowano jako ${result.user_data.username}`, 'success', 3000);
+        showToast(`✅ Zalogowano jako ${result.user_data.username}`, 'success', 3000);
       } else {
         setAccountData(null);
       }
@@ -110,9 +110,9 @@ function AccountModal({ onClose, showToast, accountData, setAccountData }) {
       const code = generateAuthCode();
       setAuthCode(code);
       
-      // OtwĂłrz stronÄ™ bridge ktĂłra sprawdzi czy juĹĽ zalogowany
+      // Otwórz stronę bridge która sprawdzi czy już zalogowany
       await api('open_url', `https://sam.fyy.pl/app_auth_bridge.php?app_auth=${code}`);
-      showToast('đźŚ Sprawdzanie sesji...', 'info', 5000);
+      showToast('🌐 Sprawdzanie sesji...', 'info', 5000);
       
       // Poll co 2 sekundy
       let attempts = 0;
@@ -125,7 +125,7 @@ function AccountModal({ onClose, showToast, accountData, setAccountData }) {
           clearInterval(pollInterval);
           setChecking(false);
           setAuthCode(null);
-          showToast('âŹ±ď¸Ź Czas oczekiwania upĹ‚ynÄ…Ĺ‚. SprĂłbuj ponownie.', 'warning');
+          showToast('⏱️ Czas oczekiwania upłynął. Spróbuj ponownie.', 'warning');
           return;
         }
         
@@ -136,14 +136,14 @@ function AccountModal({ onClose, showToast, accountData, setAccountData }) {
           setAccountData(result.user_data);
           setChecking(false);
           setAuthCode(null);
-          showToast(`âś… Zalogowano jako ${result.user_data.username}`, 'success');
+          showToast(`✅ Zalogowano jako ${result.user_data.username}`, 'success');
         }
       }, 2000);
       
     } catch {
       setChecking(false);
       setAuthCode(null);
-      showToast('âťŚ BĹ‚Ä…d otwierania strony logowania', 'warning');
+      showToast('❌ Błąd otwierania strony logowania', 'warning');
     }
   };
 
@@ -152,10 +152,10 @@ function AccountModal({ onClose, showToast, accountData, setAccountData }) {
       const result = await api('logout_website_session', 'https://sam.fyy.pl');
       if (result.success) {
         setAccountData(null);
-        showToast('âś… Wylogowano pomyĹ›lnie', 'success');
+        showToast('✅ Wylogowano pomyślnie', 'success');
       }
     } catch {
-      showToast('âťŚ BĹ‚Ä…d wylogowania', 'warning');
+      showToast('❌ Błąd wylogowania', 'warning');
     }
   };
 
@@ -164,7 +164,7 @@ function AccountModal({ onClose, showToast, accountData, setAccountData }) {
       <div className="modal" onClick={e => e.stopPropagation()} style={{maxWidth:480}}>
         <div className="modal-head">
           <div>
-            <h2>đź‘¤ Konto</h2>
+            <h2>👤 Konto</h2>
             <p>Konto zsynchronizowane z sam.fyy.pl</p>
           </div>
           <button className="close-btn" onClick={onClose}>{Ic.x}</button>
@@ -184,7 +184,7 @@ function AccountModal({ onClose, showToast, accountData, setAccountData }) {
             
             {accountData.email && (
               <div style={{marginBottom:12,color:'var(--t2)'}}>
-                đź“§ Email: <strong style={{color:'var(--t1)'}}>{accountData.email}</strong>
+                📧 Email: <strong style={{color:'var(--t1)'}}>{accountData.email}</strong>
               </div>
             )}
             
@@ -192,7 +192,7 @@ function AccountModal({ onClose, showToast, accountData, setAccountData }) {
               <div/>
               <div className="modal-foot-btns">
                 <button className="btn btn-ghost" onClick={handleLogout}>
-                  đźšŞ Wyloguj
+                  🚪 Wyloguj
                 </button>
                 <button className="btn btn-primary" onClick={onClose}>
                   Zamknij
@@ -204,11 +204,11 @@ function AccountModal({ onClose, showToast, accountData, setAccountData }) {
           <div style={{padding:'20px'}}>
             <div className="toast toast-info" style={{marginBottom:16}}>
               {Ic.info}
-              <span>Nie jesteĹ› zalogowany. Zaloguj siÄ™ na stronie sam.fyy.pl</span>
+              <span>Nie jesteś zalogowany. Zaloguj się na stronie sam.fyy.pl</span>
             </div>
             
             <p style={{color:'var(--t2)',marginBottom:16,fontSize:'.9rem'}}>
-              Kliknij poniĹĽej aby otworzyÄ‡ stronÄ™ logowania. Po zalogowaniu aplikacja automatycznie wykryje Twoje konto.
+              Kliknij poniżej aby otworzyć stronę logowania. Po zalogowaniu aplikacja automatycznie wykryje Twoje konto.
             </p>
             
             <div className="modal-foot">
@@ -228,7 +228,7 @@ function AccountModal({ onClose, showToast, accountData, setAccountData }) {
                       Oczekiwanie...
                     </>
                   ) : (
-                    <>đźŚ Zaloguj siÄ™</>
+                    <>🌐 Zaloguj się</>
                   )}
                 </button>
               </div>
@@ -240,56 +240,56 @@ function AccountModal({ onClose, showToast, accountData, setAccountData }) {
   ), document.body);
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════
    AIConsentModal
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════════════════════ */
 function AIConsentModal({ onConfirm, onCancel }) {
   return (
     <div className="overlay" style={{zIndex:2100}} onClick={onCancel}>
       <div className="modal confirm-modal" onClick={e => e.stopPropagation()}>
         <div style={{width:58,height:58,margin:'0 auto 12px',color:'var(--cyan)'}}>{Ic.robot}</div>
-        <h2>WĹ‚Ä…czyÄ‡ asystenta AI?</h2>
+        <h2>Włączyć asystenta AI?</h2>
         <p>
-          Smart Assistant Maciek uĹĽyje dostawcy wybranego w Ustawieniach. Lokalna Llama dziaĹ‚a
-          przez OllamÄ™ i pozostawia dane na komputerze. Przy OpenAI, Gemini, DeepSeek lub Groq
-          ograniczony kontekst pytania zostanie wysĹ‚any do wybranej usĹ‚ugi internetowej.
+          Smart Assistant Maciek użyje dostawcy wybranego w Ustawieniach. Lokalna Llama działa
+          przez Ollamę i pozostawia dane na komputerze. Przy OpenAI, Gemini, DeepSeek lub Groq
+          ograniczony kontekst pytania zostanie wysłany do wybranej usługi internetowej.
         </p>
         <div className="toast toast-info" style={{margin:'14px 0 4px',textAlign:'left'}}>
-          {Ic.info}<span>Program nie zmieni wybranego AI. Zgoda zostanie zapamiÄ™tana i moĹĽna jÄ… pĂłĹşniej wyĹ‚Ä…czyÄ‡ w Ustawieniach.</span>
+          {Ic.info}<span>Program nie zmieni wybranego AI. Zgoda zostanie zapamiętana i można ją później wyłączyć w Ustawieniach.</span>
         </div>
         <div className="confirm-btns">
           <button className="btn btn-ghost" onClick={onCancel}>Nie teraz</button>
-          <button className="btn btn-primary" onClick={onConfirm}>{Ic.robot} WĹ‚Ä…cz AI</button>
+          <button className="btn btn-primary" onClick={onConfirm}>{Ic.robot} Włącz AI</button>
         </div>
       </div>
     </div>
   );
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════
    LeftoverModal
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════════════════════ */
 function AntivirusConsentModal({ hasInstaller, onConfirm, onCancel }) {
   return (
     <div className="overlay" style={{zIndex:2100}} onClick={onCancel}>
       <div className="modal confirm-modal" onClick={event => event.stopPropagation()}>
         <div style={{width:58,height:58,margin:'0 auto 12px',color:'var(--emerald)'}}>{Ic.shield}</div>
-        <h2>WĹ‚Ä…czyÄ‡ skaner antywirusowy?</h2>
+        <h2>Włączyć skaner antywirusowy?</h2>
         <p>
           Smart Assistant Maciek korzysta z silnika <strong style={{color:'#f1f5f9'}}>ClamAV</strong>.
-          Skanuje pliki, foldery, dyski lub caĹ‚y komputer i nie usuwa wykrytych plikĂłw automatycznie.
+          Skanuje pliki, foldery, dyski lub cały komputer i nie usuwa wykrytych plików automatycznie.
         </p>
         <div className="toast toast-info" style={{margin:'14px 0 4px',textAlign:'left'}}>
           {Ic.info}<span>
             {hasInstaller
-              ? 'Instalator jest juĹĽ doĹ‚Ä…czony do aplikacji. Nic nie zostanie zainstalowane bez osobnego klikniÄ™cia â€žZainstaluj ClamAVâ€ť.'
-              : 'Program nie pobierze niczego automatycznie. InstalacjÄ™ trzeba rozpoczÄ…Ä‡ osobnym przyciskiem.'}
-            {' '}TwĂłj wybĂłr zostanie zapamiÄ™tany.
+              ? 'Instalator jest już dołączony do aplikacji. Nic nie zostanie zainstalowane bez osobnego kliknięcia „Zainstaluj ClamAV”.'
+              : 'Program nie pobierze niczego automatycznie. Instalację trzeba rozpocząć osobnym przyciskiem.'}
+            {' '}Twój wybór zostanie zapamiętany.
           </span>
         </div>
         <div className="confirm-btns">
           <button className="btn btn-ghost" onClick={onCancel}>Nie teraz</button>
-          <button className="btn btn-primary" onClick={onConfirm}>{Ic.shield} ChcÄ™ korzystaÄ‡</button>
+          <button className="btn btn-primary" onClick={onConfirm}>{Ic.shield} Chcę korzystać</button>
         </div>
       </div>
     </div>
@@ -322,7 +322,7 @@ function LeftoverModal({ app, initialLeftovers=null, onClose }) {
     }).catch(() => {
       setLeftovers([]);
       setSelected([]);
-      setError('Nie udaĹ‚o siÄ™ sprawdziÄ‡ pozostaĹ‚oĹ›ci. SprĂłbuj ponownie.');
+      setError('Nie udało się sprawdzić pozostałości. Spróbuj ponownie.');
       setLoading(false);
     });
   }, [app.name, app.publisher, initialLeftovers]);
@@ -332,16 +332,16 @@ function LeftoverModal({ app, initialLeftovers=null, onClose }) {
   const handleClean = () => {
     if (!selected.length) return;
     if (!window.confirm(
-      `Trwale usunÄ…Ä‡ ${selected.length} zaznaczone elementy pozostaĹ‚oĹ›ci?
+      `Trwale usunąć ${selected.length} zaznaczone elementy pozostałości?
 
 ` +
-      'Elementy zostanÄ… ponownie zweryfikowane przez skaner i nie trafiÄ… do Kosza.'
+      'Elementy zostaną ponownie zweryfikowane przez skaner i nie trafią do Kosza.'
     )) return;
     setCleaning(true);
     api('clean_leftovers', selected, app.name, app.publisher || '', true)
       .then(r => { setResults(Array.isArray(r) ? r : []); setCleaning(false); })
       .catch(() => {
-        setResults(selected.map(path => ({path, status:'Operacja zostaĹ‚a zablokowana.'})));
+        setResults(selected.map(path => ({path, status:'Operacja została zablokowana.'})));
         setCleaning(false);
       });
   };
@@ -351,7 +351,7 @@ function LeftoverModal({ app, initialLeftovers=null, onClose }) {
       <div className="modal leftover-modal" onClick={e => e.stopPropagation()}>
         <div className="modal-head">
           <div>
-            <h2>Skaner PozostaĹ‚oĹ›ci</h2>
+            <h2>Skaner Pozostałości</h2>
             <p>AppData / ProgramData dla: <strong style={{color:'var(--cyan)'}}>{app.name}</strong></p>
           </div>
           <button className="close-btn" onClick={onClose}>{Ic.x}</button>
@@ -359,18 +359,18 @@ function LeftoverModal({ app, initialLeftovers=null, onClose }) {
 
         {loading ? (
           <div className="state-center" style={{padding:'40px 0'}}>
-            <div className="spinner"></div><p>Przeszukiwanie folderĂłw systemowychâ€¦</p>
+            <div className="spinner"></div><p>Przeszukiwanie folderów systemowych…</p>
           </div>
         ) : error ? (
           <div className="state-center" style={{padding:'40px 0'}}>
-            {Ic.warn}<h3>BĹ‚Ä…d wyszukiwania</h3>
+            {Ic.warn}<h3>Błąd wyszukiwania</h3>
             <p>{error}</p>
             <button className="btn btn-ghost" onClick={onClose} style={{marginTop:8}}>Zamknij</button>
           </div>
         ) : results ? (
           <>
             <div className="toast toast-success">{Ic.check}
-              <span>Wyczyszczono {results.filter(r=>r.status.includes('âś“')).length} elementĂłw.</span>
+              <span>Wyczyszczono {results.filter(r=>r.status.includes('✓')).length} elementów.</span>
             </div>
             <div className="leftover-list">
               {results.map((r,i) => (
@@ -386,14 +386,14 @@ function LeftoverModal({ app, initialLeftovers=null, onClose }) {
           </>
         ) : leftovers.length === 0 ? (
           <div className="state-center" style={{padding:'40px 0'}}>
-            {Ic.check}<h3>Nie wykryto pozostaĹ‚oĹ›ci</h3>
-            <p>Nie znaleziono powiÄ…zanych danych w AppData ani ProgramData dla â€ž{app.name}â€ť.</p>
+            {Ic.check}<h3>Nie wykryto pozostałości</h3>
+            <p>Nie znaleziono powiązanych danych w AppData ani ProgramData dla „{app.name}”.</p>
             <button className="btn btn-ghost" onClick={onClose} style={{marginTop:8}}>Zamknij</button>
           </div>
         ) : (
           <>
             <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',fontSize:'.83rem',color:'var(--t2)'}}>
-              <span>Wykryto <strong style={{color:'#fff'}}>{leftovers.length}</strong> elementĂłw</span>
+              <span>Wykryto <strong style={{color:'#fff'}}>{leftovers.length}</strong> elementów</span>
               <button className="btn btn-ghost" style={{padding:'4px 10px',fontSize:'.78rem'}}
                 onClick={() => setSelected(selected.length===leftovers.length ? [] : leftovers.map(l=>l.path))}>
                 {selected.length===leftovers.length ? 'Odznacz' : 'Zaznacz'} wszystkie
@@ -409,21 +409,21 @@ function LeftoverModal({ app, initialLeftovers=null, onClose }) {
                   </span>
                   <div style={{flex:1,minWidth:0}}>
                     <div className="leftover-path">{l.path}</div>
-                    <div className="leftover-meta">{l.source} Â· {l.sizeMB} MB</div>
+                    <div className="leftover-meta">{l.source} · {l.sizeMB} MB</div>
                     <div className={`leftover-confidence ${l.confidence || 'uncertain'}`}>
-                      {l.confidence_label || 'Niepewne â€” podobny folder'}
+                      {l.confidence_label || 'Niepewne — podobny folder'}
                     </div>
                   </div>
                 </div>
               ))}
             </div>
             <div className="modal-foot">
-              <div className="modal-warn">{Ic.warn}<span>Usuwanie trwaĹ‚e â€“ bez kosza</span></div>
+              <div className="modal-warn">{Ic.warn}<span>Usuwanie trwałe – bez kosza</span></div>
               <div className="modal-foot-btns">
                 <button className="btn btn-ghost" onClick={onClose}>Anuluj</button>
                 <button className="btn btn-skull" onClick={handleClean} disabled={cleaning||!selected.length}>
                   {cleaning ? <span className="spinner" style={{width:14,height:14,borderWidth:2}}></span> : Ic.trash}
-                  UsuĹ„ zaznaczone
+                  Usuń zaznaczone
                 </button>
               </div>
             </div>
@@ -434,9 +434,9 @@ function LeftoverModal({ app, initialLeftovers=null, onClose }) {
   ), document.body);
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════
    SettingsModal
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════════════════════ */
 function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', onSafetyModeChange }) {
   const [aiProvider, setAiProvider] = useState('local');
   const [deepseekStatus, setDeepseekStatus] = useState('checking');
@@ -488,16 +488,16 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
     try {
       const result = await api('set_autostart', newValue);
       setAutostart(result.enabled);
-      showToast(result.enabled ? 'âś… Autostart wĹ‚Ä…czony' : 'âś… Autostart wyĹ‚Ä…czony', 'success');
+      showToast(result.enabled ? '✅ Autostart włączony' : '✅ Autostart wyłączony', 'success');
     } catch {
-      showToast('âťŚ BĹ‚Ä…d zmiany autostart', 'warning');
+      showToast('❌ Błąd zmiany autostart', 'warning');
     }
   };
 
   const checkAppUpdate = async () => {
     if (!RELEASE_UPDATES_ENABLED) {
       setUpdateCheck({disabled:true});
-      showToast('Aktualizacje internetowe bÄ™dÄ… dostÄ™pne w jednej z kolejnych wersji.', 'warning', 9000);
+      showToast('Aktualizacje internetowe będą dostępne w jednej z kolejnych wersji.', 'warning', 9000);
       return;
     }
     setUpdateChecking(true);
@@ -506,9 +506,9 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
       setUpdateCheck(result);
       if (result?.update_available) onUpdateFound?.(result);
       else if (result?.error) showToast(result.error, 'warning', 12000);
-      else showToast('Masz najnowszÄ… wersjÄ™ aplikacji.', 'success');
+      else showToast('Masz najnowszą wersję aplikacji.', 'success');
     } catch (error) {
-      const message = error?.message || 'Nie udaĹ‚o siÄ™ sprawdziÄ‡ aktualizacji.';
+      const message = error?.message || 'Nie udało się sprawdzić aktualizacji.';
       setUpdateCheck({error:message});
       showToast(message, 'warning');
     } finally { setUpdateChecking(false); }
@@ -542,7 +542,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
       const openaiModelResult = await api('get_openai_model');
       setOpenaiModel(openaiModelResult.model || 'gpt-5.6-luna');
 
-      // ObecnoĹ›Ä‡ klucza oznacza konfiguracjÄ™; peĹ‚ny test uĹĽytkownik moĹĽe uruchomiÄ‡ poniĹĽej.
+      // Obecność klucza oznacza konfigurację; pełny test użytkownik może uruchomić poniżej.
       const geminiResult = await api('get_gemini_api_key');
       setHasGeminiKey(geminiResult.has_key);
       setGeminiPreview(geminiResult.key_preview);
@@ -567,7 +567,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
 
   const saveDeepseekKey = async () => {
     if (!deepseekInput.trim()) {
-      showToast('âťŚ Wpisz DeepSeek API Key!', 'warning');
+      showToast('❌ Wpisz DeepSeek API Key!', 'warning');
       return;
     }
     
@@ -575,7 +575,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
     try {
       const result = await api('set_deepseek_api_key', deepseekInput.trim());
       if (!result.success) {
-        showToast(`âťŚ BĹ‚Ä…d: ${result.message}`, 'warning');
+        showToast(`❌ Błąd: ${result.message}`, 'warning');
         setDeepseekStatus('error');
         return;
       }
@@ -583,7 +583,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
       // Test klucza
       const testResult = await api('test_deepseek_api_key');
       if (testResult.valid) {
-        showToast('âś… DeepSeek API Key zapisany i zweryfikowany!', 'success');
+        showToast('✅ DeepSeek API Key zapisany i zweryfikowany!', 'success');
         setHasDeepseekKey(true);
         setDeepseekPreview(deepseekInput.substring(0, 10) + '...');
         setDeepseekInput('');
@@ -592,24 +592,24 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
         await api('set_deepseek_api_key', '');
         setHasDeepseekKey(false);
         setDeepseekPreview('');
-        showToast(`âťŚ Klucz odrzucony: ${testResult.error}`, 'warning', 10000);
+        showToast(`❌ Klucz odrzucony: ${testResult.error}`, 'warning', 10000);
         setDeepseekStatus('invalid');
       } else {
         setHasDeepseekKey(true);
         setDeepseekPreview(deepseekInput.substring(0, 10) + '...');
         setDeepseekInput('');
         setDeepseekStatus('error');
-        showToast(`Klucz zapisano, ale nie udaĹ‚o siÄ™ go teraz sprawdziÄ‡: ${testResult.error}`, 'warning', 12000);
+        showToast(`Klucz zapisano, ale nie udało się go teraz sprawdzić: ${testResult.error}`, 'warning', 12000);
       }
     } catch (err) {
-      showToast('âťŚ BĹ‚Ä…d zapisu lub testowania klucza', 'warning');
+      showToast('❌ Błąd zapisu lub testowania klucza', 'warning');
       setDeepseekStatus('error');
     }
   };
 
   const saveGroqKey = async () => {
     if (!groqInput.trim()) {
-      showToast('âťŚ Wpisz Groq API Key!', 'warning');
+      showToast('❌ Wpisz Groq API Key!', 'warning');
       return;
     }
     
@@ -617,10 +617,10 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
     setHasGroqKey(false);
     setGroqPreview('');
     
-    // Zostaw zapas ponad limit poĹ‚Ä…czenia backendu.
+    // Zostaw zapas ponad limit połączenia backendu.
     const timeoutId = setTimeout(() => {
       setGroqStatus('error');
-      showToast('Test klucza trwa zbyt dĹ‚ugo. Klucz pozostaje zapisany.', 'warning');
+      showToast('Test klucza trwa zbyt długo. Klucz pozostaje zapisany.', 'warning');
     }, 25000);
     
     let keySaved = false;
@@ -628,7 +628,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
       const result = await api('set_groq_api_key', groqInput.trim());
       if (!result || !result.success) {
         clearTimeout(timeoutId);
-        showToast(`âťŚ BĹ‚Ä…d: ${result?.message || 'Nieznany bĹ‚Ä…d'}`, 'warning');
+        showToast(`❌ Błąd: ${result?.message || 'Nieznany błąd'}`, 'warning');
         setGroqStatus('no_key');
         return;
       }
@@ -639,22 +639,22 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
       clearTimeout(timeoutId);
       
       if (testResult && testResult.valid === true) {
-        showToast('âś… Groq API Key zapisany i zweryfikowany!', 'success');
+        showToast('✅ Groq API Key zapisany i zweryfikowany!', 'success');
         setHasGroqKey(true);
         setGroqPreview(groqInput.substring(0, 10) + '...');
         setGroqInput('');
         setGroqStatus('ok');
       } else if (testResult?.invalid) {
         await api('set_groq_api_key', '');
-        const errorMsg = testResult?.error || 'Klucz zostaĹ‚ odrzucony';
-        showToast(`âťŚ Klucz odrzucony: ${errorMsg}`, 'warning', 10000);
+        const errorMsg = testResult?.error || 'Klucz został odrzucony';
+        showToast(`❌ Klucz odrzucony: ${errorMsg}`, 'warning', 10000);
         setGroqStatus('invalid');
       } else {
         setHasGroqKey(true);
         setGroqPreview(groqInput.substring(0, 10) + '...');
         setGroqInput('');
         setGroqStatus('error');
-        showToast(`Klucz zapisano, ale nie udaĹ‚o siÄ™ go teraz sprawdziÄ‡: ${testResult?.error || 'brak poĹ‚Ä…czenia'}`, 'warning', 12000);
+        showToast(`Klucz zapisano, ale nie udało się go teraz sprawdzić: ${testResult?.error || 'brak połączenia'}`, 'warning', 12000);
       }
     } catch (err) {
       clearTimeout(timeoutId);
@@ -664,15 +664,15 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
         setGroqInput('');
       }
       showToast(keySaved
-        ? `Klucz zapisano, ale test siÄ™ nie powiĂłdĹ‚: ${err.message || err}`
-        : `Nie udaĹ‚o siÄ™ zapisaÄ‡ klucza: ${err.message || err}`, 'warning');
+        ? `Klucz zapisano, ale test się nie powiódł: ${err.message || err}`
+        : `Nie udało się zapisać klucza: ${err.message || err}`, 'warning');
       setGroqStatus('error');
     }
   };
 
   const saveOpenaiKey = async () => {
     if (!openaiInput.trim()) {
-      showToast('âťŚ Wpisz OpenAI API Key!', 'warning');
+      showToast('❌ Wpisz OpenAI API Key!', 'warning');
       return;
     }
     
@@ -680,7 +680,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
     try {
       const result = await api('set_openai_api_key', openaiInput.trim());
       if (!result.success) {
-        showToast(`âťŚ BĹ‚Ä…d: ${result.message}`, 'warning');
+        showToast(`❌ Błąd: ${result.message}`, 'warning');
         setOpenaiStatus('error');
         return;
       }
@@ -688,7 +688,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
       // Test klucza
       const testResult = await api('test_openai_api_key');
       if (testResult.valid) {
-        showToast('âś… OpenAI API Key zapisany i zweryfikowany!', 'success');
+        showToast('✅ OpenAI API Key zapisany i zweryfikowany!', 'success');
         setHasOpenaiKey(true);
         setOpenaiPreview(openaiInput.substring(0, 10) + '...');
         setOpenaiInput('');
@@ -697,17 +697,17 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
         await api('set_openai_api_key', '');
         setHasOpenaiKey(false);
         setOpenaiPreview('');
-        showToast(`âťŚ Klucz odrzucony: ${testResult.error}`, 'warning', 10000);
+        showToast(`❌ Klucz odrzucony: ${testResult.error}`, 'warning', 10000);
         setOpenaiStatus('invalid');
       } else {
         setHasOpenaiKey(true);
         setOpenaiPreview(openaiInput.substring(0, 10) + '...');
         setOpenaiInput('');
         setOpenaiStatus('error');
-        showToast(`Klucz zapisano, ale nie udaĹ‚o siÄ™ go teraz sprawdziÄ‡: ${testResult.error}`, 'warning', 12000);
+        showToast(`Klucz zapisano, ale nie udało się go teraz sprawdzić: ${testResult.error}`, 'warning', 12000);
       }
     } catch (err) {
-      showToast('âťŚ BĹ‚Ä…d zapisu lub testowania klucza', 'warning');
+      showToast('❌ Błąd zapisu lub testowania klucza', 'warning');
       setOpenaiStatus('error');
     }
   };
@@ -716,7 +716,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
     const result = await api('set_openai_model', model);
     if (result.success) {
       setOpenaiModel(model);
-      showToast('âś… Model OpenAI zapamiÄ™tany', 'success');
+      showToast('✅ Model OpenAI zapamiętany', 'success');
     }
   };
 
@@ -724,15 +724,15 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
     const result = await api('set_ollama_model', model);
     if (result.success) {
       setLocalStatus(current => ({...current, selected_model:model, has_model:true}));
-      showToast('âś… Model lokalny zapamiÄ™tany', 'success');
+      showToast('✅ Model lokalny zapamiętany', 'success');
     } else {
-      showToast(`âťŚ ${result.message}`, 'warning');
+      showToast(`❌ ${result.message}`, 'warning');
     }
   };
 
   const saveGeminiKey = async () => {
     if (!geminiInput.trim()) {
-      showToast('âťŚ Wpisz Google Gemini API Key!', 'warning');
+      showToast('❌ Wpisz Google Gemini API Key!', 'warning');
       return;
     }
     
@@ -740,7 +740,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
     try {
       const result = await api('set_gemini_api_key', geminiInput.trim());
       if (!result.success) {
-        showToast(`âťŚ BĹ‚Ä…d: ${result.message}`, 'warning');
+        showToast(`❌ Błąd: ${result.message}`, 'warning');
         setGeminiStatus('error');
         return;
       }
@@ -748,7 +748,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
       // Test klucza
       const testResult = await api('test_gemini_api_key');
       if (testResult.valid) {
-        showToast('âś… Gemini API Key zapisany i zweryfikowany!', 'success');
+        showToast('✅ Gemini API Key zapisany i zweryfikowany!', 'success');
         setHasGeminiKey(true);
         setGeminiPreview(geminiInput.substring(0, 10) + '...');
         setGeminiInput('');
@@ -757,17 +757,17 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
         await api('set_gemini_api_key', '');
         setHasGeminiKey(false);
         setGeminiPreview('');
-        showToast(`âťŚ Klucz odrzucony: ${testResult.error}`, 'warning', 10000);
+        showToast(`❌ Klucz odrzucony: ${testResult.error}`, 'warning', 10000);
         setGeminiStatus('invalid');
       } else {
         setHasGeminiKey(true);
         setGeminiPreview(geminiInput.substring(0, 10) + '...');
         setGeminiInput('');
         setGeminiStatus('error');
-        showToast(`Klucz zapisano, ale nie udaĹ‚o siÄ™ go teraz sprawdziÄ‡: ${testResult.error}`, 'warning', 12000);
+        showToast(`Klucz zapisano, ale nie udało się go teraz sprawdzić: ${testResult.error}`, 'warning', 12000);
       }
     } catch (err) {
-      showToast('âťŚ BĹ‚Ä…d zapisu lub testowania klucza', 'warning');
+      showToast('❌ Błąd zapisu lub testowania klucza', 'warning');
       setGeminiStatus('error');
     }
   };
@@ -776,7 +776,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
     const result = await api('set_gemini_model', model);
     if (result.success) {
       setGeminiModel(model);
-      showToast('âś… Model Gemini zapamiÄ™tany', 'success');
+      showToast('✅ Model Gemini zapamiętany', 'success');
     }
   };
 
@@ -784,7 +784,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
     try {
       console.log('downloadLlama: start', localStatus);
       
-      // SprawdĹş czy Ollama jest zainstalowana
+      // Sprawdź czy Ollama jest zainstalowana
       if (!localStatus.ollama_installed) {
         showToast('Ollama nie jest zainstalowana!\\n\\nZainstaluj Ollama z ollama.com przed pobraniem modelu.', 'warning', 15000);
 
@@ -792,31 +792,31 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
       }
       
       if (localStatus.has_model) {
-        showToast('âś… Llama 3.2 3B jest juĹĽ pobrana i gotowa do uĹĽycia.', 'success', 8000);
+        showToast('✅ Llama 3.2 3B jest już pobrana i gotowa do użycia.', 'success', 8000);
         return;
       }
       
-      if (!window.confirm('PobraÄ‡ lokalny model Llama 3.2 3B?\\n\\nModel zajmuje okoĹ‚o 2 GB. Pobieranie rozpocznie siÄ™ dopiero po potwierdzeniu.')) return;
+      if (!window.confirm('Pobrać lokalny model Llama 3.2 3B?\\n\\nModel zajmuje około 2 GB. Pobieranie rozpocznie się dopiero po potwierdzeniu.')) return;
       
       console.log('downloadLlama: calling ollama_pull_start');
-      showToast('đźš€ Rozpoczynam pobieranie Llama 3.2 3B...', 'info', 3000);
+      showToast('🚀 Rozpoczynam pobieranie Llama 3.2 3B...', 'info', 3000);
       
       const started = await api('ollama_pull_start', 'llama3.2:3b', true);
       console.log('downloadLlama: started =', started);
       
       if (!started?.success) {
-        showToast(`âťŚ ${started?.error || 'Nie udaĹ‚o siÄ™ rozpoczÄ…Ä‡ pobierania.'}`, 'warning', 12000);
+        showToast(`❌ ${started?.error || 'Nie udało się rozpocząć pobierania.'}`, 'warning', 12000);
         return;
       }
       
       if (started.ready) {
-        showToast('âś… Llama 3.2 3B jest juĹĽ pobrana.', 'success');
+        showToast('✅ Llama 3.2 3B jest już pobrana.', 'success');
         await checkAIKeys();
         return;
       }
       
       setLlamaDownloading(true);
-      setLlamaDownload({progress:1,status:'ĹÄ…czenie z Ollama...'});
+      setLlamaDownload({progress:1,status:'Łączenie z Ollama...'});
       console.log('downloadLlama: entering progress loop');
       
       let noProgressCounter = 0;
@@ -839,10 +839,10 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
         if (!state.active) {
           setLlamaDownloading(false);
           if (state.ready) {
-            showToast('âś… Llama 3.2 3B zostaĹ‚a pobrana i jest gotowa.', 'success', 10000);
+            showToast('✅ Llama 3.2 3B została pobrana i jest gotowa.', 'success', 10000);
             await checkAIKeys();
           } else {
-            showToast(`âťŚ ${state.error || 'Nie udaĹ‚o siÄ™ pobraÄ‡ modelu.'}`, 'warning', 12000);
+            showToast(`❌ ${state.error || 'Nie udało się pobrać modelu.'}`, 'warning', 12000);
           }
           break;
         }
@@ -850,7 +850,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
     } catch (error) {
       console.error('downloadLlama: error =', error);
       setLlamaDownloading(false);
-      showToast(`âťŚ Pobieranie nie dziaĹ‚a: ${error?.message || error}`, 'warning', 12000);
+      showToast(`❌ Pobieranie nie działa: ${error?.message || error}`, 'warning', 12000);
     }
   };
 
@@ -861,21 +861,21 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
         setAiProvider(provider);
         setAiTestResult(null);
         const names = {deepseek:'DeepSeek', groq:'Groq', openai:'OpenAI', local:'Lokalne AI', gemini:'Google Gemini'};
-        showToast(`âś… PrzeĹ‚Ä…czono na ${names[provider]}!`, 'success');
+        showToast(`✅ Przełączono na ${names[provider]}!`, 'success');
       }
     } catch {
-      showToast('âťŚ BĹ‚Ä…d przeĹ‚Ä…czania providera', 'warning');
+      showToast('❌ Błąd przełączania providera', 'warning');
     }
   };
 
   const toggleAIConsent = async () => {
     try {
       const result = await api('set_ai_consent', !aiConsentAccepted);
-      if (!result?.success) throw new Error(result?.message || 'Nie udaĹ‚o siÄ™ zapisaÄ‡ zgody.');
+      if (!result?.success) throw new Error(result?.message || 'Nie udało się zapisać zgody.');
       setAiConsentAccepted(Boolean(result.accepted));
-      showToast(result.accepted ? 'Asystent AI zostaĹ‚ wĹ‚Ä…czony.' : 'Asystent AI zostaĹ‚ wyĹ‚Ä…czony.', 'success');
+      showToast(result.accepted ? 'Asystent AI został włączony.' : 'Asystent AI został wyłączony.', 'success');
     } catch (error) {
-      showToast(error?.message || 'Nie udaĹ‚o siÄ™ zmieniÄ‡ ustawienia AI.', 'warning');
+      showToast(error?.message || 'Nie udało się zmienić ustawienia AI.', 'warning');
     }
   };
 
@@ -886,7 +886,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
       const result = await api('test_ai_connection', aiProvider);
       setAiTestResult(result);
     } catch (error) {
-      setAiTestResult({success:false,message:error?.message || 'Nie udaĹ‚o siÄ™ wykonaÄ‡ testu.'});
+      setAiTestResult({success:false,message:error?.message || 'Nie udało się wykonać testu.'});
     } finally {
       setTestingAI(false);
     }
@@ -914,12 +914,12 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
             </div>
 
             <div className="settings-desc" style={{marginBottom:12}}>
-              Wybierz jeden tryb. Lokalne AI nie wysyĹ‚a nazw folderĂłw poza komputer.
+              Wybierz jeden tryb. Lokalne AI nie wysyła nazw folderów poza komputer.
             </div>
             <div className="settings-row" style={{marginBottom:12}}>
               <div>
-                <div className="settings-label">ZezwĂłl na uĹĽywanie asystenta AI</div>
-                <div className="settings-desc">WyĹ‚Ä…czenie blokuje wszystkie pytania AI, ale zachowuje wybĂłr dostawcy i klucze.</div>
+                <div className="settings-label">Zezwól na używanie asystenta AI</div>
+                <div className="settings-desc">Wyłączenie blokuje wszystkie pytania AI, ale zachowuje wybór dostawcy i klucze.</div>
               </div>
               <div className={`switch ${aiConsentAccepted ? 'on' : ''}`} onClick={toggleAIConsent}>
                 <div className="switch-thumb"></div>
@@ -933,7 +933,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
                 } : {}}
                 onClick={() => switchProvider('local')}
               >
-                {aiProvider === 'local' && 'âś“ '} Lokalne AI
+                {aiProvider === 'local' && '✓ '} Lokalne AI
               </button>
               <button 
                 className="btn btn-ghost"
@@ -942,7 +942,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
                 } : {}}
                 onClick={() => switchProvider('deepseek')}
               >
-                {aiProvider === 'deepseek' && 'âś“ '} DeepSeek
+                {aiProvider === 'deepseek' && '✓ '} DeepSeek
               </button>
               <button 
                 className="btn btn-ghost"
@@ -951,7 +951,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
                 } : {}}
                 onClick={() => switchProvider('groq')}
               >
-                {aiProvider === 'groq' && 'âś“ '} Groq
+                {aiProvider === 'groq' && '✓ '} Groq
               </button>
               <button
                 className="btn btn-ghost"
@@ -960,7 +960,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
                 } : {}}
                 onClick={() => switchProvider('openai')}
               >
-                {aiProvider === 'openai' && 'âś“ '} OpenAI
+                {aiProvider === 'openai' && '✓ '} OpenAI
               </button>
               <button
                 className="btn btn-ghost"
@@ -969,7 +969,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
                 } : {}}
                 onClick={() => switchProvider('gemini')}
               >
-                {aiProvider === 'gemini' && 'âś“ '} Gemini
+                {aiProvider === 'gemini' && '✓ '} Gemini
               </button>
             </div>
 
@@ -980,7 +980,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
                 {localStatus.available && localStatus.has_model
                   ? `Ollama gotowa (${localStatus.models.join(', ')})`
                   : localStatus.available
-                    ? 'Ollama dziaĹ‚a, ale brakuje modelu llama3.2:3b.'
+                    ? 'Ollama działa, ale brakuje modelu llama3.2:3b.'
                     : 'Lokalne AI wymaga zainstalowanej i uruchomionej Ollama oraz modelu llama3.2:3b.'}
               </span>
             </div>
@@ -988,19 +988,19 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
               <button className="btn btn-primary" onClick={downloadLlama}
                 disabled={llamaDownloading}>
                 {localStatus.has_model
-                  ? 'âś“ Llama 3.2 3B pobrana'
+                  ? '✓ Llama 3.2 3B pobrana'
                   : llamaDownloading
-                    ? `Pobieranieâ€¦ ${llamaDownload?.progress || 0}%`
+                    ? `Pobieranie… ${llamaDownload?.progress || 0}%`
                     : <>{Ic.download} Pobierz Llama 3.2 3B (~2 GB)</>}
               </button>
               {!localStatus.ollama_installed && (
-                <span style={{fontSize:'.76rem',color:'var(--amber)'}}>Najpierw zainstaluj aplikacjÄ™ Ollama.</span>
+                <span style={{fontSize:'.76rem',color:'var(--amber)'}}>Najpierw zainstaluj aplikację Ollama.</span>
               )}
             </div>
             {llamaDownloading && (
               <div style={{marginTop:10}}>
                 <div className="progress-track"><div style={{width:`${llamaDownload?.progress || 0}%`}}></div></div>
-                <div style={{fontSize:'.74rem',color:'var(--t3)',marginTop:6}}>{llamaDownload?.status || 'Pobieranie modeluâ€¦'}</div>
+                <div style={{fontSize:'.74rem',color:'var(--t3)',marginTop:6}}>{llamaDownload?.status || 'Pobieranie modelu…'}</div>
               </div>
             )}
             {localStatus.available && localStatus.models.length > 0 && (
@@ -1023,11 +1023,11 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
             {aiProvider === 'local' && (
             <div style={{display:'flex',alignItems:'center',gap:10,marginTop:10,flexWrap:'wrap'}}>
               <button className="btn btn-ghost" disabled={testingAI} onClick={testSelectedAI}>
-                {testingAI ? 'Sprawdzanieâ€¦' : 'SprawdĹş wybrany tryb AI'}
+                {testingAI ? 'Sprawdzanie…' : 'Sprawdź wybrany tryb AI'}
               </button>
               {aiTestResult && (
                 <span className={`status-badge ${aiTestResult.success ? 'status-ok' : 'status-error'}`}>
-                  {aiTestResult.success ? 'âś“ ' : 'âś— '}{aiTestResult.message}
+                  {aiTestResult.success ? '✓ ' : '✗ '}{aiTestResult.message}
                 </span>
               )}
             </div>
@@ -1037,19 +1037,19 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
           {/* OpenAI Settings */}
           {aiProvider === 'openai' && (
           <div className="settings-section">
-            <div className="settings-section-title">OpenAI â€” wybĂłr jakoĹ›ci</div>
+            <div className="settings-section-title">OpenAI — wybór jakości</div>
             <div className="settings-desc" style={{marginBottom:10}}>
-              DziaĹ‚a przez internet i wymaga wĹ‚asnego klucza API. Luna jest najtaĹ„sza, Terra zbalansowana, a Sol najmocniejsza.
+              Działa przez internet i wymaga własnego klucza API. Luna jest najtańsza, Terra zbalansowana, a Sol najmocniejsza.
             </div>
             <div className="settings-row">
               <div>
                 <div className="settings-label">Model OpenAI</div>
-                <div className="settings-desc">WybĂłr zostanie zapamiÄ™tany.</div>
+                <div className="settings-desc">Wybór zostanie zapamiętany.</div>
               </div>
               <select className="size-input" value={openaiModel} onChange={e => changeOpenaiModel(e.target.value)} style={{minWidth:220}}>
-                <option value="gpt-5.6-luna">GPT-5.6 Luna â€” ekonomiczny</option>
-                <option value="gpt-5.6-terra">GPT-5.6 Terra â€” zbalansowany</option>
-                <option value="gpt-5.6-sol">GPT-5.6 Sol â€” najlepsza jakoĹ›Ä‡</option>
+                <option value="gpt-5.6-luna">GPT-5.6 Luna — ekonomiczny</option>
+                <option value="gpt-5.6-terra">GPT-5.6 Terra — zbalansowany</option>
+                <option value="gpt-5.6-sol">GPT-5.6 Sol — najlepsza jakość</option>
               </select>
             </div>
             <div className="settings-row">
@@ -1059,19 +1059,19 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
               </div>
               <div>
                 {openaiStatus === 'checking' && <span className="status-badge status-warning">Sprawdzam...</span>}
-                {openaiStatus === 'ok' && <span className="status-badge status-ok">âś“ Klucz zapisany</span>}
-                {openaiStatus === 'no_key' && <span className="status-badge status-error">âś• Brak klucza</span>}
-                {openaiStatus === 'invalid' && <span className="status-badge status-error">âś• Klucz nieprawidĹ‚owy</span>}
-                {openaiStatus === 'error' && <span className="status-badge status-error">âś• BĹ‚Ä…d</span>}
+                {openaiStatus === 'ok' && <span className="status-badge status-ok">✓ Klucz zapisany</span>}
+                {openaiStatus === 'no_key' && <span className="status-badge status-error">✕ Brak klucza</span>}
+                {openaiStatus === 'invalid' && <span className="status-badge status-error">✕ Klucz nieprawidłowy</span>}
+                {openaiStatus === 'error' && <span className="status-badge status-error">✕ Błąd</span>}
               </div>
             </div>
             {hasOpenaiKey ? (
               <div className="settings-row">
                 <div>
-                  <div className="settings-label">TwĂłj klucz API</div>
+                  <div className="settings-label">Twój klucz API</div>
                   <div className="settings-desc">{openaiPreview}</div>
                 </div>
-                <button className="btn btn-ghost" onClick={() => setHasOpenaiKey(false)}>ZmieĹ„</button>
+                <button className="btn btn-ghost" onClick={() => setHasOpenaiKey(false)}>Zmień</button>
               </div>
             ) : (
               <div className="settings-row" style={{flexDirection:'column',alignItems:'stretch',gap:12}}>
@@ -1093,20 +1093,20 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
           {/* Google Gemini Settings */}
           {aiProvider === 'gemini' && (
           <div className="settings-section">
-            <div className="settings-section-title">Google Gemini â€” darmowy i szybki</div>
+            <div className="settings-section-title">Google Gemini — darmowy i szybki</div>
             <div className="settings-desc" style={{marginBottom:10}}>
-              Gemini dziaĹ‚a przez internet i wymaga wĹ‚asnego klucza API. Limity zaleĹĽÄ… od konta Google AI Studio.
+              Gemini działa przez internet i wymaga własnego klucza API. Limity zależą od konta Google AI Studio.
             </div>
             <div className="settings-row">
               <div>
                 <div className="settings-label">Model Gemini</div>
-                <div className="settings-desc">WybĂłr zostanie zapamiÄ™tany.</div>
+                <div className="settings-desc">Wybór zostanie zapamiętany.</div>
               </div>
               <select className="size-input" value={geminiModel} onChange={e => changeGeminiModel(e.target.value)} style={{minWidth:220}}>
-                <option value="gemini-3.6-flash">Gemini 3.6 Flash â€” polecany</option>
-                <option value="gemini-3.5-flash">Gemini 3.5 Flash â€” inteligentny</option>
-                <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite â€” ekonomiczny</option>
-                <option value="gemini-2.5-pro">Gemini 2.5 Pro â€” zĹ‚oĹĽone zadania</option>
+                <option value="gemini-3.6-flash">Gemini 3.6 Flash — polecany</option>
+                <option value="gemini-3.5-flash">Gemini 3.5 Flash — inteligentny</option>
+                <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite — ekonomiczny</option>
+                <option value="gemini-2.5-pro">Gemini 2.5 Pro — złożone zadania</option>
               </select>
             </div>
             <div className="settings-row">
@@ -1116,26 +1116,26 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
               </div>
               <div>
                 {geminiStatus === 'checking' && <span className="status-badge status-warning">Sprawdzam...</span>}
-                {geminiStatus === 'ok' && <span className="status-badge status-ok">âś“ Klucz zapisany</span>}
-                {geminiStatus === 'no_key' && <span className="status-badge status-error">âś• Brak klucza</span>}
-                {geminiStatus === 'invalid' && <span className="status-badge status-error">âś• Klucz nieprawidĹ‚owy</span>}
-                {geminiStatus === 'error' && <span className="status-badge status-error">âś• BĹ‚Ä…d</span>}
+                {geminiStatus === 'ok' && <span className="status-badge status-ok">✓ Klucz zapisany</span>}
+                {geminiStatus === 'no_key' && <span className="status-badge status-error">✕ Brak klucza</span>}
+                {geminiStatus === 'invalid' && <span className="status-badge status-error">✕ Klucz nieprawidłowy</span>}
+                {geminiStatus === 'error' && <span className="status-badge status-error">✕ Błąd</span>}
               </div>
             </div>
             {hasGeminiKey ? (
               <div className="settings-row">
                 <div>
-                  <div className="settings-label">TwĂłj klucz API</div>
+                  <div className="settings-label">Twój klucz API</div>
                   <div className="settings-desc">{geminiPreview}</div>
                 </div>
-                <button className="btn btn-ghost" onClick={() => setHasGeminiKey(false)}>ZmieĹ„</button>
+                <button className="btn btn-ghost" onClick={() => setHasGeminiKey(false)}>Zmień</button>
               </div>
             ) : (
               <div className="settings-row" style={{flexDirection:'column',alignItems:'stretch',gap:12}}>
                 <div>
                   <div className="settings-label">Ustaw Google Gemini API Key</div>
                   <div className="settings-desc" style={{marginBottom:8}}>
-                    <a href="https://aistudio.google.com/app/apikey" target="_blank" style={{color:'#4285f4'}}>aistudio.google.com/app/apikey</a> â†’ Zaloguj siÄ™ â†’ Create API Key
+                    <a href="https://aistudio.google.com/app/apikey" target="_blank" style={{color:'#4285f4'}}>aistudio.google.com/app/apikey</a> → Zaloguj się → Create API Key
                   </div>
                   <input type="text" placeholder="AIza..." className="size-input" style={{width:'100%'}} value={geminiInput} onChange={e => setGeminiInput(e.target.value)} />
                 </div>
@@ -1151,11 +1151,11 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
           {aiProvider === 'deepseek' && (
           <div className="settings-section">
             <div className="settings-section-title">
-              DeepSeek AI â€” tryb internetowy
+              DeepSeek AI — tryb internetowy
             </div>
 
-            <div className="settings-desc" style={{marginBottom:10}}>Wymaga wĹ‚asnego klucza API i poĹ‚Ä…czenia z internetem.</div>
-            <div className="settings-desc" style={{marginBottom:10}}>UĹĽywany model: DeepSeek V4 Flash.</div>
+            <div className="settings-desc" style={{marginBottom:10}}>Wymaga własnego klucza API i połączenia z internetem.</div>
+            <div className="settings-desc" style={{marginBottom:10}}>Używany model: DeepSeek V4 Flash.</div>
 
             <div className="settings-row">
               <div>
@@ -1163,22 +1163,22 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
                 <div className="settings-desc">Czy masz ustawiony klucz API</div>
               </div>
               <div>
-                {deepseekStatus === 'checking' && <span className="status-badge status-warning">âŹł Sprawdzam...</span>}
-                {deepseekStatus === 'ok' && <span className="status-badge status-ok">âś“ Klucz zapisany</span>}
-                {deepseekStatus === 'no_key' && <span className="status-badge status-error">âś— Brak klucza</span>}
-                {deepseekStatus === 'invalid' && <span className="status-badge status-error">âś— Klucz nieprawidĹ‚owy</span>}
-                {deepseekStatus === 'error' && <span className="status-badge status-error">âś— BĹ‚Ä…d</span>}
+                {deepseekStatus === 'checking' && <span className="status-badge status-warning">⏳ Sprawdzam...</span>}
+                {deepseekStatus === 'ok' && <span className="status-badge status-ok">✓ Klucz zapisany</span>}
+                {deepseekStatus === 'no_key' && <span className="status-badge status-error">✗ Brak klucza</span>}
+                {deepseekStatus === 'invalid' && <span className="status-badge status-error">✗ Klucz nieprawidłowy</span>}
+                {deepseekStatus === 'error' && <span className="status-badge status-error">✗ Błąd</span>}
               </div>
             </div>
 
             {hasDeepseekKey && (
               <div className="settings-row">
                 <div>
-                  <div className="settings-label">TwĂłj klucz API</div>
+                  <div className="settings-label">Twój klucz API</div>
                   <div className="settings-desc">{deepseekPreview}</div>
                 </div>
                 <button className="btn btn-ghost" onClick={() => setHasDeepseekKey(false)}>
-                  ZmieĹ„
+                  Zmień
                 </button>
               </div>
             )}
@@ -1188,7 +1188,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
                 <div>
                   <div className="settings-label">Ustaw DeepSeek API Key (2 minuty!)</div>
                   <div className="settings-desc" style={{marginBottom:8}}>
-                    <a href="https://platform.deepseek.com" target="_blank" style={{color:'var(--emerald)',fontWeight:600}}>platform.deepseek.com</a> â†’ Sign up przez Google â†’ API Keys â†’ Create â†’ Skopiuj
+                    <a href="https://platform.deepseek.com" target="_blank" style={{color:'var(--emerald)',fontWeight:600}}>platform.deepseek.com</a> → Sign up przez Google → API Keys → Create → Skopiuj
                   </div>
                   <input 
                     type="text" 
@@ -1204,7 +1204,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
                   style={{background:'linear-gradient(135deg,var(--emerald),var(--cyan))',color:'#fff',fontWeight:600}}
                   onClick={saveDeepseekKey}
                 >
-                  đź’ľ Zapisz DeepSeek Key
+                  💾 Zapisz DeepSeek Key
                 </button>
               </div>
             )}
@@ -1215,9 +1215,9 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
           {aiProvider === 'groq' && (
           <div className="settings-section">
             <div className="settings-section-title">
-              âšˇ Groq AI
+              ⚡ Groq AI
             </div>
-            <div className="settings-desc" style={{marginBottom:10}}>Szybki model produkcyjny GPTâ€‘OSS 20B.</div>
+            <div className="settings-desc" style={{marginBottom:10}}>Szybki model produkcyjny GPT‑OSS 20B.</div>
             
             <div className="settings-row">
               <div>
@@ -1225,22 +1225,22 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
                 <div className="settings-desc">Czy masz ustawiony klucz API</div>
               </div>
               <div>
-                {groqStatus === 'checking' && <span className="status-badge status-warning">âŹł Sprawdzam...</span>}
-                {groqStatus === 'ok' && <span className="status-badge status-ok">âś“ Klucz zapisany</span>}
-                {groqStatus === 'no_key' && <span className="status-badge status-error">âś— Brak klucza</span>}
-                {groqStatus === 'invalid' && <span className="status-badge status-error">âś— Klucz nieprawidĹ‚owy</span>}
-                {groqStatus === 'error' && <span className="status-badge status-error">âś— BĹ‚Ä…d</span>}
+                {groqStatus === 'checking' && <span className="status-badge status-warning">⏳ Sprawdzam...</span>}
+                {groqStatus === 'ok' && <span className="status-badge status-ok">✓ Klucz zapisany</span>}
+                {groqStatus === 'no_key' && <span className="status-badge status-error">✗ Brak klucza</span>}
+                {groqStatus === 'invalid' && <span className="status-badge status-error">✗ Klucz nieprawidłowy</span>}
+                {groqStatus === 'error' && <span className="status-badge status-error">✗ Błąd</span>}
               </div>
             </div>
 
             {hasGroqKey && (
               <div className="settings-row">
                 <div>
-                  <div className="settings-label">TwĂłj klucz API</div>
+                  <div className="settings-label">Twój klucz API</div>
                   <div className="settings-desc">{groqPreview}</div>
                 </div>
                 <button className="btn btn-ghost" onClick={() => setHasGroqKey(false)}>
-                  ZmieĹ„
+                  Zmień
                 </button>
               </div>
             )}
@@ -1250,7 +1250,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
                 <div>
                   <div className="settings-label">Ustaw Groq API Key</div>
                   <div className="settings-desc" style={{marginBottom:8}}>
-                    <a href="https://console.groq.com" target="_blank" style={{color:'var(--cyan)'}}>console.groq.com</a> â†’ Sign up â†’ API Keys â†’ Create â†’ Skopiuj
+                    <a href="https://console.groq.com" target="_blank" style={{color:'var(--cyan)'}}>console.groq.com</a> → Sign up → API Keys → Create → Skopiuj
                   </div>
                   <input 
                     type="text" 
@@ -1266,7 +1266,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
                   style={{background:'linear-gradient(135deg,var(--primary),var(--cyan))',color:'#fff'}}
                   onClick={saveGroqKey}
                 >
-                  đź’ľ Zapisz klucz Groq
+                  💾 Zapisz klucz Groq
                 </button>
               </div>
             )}
@@ -1277,11 +1277,11 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
           <div className="settings-section">
             <div style={{display:'flex',alignItems:'center',gap:10,flexWrap:'wrap'}}>
               <button className="btn btn-ghost" disabled={testingAI} onClick={testSelectedAI}>
-                {testingAI ? 'Sprawdzanieâ€¦' : 'SprawdĹş wybrany tryb AI'}
+                {testingAI ? 'Sprawdzanie…' : 'Sprawdź wybrany tryb AI'}
               </button>
               {aiTestResult && (
                 <span className={`status-badge ${aiTestResult.success ? 'status-ok' : 'status-error'}`}>
-                  {aiTestResult.success ? 'âś“ ' : 'âś• '}{aiTestResult.message}
+                  {aiTestResult.success ? '✓ ' : '✕ '}{aiTestResult.message}
                 </span>
               )}
             </div>
@@ -1290,13 +1290,13 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
 
           {/* Autostart */}
           <div className="settings-section">
-            <div className="settings-section-title">{Ic.shield} Poziom bezpieczeĹ„stwa</div>
+            <div className="settings-section-title">{Ic.shield} Poziom bezpieczeństwa</div>
             <div className="safety-mode-picker">
               <button className={safetyMode === 'safe' ? 'active safe' : ''} onClick={() => onSafetyModeChange?.('safe')}>
-                <span>{Ic.shield}</span><div><strong>Tryb bezpieczny</strong><small>Ukrywa trwaĹ‚e usuwanie, gĹ‚Ä™bokie czyszczenie i ryzykowne zmiany.</small></div>
+                <span>{Ic.shield}</span><div><strong>Tryb bezpieczny</strong><small>Ukrywa trwałe usuwanie, głębokie czyszczenie i ryzykowne zmiany.</small></div>
               </button>
               <button className={safetyMode === 'advanced' ? 'active advanced' : ''} onClick={() => onSafetyModeChange?.('advanced')}>
-                <span>{Ic.settings}</span><div><strong>Tryb zaawansowany</strong><small>Pokazuje wszystkie funkcje po zaakceptowaniu ostrzeĹĽenia.</small></div>
+                <span>{Ic.settings}</span><div><strong>Tryb zaawansowany</strong><small>Pokazuje wszystkie funkcje po zaakceptowaniu ostrzeżenia.</small></div>
               </button>
             </div>
           </div>
@@ -1310,7 +1310,7 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
             <div className="settings-row">
               <div>
                 <div className="settings-label">Uruchamiaj przy starcie systemu</div>
-                <div className="settings-desc">Aplikacja otworzy siÄ™ automatycznie po zalogowaniu</div>
+                <div className="settings-desc">Aplikacja otworzy się automatycznie po zalogowaniu</div>
               </div>
               <div 
                 className={`switch ${autostart ? 'on' : ''}`}
@@ -1327,20 +1327,20 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
             <div className="settings-section-title">{Ic.download} Aktualizacje aplikacji</div>
             <div className="settings-row update-settings-row">
               <div><div className="settings-label">Zainstalowana wersja {APP_VERSION}</div>
-                <div className="settings-desc">Aktualizacje internetowe sÄ… teraz sprawdzane automatycznie przy uruchomieniu. Pobranie i instalacja wymagajÄ… potwierdzenia.</div></div>
+                <div className="settings-desc">Aktualizacje internetowe są teraz sprawdzane automatycznie przy uruchomieniu. Pobranie i instalacja wymagają potwierdzenia.</div></div>
               <button className="btn btn-ghost" onClick={checkAppUpdate} disabled={updateChecking || !RELEASE_UPDATES_ENABLED}>
-                {RELEASE_UPDATES_ENABLED ? (updateChecking ? 'Sprawdzanieâ€¦' : 'SprawdĹş aktualizacje') : 'WkrĂłtce'}
+                {RELEASE_UPDATES_ENABLED ? (updateChecking ? 'Sprawdzanie…' : 'Sprawdź aktualizacje') : 'Wkrótce'}
               </button>
             </div>
-            {updateCheck?.update_available && <div className="toast toast-success">{Ic.download}<span>DostÄ™pna wersja {updateCheck.latest_version}. Zamknij Ustawienia, aby zobaczyÄ‡ szczegĂłĹ‚y.</span></div>}
-            {updateCheck && !updateCheck.update_available && !updateCheck.error && <div className="toast toast-success">{Ic.check}<span>Masz najnowszÄ… wersjÄ™.</span></div>}
+            {updateCheck?.update_available && <div className="toast toast-success">{Ic.download}<span>Dostępna wersja {updateCheck.latest_version}. Zamknij Ustawienia, aby zobaczyć szczegóły.</span></div>}
+            {updateCheck && !updateCheck.update_available && !updateCheck.error && <div className="toast toast-success">{Ic.check}<span>Masz najnowszą wersję.</span></div>}
             {updateCheck?.error && <div className="toast toast-warning">{Ic.warn}<span>{updateCheck.error}</span></div>}
           </div>
 
           <div style={{marginTop:24,padding:16,background:'rgba(99,102,241,.08)',border:'1px solid rgba(99,102,241,.2)',borderRadius:'var(--r-md)',textAlign:'center'}}>
             <div style={{fontSize:'.9rem',color:'var(--t2)'}}>Smart Assistant Maciek</div>
-            <div style={{fontSize:'1.3rem',fontWeight:700,color:'var(--cyan)',marginTop:4}}>v{APP_VERSION} â€˘ Maciek Edition</div>
-            <div style={{fontSize:'.75rem',color:'var(--t3)',marginTop:6}}>Lokalne AI â€˘ OpenAI â€˘ DeepSeek â€˘ Groq</div>
+            <div style={{fontSize:'1.3rem',fontWeight:700,color:'var(--cyan)',marginTop:4}}>v{APP_VERSION} • Maciek Edition</div>
+            <div style={{fontSize:'.75rem',color:'var(--t3)',marginTop:6}}>Lokalne AI • OpenAI • DeepSeek • Groq</div>
           </div>
 
         </div>
@@ -1349,14 +1349,14 @@ function SettingsModal({ onClose, showToast, onUpdateFound, safetyMode='safe', o
   );
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════
    AIChatPanel
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════════════════════ */
 const AIChatPanel = React.forwardRef(({ folders, showToast, activeTab }, ref) => {
   const [minimized, setMinimized] = useState(false);
   const [messages, setMessages] = useState([
-    { role: 'system', text: 'đź¤– CzeĹ›Ä‡! Pytaj o dyski, foldery, bezpieczeĹ„stwo i funkcje Smart Assistant Maciek.' },
-    { role: 'system', text: 'Odpowiedzi rozdzielajÄ… fakty z aplikacji od zaleceĹ„. JeĹ›li brakuje wyniku skanu, AI powinno powiedzieÄ‡ to wprost.' }
+    { role: 'system', text: '🤖 Cześć! Pytaj o dyski, foldery, bezpieczeństwo i funkcje Smart Assistant Maciek.' },
+    { role: 'system', text: 'Odpowiedzi rozdzielają fakty z aplikacji od zaleceń. Jeśli brakuje wyniku skanu, AI powinno powiedzieć to wprost.' }
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -1396,7 +1396,7 @@ const AIChatPanel = React.forwardRef(({ folders, showToast, activeTab }, ref) =>
         });
       }
     }).catch(() => {
-      showToast('Nie udaĹ‚o siÄ™ sprawdziÄ‡ dostÄ™pnych modeli AI.', 'warning');
+      showToast('Nie udało się sprawdzić dostępnych modeli AI.', 'warning');
     }).finally(() => {
       if (active) setProviderLoading(false);
     });
@@ -1412,13 +1412,13 @@ const AIChatPanel = React.forwardRef(({ folders, showToast, activeTab }, ref) =>
         throw new Error(test?.message || 'Wybrany tryb AI nie jest teraz gotowy.');
       }
       const result = await api('set_ai_provider', provider);
-      if (!result?.success) throw new Error(result?.message || 'Nie udaĹ‚o siÄ™ zapisaÄ‡ wyboru.');
+      if (!result?.success) throw new Error(result?.message || 'Nie udało się zapisać wyboru.');
       setAiProvider(provider);
       setProviderStatus(current => ({...current, [provider]:true}));
       const names = {local:'Lokalne AI (Llama)',openai:'OpenAI',deepseek:'DeepSeek',groq:'Groq',gemini:'Google Gemini'};
       showToast(`Wybrano: ${names[provider]}`, 'success');
     } catch (error) {
-      showToast(error?.message || 'Nie udaĹ‚o siÄ™ zmieniÄ‡ AI.', 'warning');
+      showToast(error?.message || 'Nie udało się zmienić AI.', 'warning');
     } finally {
       setProviderLoading(false);
     }
@@ -1436,10 +1436,10 @@ const AIChatPanel = React.forwardRef(({ folders, showToast, activeTab }, ref) =>
       let scanMessage;
       
       if (typeof result === 'string') {
-        // Nowy format - zwykĹ‚y string
+        // Nowy format - zwykły string
         scanMessage = {
           role: 'assistant',
-          text: `đź¤– **AI AUTO-SCAN**
+          text: `🤖 **AI AUTO-SCAN**
 
 ${result}`
         };
@@ -1447,9 +1447,9 @@ ${result}`
         // Stary format - obiekt z analysis
         scanMessage = {
           role: 'assistant',
-          text: `đź”Ť **AI AUTO-SCAN ZAKOĹCZONY!**
+          text: `🔍 **AI AUTO-SCAN ZAKOŃCZONY!**
 
-Przeanalizowano:\nâ€˘ ${result.folders_count} duĹĽych folderĂłw\nâ€˘ ${result.drives_count} dyskĂłw
+Przeanalizowano:\n• ${result.folders_count} dużych folderów\n• ${result.drives_count} dysków
 
 ${result.analysis}`
         };
@@ -1462,7 +1462,7 @@ ${result.analysis}`
   const askAI = async (question, folderPath = null) => {
     if (!question.trim() && !folderPath) return;
     
-    const userMsg = question || `Czy mogÄ™ bezpiecznie usunÄ…Ä‡ folder: ${folderPath}?`;
+    const userMsg = question || `Czy mogę bezpiecznie usunąć folder: ${folderPath}?`;
     setMessages(m => [...m, { role: 'user', text: userMsg }]);
     setInput('');
     setLoading(true);
@@ -1470,7 +1470,7 @@ ${result.analysis}`
     try {
       let response;
       
-      // Przygotuj peĹ‚ny kontekst aplikacji
+      // Przygotuj pełny kontekst aplikacji
       const fullContext = {
         activeTab,
         folders: folders.slice(0, 20).map(f => ({
@@ -1486,49 +1486,49 @@ ${result.analysis}`
         // Pytanie o konkretny folder
         response = await api('ask_ai_with_context', JSON.stringify(fullContext), folderPath);
       } else {
-        // OgĂłlne pytanie z kontekstem
+        // Ogólne pytanie z kontekstem
         response = await api('ask_ai_with_context', JSON.stringify(fullContext));
       }
       
       setMessages(m => [...m, { role: 'assistant', text: response }]);
     } catch (err) {
-      setMessages(m => [...m, { role: 'assistant', text: 'âťŚ BĹ‚Ä…d poĹ‚Ä…czenia z AI: ' + (err.message || 'nieznany bĹ‚Ä…d') }]);
+      setMessages(m => [...m, { role: 'assistant', text: '❌ Błąd połączenia z AI: ' + (err.message || 'nieznany błąd') }]);
     } finally {
       setLoading(false);
     }
   };
 
-  // Smart pytania dopasowane do aktualnej zakĹ‚adki
+  // Smart pytania dopasowane do aktualnej zakładki
   const getSmartQuestions = () => {
     switch(activeTab) {
       case 'drives':
         return [
-          'Co mogÄ™ bezpiecznie usunÄ…Ä‡?',
-          'KtĂłre foldery zajmujÄ… najwiÄ™cej?',
-          'Jak zwolniÄ‡ miejsce na dysku?'
+          'Co mogę bezpiecznie usunąć?',
+          'Które foldery zajmują najwięcej?',
+          'Jak zwolnić miejsce na dysku?'
         ];
       case 'cleaner':
         return [
-          'Co czyĹ›ci kaĹĽda kategoria?',
-          'KtĂłre opcje sÄ… bezpieczne?',
-          'Co robiÄ… "niebezpieczne" kategorie?'
+          'Co czyści każda kategoria?',
+          'Które opcje są bezpieczne?',
+          'Co robią "niebezpieczne" kategorie?'
         ];
       case 'autostart':
         return [
-          'KtĂłre programy mogÄ™ wyĹ‚Ä…czyÄ‡?',
-          'Co spowalnia mĂłj komputer?',
-          'Jak przyspieszyÄ‡ uruchamianie?'
+          'Które programy mogę wyłączyć?',
+          'Co spowalnia mój komputer?',
+          'Jak przyspieszyć uruchamianie?'
         ];
       case 'security':
         return [
-          'Jakie zagroĹĽenia znaleziono?',
-          'Jak siÄ™ zabezpieczyÄ‡?',
-          'Co zrobiÄ‡ z wykrytymi problemami?'
+          'Jakie zagrożenia znaleziono?',
+          'Jak się zabezpieczyć?',
+          'Co zrobić z wykrytymi problemami?'
         ];
       default:
         return [
-          'Co mogÄ™ ulepszyÄ‡ w systemie?',
-          'Jak przyspieszyÄ‡ Windows?',
+          'Co mogę ulepszyć w systemie?',
+          'Jak przyspieszyć Windows?',
           'Jakie problemy wykryto?'
         ];
     }
@@ -1552,7 +1552,7 @@ ${result.analysis}`
       {!minimized && (
         <>
           <div className="ai-provider-bar">
-            <label htmlFor="chat-ai-provider">UĹĽywane AI</label>
+            <label htmlFor="chat-ai-provider">Używane AI</label>
             <select
               id="chat-ai-provider"
               className="sel ai-provider-select"
@@ -1561,29 +1561,29 @@ ${result.analysis}`
               onChange={event => changeProvider(event.target.value)}
             >
               <option value="local" disabled={!providerStatus.local}>
-                Llama lokalnie{providerStatus.local ? '' : ' â€” niedostÄ™pna'}
+                Llama lokalnie{providerStatus.local ? '' : ' — niedostępna'}
               </option>
               <option value="openai" disabled={!providerStatus.openai}>
-                OpenAI{providerStatus.openai ? '' : ' â€” brak klucza'}
+                OpenAI{providerStatus.openai ? '' : ' — brak klucza'}
               </option>
               <option value="gemini" disabled={!providerStatus.gemini}>
-                Google Gemini{providerStatus.gemini ? '' : ' â€” brak klucza'}
+                Google Gemini{providerStatus.gemini ? '' : ' — brak klucza'}
               </option>
               <option value="deepseek" disabled={!providerStatus.deepseek}>
-                DeepSeek{providerStatus.deepseek ? '' : ' â€” brak klucza'}
+                DeepSeek{providerStatus.deepseek ? '' : ' — brak klucza'}
               </option>
               <option value="groq" disabled={!providerStatus.groq}>
-                Groq{providerStatus.groq ? '' : ' â€” brak klucza'}
+                Groq{providerStatus.groq ? '' : ' — brak klucza'}
               </option>
             </select>
             {providerStatus[aiProvider] ? (
-              <span className="status-badge status-ok">âś“ Gotowy</span>
+              <span className="status-badge status-ok">✓ Gotowy</span>
             ) : (
-              <span className="status-badge status-error">âś— Nie gotowy</span>
+              <span className="status-badge status-error">✗ Nie gotowy</span>
             )}
           </div>
           <div className="ai-context-note">
-            {Ic.shield}<span>AI otrzymuje ograniczony kontekst. ĹšcieĹĽki folderĂłw sÄ… najpierw klasyfikowane lokalnie, a model dostaje reguĹ‚Ä™ bezpieczeĹ„stwa zamiast surowej Ĺ›cieĹĽki.</span>
+            {Ic.shield}<span>AI otrzymuje ograniczony kontekst. Ścieżki folderów są najpierw klasyfikowane lokalnie, a model dostaje regułę bezpieczeństwa zamiast surowej ścieżki.</span>
           </div>
           <div className="ai-chat-body">
             {messages.map((msg, i) => (
@@ -1594,7 +1594,7 @@ ${result.analysis}`
             {loading && (
               <div className="ai-message assistant">
                 <span className="spinner" style={{width:14,height:14,borderWidth:2,display:'inline-block',marginRight:6}}></span>
-                MyĹ›lÄ™...
+                Myślę...
               </div>
             )}
             <div ref={messagesEndRef} />
@@ -1638,9 +1638,9 @@ ${result.analysis}`
   );
 });
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════
    ScanProgressModal - ClamAV Antivirus Scan Progress
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════════════════════ */
 function ScanProgressModal({ scanId, pathName, onClose, onMinimize, onQuarantine }) {
   const [progress, setProgress] = useState(0);
   const [status, setStatus] = useState('Inicjalizacja...');
@@ -1689,15 +1689,15 @@ function ScanProgressModal({ scanId, pathName, onClose, onMinimize, onQuarantine
     return () => clearInterval(interval);
   }, [scanId]);
 
-  const icon = active ? 'đź”Ť' : (aborted ? 'âŹąď¸Ź' : partialSuccess ? 'âš ď¸Ź' : error ? 'âťŚ' : infected > 0 ? 'âš ď¸Ź' : 'âś…');
+  const icon = active ? '🔍' : (aborted ? '⏹️' : partialSuccess ? '⚠️' : error ? '❌' : infected > 0 ? '⚠️' : '✅');
   const title = active ? 'Skanowanie antywirusowe w toku...' : 
                 (aborted ? 'Skanowanie przerwane' :
-                 partialSuccess ? 'Skanowanie zakoĹ„czone czÄ™Ĺ›ciowo' :
-                 error ? 'Skanowanie nie powiodĹ‚o siÄ™' : 
-                 infected > 0 ? `Wykryto ${infected} zagroĹĽeĹ„!` : 
-                 'Nie wykryto zagroĹĽeĹ„');
+                 partialSuccess ? 'Skanowanie zakończone częściowo' :
+                 error ? 'Skanowanie nie powiodło się' : 
+                 infected > 0 ? `Wykryto ${infected} zagrożeń!` : 
+                 'Nie wykryto zagrożeń');
   const formatDuration = seconds => {
-    if (seconds === null || seconds === undefined) return 'obliczanieâ€¦';
+    if (seconds === null || seconds === undefined) return 'obliczanie…';
     if (seconds < 60) return `${seconds} s`;
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
@@ -1713,13 +1713,13 @@ function ScanProgressModal({ scanId, pathName, onClose, onMinimize, onQuarantine
   };
 
   const handleAbort = async () => {
-    if (!window.confirm('PrzerwaÄ‡ skanowanie?\\n\\nWykryte zagroĹĽenia do tej pory bÄ™dÄ… dostÄ™pne.')) return;
+    if (!window.confirm('Przerwać skanowanie?\\n\\nWykryte zagrożenia do tej pory będą dostępne.')) return;
     try {
       await api('clamav_scan_abort', scanId);
       setAborted(true);
       setActive(false);
       setCompleted(true);
-      setStatus('Przerwano przez uĹĽytkownika');
+      setStatus('Przerwano przez użytkownika');
     } catch (err) {
       console.error('Abort error:', err);
     }
@@ -1748,7 +1748,7 @@ function ScanProgressModal({ scanId, pathName, onClose, onMinimize, onQuarantine
         <div className="scan-status-text">{status}</div>
         <div style={{textAlign:'center',fontSize:'.8rem',color:'var(--t2)',marginTop:4}}>
           Czas: <strong style={{color:'var(--t1)'}}>{formatDuration(elapsedSeconds)}</strong>
-          {' â€˘ '}PozostaĹ‚o okoĹ‚o: <strong style={{color:'var(--cyan)'}}>{active ? formatDuration(etaSeconds) : '0 s'}</strong>
+          {' • '}Pozostało około: <strong style={{color:'var(--cyan)'}}>{active ? formatDuration(etaSeconds) : '0 s'}</strong>
         </div>
 
         {error && <div className="toast toast-warning" style={{marginTop:14}}>{Ic.warn}<span>{error}</span></div>}
@@ -1763,7 +1763,7 @@ function ScanProgressModal({ scanId, pathName, onClose, onMinimize, onQuarantine
                     {engine.id === 'clamav' && <span style={{fontSize:'.65rem',color:'#fbbf24',background:'rgba(245,158,11,.15)',padding:'2px 6px',borderRadius:'6px'}}>wolny</span>}
                   </div>
                   <span style={{fontSize:'.8rem',fontWeight:600,color:engine.error?'var(--rose)':engine.active?'var(--cyan)':'var(--emerald)'}}>
-                    {engine.error ? 'âťŚ bĹ‚Ä…d' : engine.active ? `${engine.progress || 0}%` : `âś… ${engine.infected || 0} zagroĹĽeĹ„`}
+                    {engine.error ? '❌ błąd' : engine.active ? `${engine.progress || 0}%` : `✅ ${engine.infected || 0} zagrożeń`}
                   </span>
                 </div>
                 {engine.active && (
@@ -1783,7 +1783,7 @@ function ScanProgressModal({ scanId, pathName, onClose, onMinimize, onQuarantine
         )}
 
         {currentFile && active && (
-          <div className="scan-current-file">đź“„ {currentFile}</div>
+          <div className="scan-current-file">📄 {currentFile}</div>
         )}
 
         <div className="scan-stats-container">
@@ -1797,11 +1797,11 @@ function ScanProgressModal({ scanId, pathName, onClose, onMinimize, onQuarantine
             <div className="scan-stat-number" style={{color: infected > 0 ? 'var(--rose)' : 'var(--emerald)'}}>
               {infected}
             </div>
-            <div className="scan-stat-name">ZagroĹĽenia</div>
+            <div className="scan-stat-name">Zagrożenia</div>
           </div>
           <div className="scan-stat-item">
             <div className="scan-stat-number" style={{color:'var(--amber)',fontSize:'2rem'}}>
-              {active ? 'âŹ±ď¸Ź' : 'âś…'}
+              {active ? '⏱️' : '✅'}
             </div>
             <div className="scan-stat-name">Status</div>
           </div>
@@ -1813,7 +1813,7 @@ function ScanProgressModal({ scanId, pathName, onClose, onMinimize, onQuarantine
               <div className="threat-row" key={`${threat.file}-${index}`}>
                 <div className="threat-info">
                   <div className="threat-name">{threat.virus}</div>
-                  <div className="threat-path">{threat.engine ? `${threat.engine} Â· ` : ''}{threat.file}</div>
+                  <div className="threat-path">{threat.engine ? `${threat.engine} · ` : ''}{threat.file}</div>
                 </div>
                 <button className="btn btn-uninstall" onClick={() => handleQuarantine(threat)}>
                   Do kwarantanny
@@ -1826,7 +1826,7 @@ function ScanProgressModal({ scanId, pathName, onClose, onMinimize, onQuarantine
         {completed && threats.length > 0 && visibleThreats.length === 0 && (
           <div className="toast toast-success" style={{marginTop:16}}>
             {Ic.check}
-            <span>Wszystkie zagroĹĽenia zostaĹ‚y przeniesione do kwarantanny.</span>
+            <span>Wszystkie zagrożenia zostały przeniesione do kwarantanny.</span>
           </div>
         )}
 
@@ -1838,7 +1838,7 @@ function ScanProgressModal({ scanId, pathName, onClose, onMinimize, onQuarantine
           ) : (
             <>
               <button className="btn btn-ghost" onClick={onMinimize} style={{opacity:0.7}}>
-                {Ic.minus} ZwiĹ„ (skanowanie w tle)
+                {Ic.minus} Zwiń (skanowanie w tle)
               </button>
               <button className="btn btn-uninstall" onClick={handleAbort}>
                 {Ic.x} Przerwij skanowanie
@@ -1853,7 +1853,7 @@ function ScanProgressModal({ scanId, pathName, onClose, onMinimize, onQuarantine
 
 function BackgroundScanBar({ scan, onOpen, onDismiss }) {
   const [state, setState] = useState({
-    active:true, progress:0, status:'Skanowanieâ€¦', scanned:0, infected:0,
+    active:true, progress:0, status:'Skanowanie…', scanned:0, infected:0,
     elapsed_seconds:0, eta_seconds:null, error:null
   });
 
@@ -1873,7 +1873,7 @@ function BackgroundScanBar({ scan, onOpen, onDismiss }) {
   }, [scan.id]);
 
   const formatDuration = seconds => {
-    if (seconds === null || seconds === undefined) return 'obliczanieâ€¦';
+    if (seconds === null || seconds === undefined) return 'obliczanie…';
     if (seconds < 60) return `${seconds} s`;
     return `${Math.floor(seconds / 60)} min ${seconds % 60} s`;
   };
@@ -1881,30 +1881,30 @@ function BackgroundScanBar({ scan, onOpen, onDismiss }) {
   return (
     <div className={`background-scan ${state.error ? 'error' : state.active ? 'active' : 'done'}`}>
       <button className="background-scan-main" onClick={onOpen}>
-        <div className="background-scan-icon">{state.active ? 'đź”Ť' : state.error ? 'âťŚ' : state.infected > 0 ? 'âš ď¸Ź' : 'âś…'}</div>
+        <div className="background-scan-icon">{state.active ? '🔍' : state.error ? '❌' : state.infected > 0 ? '⚠️' : '✅'}</div>
         <div className="background-scan-content">
           <div className="background-scan-head">
-            <strong>{state.active ? 'Skanowanie w tle' : state.error ? 'BĹ‚Ä…d skanowania' : 'Skanowanie zakoĹ„czone'}</strong>
+            <strong>{state.active ? 'Skanowanie w tle' : state.error ? 'Błąd skanowania' : 'Skanowanie zakończone'}</strong>
             <span>{state.progress || 0}%</span>
           </div>
           <div className="background-scan-track">
             <div style={{width:`${state.progress || 0}%`}}></div>
           </div>
           <div className="background-scan-meta">
-            {state.scanned || 0} plikĂłw â€˘ {state.infected || 0} zagroĹĽeĹ„ â€˘ Czas {formatDuration(state.elapsed_seconds || 0)}
-            {state.active && <> â€˘ PozostaĹ‚o okoĹ‚o {formatDuration(state.eta_seconds)}</>}
+            {state.scanned || 0} plików • {state.infected || 0} zagrożeń • Czas {formatDuration(state.elapsed_seconds || 0)}
+            {state.active && <> • Pozostało około {formatDuration(state.eta_seconds)}</>}
           </div>
           <div className="background-scan-path">{scan.path}</div>
         </div>
       </button>
-      {!state.active && <button className="close-btn" onClick={onDismiss} title="UsuĹ„ zakoĹ„czony skan">{Ic.x}</button>}
+      {!state.active && <button className="close-btn" onClick={onDismiss} title="Usuń zakończony skan">{Ic.x}</button>}
     </div>
   );
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════
    SecurityScanner
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════════════════════ */
 function SecurityScanner({ showToast, isActive, onNavigate }) {
   const [clamav, setClamav] = useState(null);
   const [engines, setEngines] = useState([]);
@@ -2013,14 +2013,14 @@ function SecurityScanner({ showToast, isActive, onNavigate }) {
     }).catch(() => {});
     setInstallPromptOpen(false);
     showToast(accepted
-      ? 'ZapamiÄ™tano. Instalacja rozpocznie siÄ™ dopiero po klikniÄ™ciu â€žZainstaluj ClamAVâ€ť.'
-      : 'ZapamiÄ™tano. ClamAV nie zostanie pobrany ani zainstalowany automatycznie.',
+      ? 'Zapamiętano. Instalacja rozpocznie się dopiero po kliknięciu „Zainstaluj ClamAV”.'
+      : 'Zapamiętano. ClamAV nie zostanie pobrany ani zainstalowany automatycznie.',
       'info', 10000);
   };
 
   const beginScan = async (path, driveLetter=null) => {
     if (!selectedEngines.length) {
-      showToast('Wybierz przynajmniej jeden dostÄ™pny silnik antywirusowy.', 'warning');
+      showToast('Wybierz przynajmniej jeden dostępny silnik antywirusowy.', 'warning');
       return;
     }
     const result = driveLetter
@@ -2029,27 +2029,27 @@ function SecurityScanner({ showToast, isActive, onNavigate }) {
         : await api('antivirus_scan_drive', driveLetter, selectedEngines, scanMode === 'quick', null)
       : await api('antivirus_scan_path', path, selectedEngines, false, null);
     if (result.success) {
-      setScan({id: result.scan_id, path: driveLetter === 'ALL' ? 'CaĹ‚y komputer' : driveLetter ? `${driveLetter}:\\` : path});
+      setScan({id: result.scan_id, path: driveLetter === 'ALL' ? 'Cały komputer' : driveLetter ? `${driveLetter}:\\` : path});
       setScanModalOpen(true);
     }
-    else showToast(result.error || 'Nie udaĹ‚o siÄ™ rozpoczÄ…Ä‡ skanowania.', 'warning');
+    else showToast(result.error || 'Nie udało się rozpocząć skanowania.', 'warning');
   };
 
   const beginDroppedScan = async paths => {
     console.log('beginDroppedScan called with:', paths);
     if (!selectedEngines.length) {
-      showToast('Wybierz przynajmniej jeden dostÄ™pny silnik antywirusowy.', 'warning');
+      showToast('Wybierz przynajmniej jeden dostępny silnik antywirusowy.', 'warning');
       return;
     }
     console.log('Calling antivirus_scan_paths with engines:', selectedEngines);
     const result = await api('antivirus_scan_paths', paths, selectedEngines, false, null);
     console.log('Scan API result:', result);
     if (result.success) {
-      setScan({id: result.scan_id, path: paths.length === 1 ? paths[0] : `${paths.length} przeciÄ…gniÄ™tych plikĂłw`});
+      setScan({id: result.scan_id, path: paths.length === 1 ? paths[0] : `${paths.length} przeciągniętych plików`});
       setScanModalOpen(true);
-      showToast('Skanowanie rozpoczÄ™te', 'success');
+      showToast('Skanowanie rozpoczęte', 'success');
     } else {
-      showToast(result.error || 'Nie udaĹ‚o siÄ™ rozpoczÄ…Ä‡ skanowania.', 'warning');
+      showToast(result.error || 'Nie udało się rozpocząć skanowania.', 'warning');
     }
   };
 
@@ -2063,13 +2063,13 @@ function SecurityScanner({ showToast, isActive, onNavigate }) {
       setQuarantineDragActive(false);
       if (!Array.isArray(paths) || !paths.length) return;
       const filePath = paths[0];
-      if (!window.confirm(`PrzenieĹ›Ä‡ plik do kwarantanny?
+      if (!window.confirm(`Przenieść plik do kwarantanny?
 
 ${filePath}
 
-Plik bÄ™dzie moĹĽna przywrĂłciÄ‡ pĂłĹşniej.`)) return;
-      const result = await api('clamav_quarantine', filePath, 'RÄ™czne przeniesienie');
-      showToast(result.success ? 'âś… Plik przeniesiony do kwarantanny' : `âťŚ ${result.error}`, result.success ? 'success' : 'warning');
+Plik będzie można przywrócić później.`)) return;
+      const result = await api('clamav_quarantine', filePath, 'Ręczne przeniesienie');
+      showToast(result.success ? '✅ Plik przeniesiony do kwarantanny' : `❌ ${result.error}`, result.success ? 'success' : 'warning');
       if (result.success) setQuarantine(await api('clamav_quarantine_list'));
     };
     return () => { 
@@ -2091,23 +2091,23 @@ Plik bÄ™dzie moĹĽna przywrĂłciÄ‡ pĂłĹşniej.`)) return;
   };
 
   const install = async () => {
-    if (!window.confirm('UruchomiÄ‡ doĹ‚Ä…czony instalator ClamAV?\\n\\nInstalacja nie rozpocznie siÄ™ bez tego potwierdzenia.')) return;
+    if (!window.confirm('Uruchomić dołączony instalator ClamAV?\\n\\nInstalacja nie rozpocznie się bez tego potwierdzenia.')) return;
     setInstalling(true);
     const result = await api('clamav_install', true);
     setInstalling(false);
-    showToast(result.success ? 'Instalator ClamAV zostaĹ‚ uruchomiony.' : result.error, result.success ? 'info' : 'warning');
+    showToast(result.success ? 'Instalator ClamAV został uruchomiony.' : result.error, result.success ? 'info' : 'warning');
   };
 
   const downloadInstaller = async () => {
-    if (!window.confirm('PobraÄ‡ lokalny model Llama 3.2 3B?\\n\\nModel zajmuje okoĹ‚o 2 GB. Pobieranie rozpocznie siÄ™ dopiero po potwierdzeniu.')) return;
+    if (!window.confirm('Pobrać lokalny model Llama 3.2 3B?\\n\\nModel zajmuje około 2 GB. Pobieranie rozpocznie się dopiero po potwierdzeniu.')) return;
     const started = await api('clamav_download_start', true);
     if (!started.success) {
-      showToast(started.error || 'Nie udaĹ‚o siÄ™ rozpoczÄ…Ä‡ pobierania.', 'warning', 12000);
+      showToast(started.error || 'Nie udało się rozpocząć pobierania.', 'warning', 12000);
       return;
     }
     if (started.ready) {
       await refresh();
-      showToast('Instalator ClamAV jest juĹĽ pobrany.', 'success');
+      showToast('Instalator ClamAV jest już pobrany.', 'success');
       return;
     }
     setDownloading(true);
@@ -2120,9 +2120,9 @@ Plik bÄ™dzie moĹĽna przywrĂłciÄ‡ pĂłĹşniej.`)) return;
         setDownloading(false);
         if (state.ready) {
           await refresh();
-          showToast('ClamAV zostaĹ‚ pobrany i sprawdzony. MoĹĽesz teraz uruchomiÄ‡ instalator.', 'success', 12000);
+          showToast('ClamAV został pobrany i sprawdzony. Możesz teraz uruchomić instalator.', 'success', 12000);
         } else {
-          showToast(state.error || 'Pobieranie ClamAV nie powiodĹ‚o siÄ™.', 'warning', 12000);
+          showToast(state.error || 'Pobieranie ClamAV nie powiodło się.', 'warning', 12000);
         }
         break;
       }
@@ -2131,7 +2131,7 @@ Plik bÄ™dzie moĹĽna przywrĂłciÄ‡ pĂłĹşniej.`)) return;
 
   const updateDatabase = async () => {
     setUpdating(true);
-    showToast('AktualizujÄ™ bazÄ™ zagroĹĽeĹ„â€¦', 'info', 300000);
+    showToast('Aktualizuję bazę zagrożeń…', 'info', 300000);
     const result = await api('clamav_update_database');
     setUpdating(false);
     showToast(result.success ? result.message : result.error, result.success ? 'success' : 'warning', 12000);
@@ -2139,13 +2139,13 @@ Plik bÄ™dzie moĹĽna przywrĂłciÄ‡ pĂłĹşniej.`)) return;
   };
 
   const quarantineThreat = async threat => {
-    if (!window.confirm(`PrzenieĹ›Ä‡ ten plik do kwarantanny?
+    if (!window.confirm(`Przenieść ten plik do kwarantanny?
 
 ${threat.file}
 
-Plik nie zostanie usuniÄ™ty i bÄ™dzie moĹĽna go przywrĂłciÄ‡.`)) return;
+Plik nie zostanie usunięty i będzie można go przywrócić.`)) return;
     const result = await api('clamav_quarantine', threat.file, threat.virus);
-    showToast(result.success ? 'Plik zostaĹ‚ bezpiecznie odizolowany.' : result.error,
+    showToast(result.success ? 'Plik został bezpiecznie odizolowany.' : result.error,
       result.success ? 'success' : 'warning');
     if (result.success) {
       setQuarantine(await api('clamav_quarantine_list'));
@@ -2153,11 +2153,11 @@ Plik nie zostanie usuniÄ™ty i bÄ™dzie moĹĽna go przywrĂłciÄ‡.`)) re
   };
 
   const restoreItem = async item => {
-    if (!window.confirm(`PrzywrĂłciÄ‡ plik mimo wykrycia â€ž${item.virus}â€ť?
+    if (!window.confirm(`Przywrócić plik mimo wykrycia „${item.virus}”?
 
 ${item.original_path}`)) return;
     const result = await api('clamav_quarantine_restore', item.id);
-    showToast(result.success ? `PrzywrĂłcono: ${result.path}` : result.error,
+    showToast(result.success ? `Przywrócono: ${result.path}` : result.error,
       result.success ? 'success' : 'warning', 10000);
     setQuarantine(await api('clamav_quarantine_list'));
   };
@@ -2179,8 +2179,8 @@ ${item.original_path}`)) return;
     <div className="security-section">
       <div className="security-head">
         <div>
-          <h2 style={{fontFamily:'var(--fh)',fontSize:'1.35rem'}}>đź›ˇď¸Ź Skaner bezpieczeĹ„stwa</h2>
-          <p style={{fontSize:'.84rem',color:'var(--t2)',marginTop:5}}>Skanowanie plikĂłw, folderĂłw i dyskĂłw jednym lub kilkoma silnikami naraz.</p>
+          <h2 style={{fontFamily:'var(--fh)',fontSize:'1.35rem'}}>🛡️ Skaner bezpieczeństwa</h2>
+          <p style={{fontSize:'.84rem',color:'var(--t2)',marginTop:5}}>Skanowanie plików, folderów i dysków jednym lub kilkoma silnikami naraz.</p>
         </div>
       </div>
 
@@ -2188,20 +2188,20 @@ ${item.original_path}`)) return;
         <div className="security-card">
           <h3>Silnik skanera wymaga instalacji</h3>
           <p>{clamav?.has_installer
-            ? 'Instalator zostaĹ‚ pobrany. Uruchomienie nadal wymaga osobnego potwierdzenia.'
-            : 'ClamAV nie jest czÄ™Ĺ›ciÄ… aplikacji. MoĹĽesz opcjonalnie pobraÄ‡ oficjalny instalator x64 (okoĹ‚o 218 MB).'}</p>
+            ? 'Instalator został pobrany. Uruchomienie nadal wymaga osobnego potwierdzenia.'
+            : 'ClamAV nie jest częścią aplikacji. Możesz opcjonalnie pobrać oficjalny instalator x64 (około 218 MB).'}</p>
           {clamav?.error && <div className="toast toast-warning" style={{marginBottom:14}}>{Ic.warn}<span>{clamav.error}</span></div>}
           <div className="security-actions">
             {clamav?.has_installer ? (
               <button className="btn btn-scan-action" disabled={installing} onClick={install}>
-                {installing ? 'Uruchamianieâ€¦' : 'Zainstaluj ClamAV'}
+                {installing ? 'Uruchamianie…' : 'Zainstaluj ClamAV'}
               </button>
             ) : (
               <button className="btn btn-scan-action" disabled={downloading} onClick={downloadInstaller}>
-                {downloading ? `Pobieranieâ€¦ ${downloadState?.progress || 0}%` : 'Pobierz ClamAV (okoĹ‚o 218 MB)'}
+                {downloading ? `Pobieranie… ${downloadState?.progress || 0}%` : 'Pobierz ClamAV (około 218 MB)'}
               </button>
             )}
-            <button className="btn btn-ghost" onClick={refresh}>SprawdĹş ponownie</button>
+            <button className="btn btn-ghost" onClick={refresh}>Sprawdź ponownie</button>
           </div>
           {downloading && (
             <div style={{marginTop:14}}>
@@ -2220,7 +2220,7 @@ ${item.original_path}`)) return;
           {clamav?.installed && !clamav.database_ready && (
             <div className="toast toast-warning">
               {Ic.warn}
-              <span>Baza zagroĹĽeĹ„ nie jest jeszcze gotowa. Kliknij â€žNapraw i aktualizuj bazÄ™â€ť przed pierwszym skanem.</span>
+              <span>Baza zagrożeń nie jest jeszcze gotowa. Kliknij „Napraw i aktualizuj bazę” przed pierwszym skanem.</span>
             </div>
           )}
 
@@ -2235,20 +2235,20 @@ ${item.original_path}`)) return;
             }}>
             <div className="drop-icon">{Ic.file}</div>
             <div>
-              <strong>PrzeciÄ…gnij tutaj pliki do skanowania</strong>
-              <span>MoĹĽesz upuĹ›ciÄ‡ kilka plikĂłw jednoczeĹ›nie. Nic nie zostanie automatycznie usuniÄ™te.</span>
+              <strong>Przeciągnij tutaj pliki do skanowania</strong>
+              <span>Możesz upuścić kilka plików jednocześnie. Nic nie zostanie automatycznie usunięte.</span>
             </div>
           </div>
 
           <div className="security-card" style={{marginBottom:16}}>
             <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12}}>
               <div>
-                <h3 style={{marginBottom:4}}>Wybierz silniki skanujÄ…ce</h3>
-                <p style={{margin:0}}>MoĹĽesz zaznaczyÄ‡ jeden silnik albo uruchomiÄ‡ kilka rĂłwnoczeĹ›nie.</p>
+                <h3 style={{marginBottom:4}}>Wybierz silniki skanujące</h3>
+                <p style={{margin:0}}>Możesz zaznaczyć jeden silnik albo uruchomić kilka równocześnie.</p>
               </div>
               <div className="security-status">
                 <span className={`status-dot ${usableEngines.length ? 'ok' : 'bad'}`}></span>
-                {engines.length ? `${usableEngines.length} dostÄ™pne Â· ${engines.length} wykryte` : 'Sprawdzanieâ€¦'}
+                {engines.length ? `${usableEngines.length} dostępne · ${engines.length} wykryte` : 'Sprawdzanie…'}
               </div>
             </div>
             <div className="security-engine-grid">
@@ -2266,7 +2266,7 @@ ${item.original_path}`)) return;
                         {engine.id === 'clamav' && <span style={{fontSize:'.65rem',color:'#fbbf24',marginLeft:'6px',background:'rgba(245,158,11,.15)',padding:'2px 7px',borderRadius:'8px',fontWeight:600}}>wolny</span>}
                       </strong>
                       <span className={`security-engine-state ${selected ? 'selected' : usable ? 'ready' : 'missing'}`}>
-                        {selected ? 'âś“ wybrany' : usable ? 'dostÄ™pny' : engine.installed ? 'tylko wykryty' : 'brak'}
+                        {selected ? '✓ wybrany' : usable ? 'dostępny' : engine.installed ? 'tylko wykryty' : 'brak'}
                       </span>
                     </div>
                     <div className="security-engine-description">
@@ -2277,11 +2277,11 @@ ${item.original_path}`)) return;
               })}
             </div>
             {!selectedEngines.length && usableEngines.length > 0 && (
-              <div className="toast toast-warning" style={{marginTop:12}}>{Ic.warn}<span>Wybierz silnik przed rozpoczÄ™ciem skanowania.</span></div>
+              <div className="toast toast-warning" style={{marginTop:12}}>{Ic.warn}<span>Wybierz silnik przed rozpoczęciem skanowania.</span></div>
             )}
             {selectedEngines.length > 1 && (
               <div className="toast toast-info" style={{marginTop:12}}>{Ic.info}<span>
-                Kilka silnikĂłw naraz dokĹ‚adniej sprawdza pliki, ale moĹĽe mocno obciÄ…ĹĽyÄ‡ i spowolniÄ‡ dysk.
+                Kilka silników naraz dokładniej sprawdza pliki, ale może mocno obciążyć i spowolnić dysk.
               </span></div>
             )}
           </div>
@@ -2295,31 +2295,31 @@ ${item.original_path}`)) return;
             <button className="btn btn-ghost" disabled={!selectedEngines.length} onClick={() => chooseAndScan('file')}>{Ic.file} Skanuj plik</button>
             <button className="btn btn-ghost" disabled={!selectedEngines.length} onClick={() => chooseAndScan('folder')}>{Ic.folder} Skanuj folder</button>
             <select className="sel" value={scanMode} onChange={e => setScanMode(e.target.value)}>
-              <option value="quick">Szybki skan â€” zalecany</option>
-              <option value="full">PeĹ‚ny skan â€” wszystkie pliki</option>
+              <option value="quick">Szybki skan — zalecany</option>
+              <option value="full">Pełny skan — wszystkie pliki</option>
             </select>
             <select className="sel" value={selectedDrive} onChange={e => setSelectedDrive(e.target.value)}>
-              <option value="ALL">CaĹ‚y komputer â€” wszystkie dyski</option>
+              <option value="ALL">Cały komputer — wszystkie dyski</option>
               {drives.map(d => <option value={d.letter} key={d.letter}>Dysk {d.letter}: ({d.free_gb} GB wolne)</option>)}
             </select>
             <button className="btn btn-scan-action" disabled={!selectedDrive || !selectedEngines.length} onClick={() => beginScan(null, selectedDrive)}>
               {Ic.shield} {scanMode === 'quick'
                 ? (selectedDrive === 'ALL' ? 'Szybko skanuj komputer' : 'Szybko skanuj dysk')
-                : (selectedDrive === 'ALL' ? 'PeĹ‚ny skan komputera' : 'PeĹ‚ny skan dysku')}
+                : (selectedDrive === 'ALL' ? 'Pełny skan komputera' : 'Pełny skan dysku')}
             </button>
             {clamav?.installed && (
               <button className="btn btn-ghost" disabled={updating} onClick={updateDatabase}>
-                {updating ? <><span className="spinner" style={{width:14,height:14,borderWidth:2}}></span> Aktualizacjaâ€¦</> : <>{Ic.download} Napraw i aktualizuj bazÄ™ ClamAV</>}
+                {updating ? <><span className="spinner" style={{width:14,height:14,borderWidth:2}}></span> Aktualizacja…</> : <>{Ic.download} Napraw i aktualizuj bazę ClamAV</>}
               </button>
             )}
           </div>
 
           <div className="security-grid">
             <div className="security-card">
-              <h3>Jak dziaĹ‚a skanowanie?</h3>
-              <p>Program jedynie sprawdza dane. Wykryte pliki nie sÄ… kasowane automatycznie â€” sam decydujesz, czy przenieĹ›Ä‡ je do kwarantanny.</p>
+              <h3>Jak działa skanowanie?</h3>
+              <p>Program jedynie sprawdza dane. Wykryte pliki nie są kasowane automatycznie — sam decydujesz, czy przenieść je do kwarantanny.</p>
               <div className="path-box">Wybrane: {selectedEngineNames.join(' + ') || 'brak'}</div>
-              {clamav?.installed && <div className="path-box" style={{marginTop:8}}>Baza ClamAV: {clamav.database_path || 'oczekuje na konfiguracjÄ™'}</div>}
+              {clamav?.installed && <div className="path-box" style={{marginTop:8}}>Baza ClamAV: {clamav.database_path || 'oczekuje na konfigurację'}</div>}
             </div>
             <div id="quarantine-drop-zone" className="security-card" 
               onDragEnter={e => { e.preventDefault(); setQuarantineDragActive(true); }}
@@ -2337,9 +2337,9 @@ ${item.original_path}`)) return;
               }}>
               <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:10,flexWrap:'wrap'}}>
                 <h3>Kwarantanna ({quarantine.length})</h3>
-                <button className="btn btn-ghost" onClick={() => onNavigate?.('quarantine')} style={{padding:'6px 10px',fontSize:'.74rem'}}>OtwĂłrz menedĹĽer</button>
+                <button className="btn btn-ghost" onClick={() => onNavigate?.('quarantine')} style={{padding:'6px 10px',fontSize:'.74rem'}}>Otwórz menedżer</button>
               </div>
-              <p>Odizolowane pliki sÄ… przechowywane lokalnie w folderze programu.</p>
+              <p>Odizolowane pliki są przechowywane lokalnie w folderze programu.</p>
               
               {quarantine.length > 0 && !quarantineDragActive && (
                 <div className="quarantine-list">
@@ -2349,7 +2349,7 @@ ${item.original_path}`)) return;
                         <div className="threat-name">{item.virus}</div>
                         <div className="threat-path">{item.original_path}</div>
                       </div>
-                      <button className="btn btn-ghost" disabled={!item.exists} onClick={() => restoreItem(item)}>PrzywrĂłÄ‡</button>
+                      <button className="btn btn-ghost" disabled={!item.exists} onClick={() => restoreItem(item)}>Przywróć</button>
                     </div>
                   ))}
                 </div>
@@ -2384,11 +2384,11 @@ ${item.original_path}`)) return;
                 </div>
                 <div style={{textAlign:'left',flex:1}}>
                   {quarantineDragActive ? (
-                    <strong style={{color:'var(--cyan)'}}>UpuĹ›Ä‡ tutaj aby przenieĹ›Ä‡ do kwarantanny</strong>
+                    <strong style={{color:'var(--cyan)'}}>Upuść tutaj aby przenieść do kwarantanny</strong>
                   ) : (
                     <>
-                      <strong style={{display:'block',marginBottom:'2px'}}>PrzeciÄ…gnij plik tutaj</strong>
-                      <span style={{fontSize:'.78rem',color:'var(--t3)'}}>Plik zostanie odizolowany i bÄ™dzie moĹĽna go przywrĂłciÄ‡.</span>
+                      <strong style={{display:'block',marginBottom:'2px'}}>Przeciągnij plik tutaj</strong>
+                      <span style={{fontSize:'.78rem',color:'var(--t3)'}}>Plik zostanie odizolowany i będzie można go przywrócić.</span>
                     </>
                   )}
                 </div>
@@ -2407,9 +2407,9 @@ ${item.original_path}`)) return;
   );
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════
    QuarantineSection
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════════════════════ */
 function QuarantineSection({ showToast, isActive }) {
   const [items, setItems] = useState([]);
   const [query, setQuery] = useState('');
@@ -2419,36 +2419,36 @@ function QuarantineSection({ showToast, isActive }) {
   const loadItems = useCallback(async () => {
     setLoading(true);
     try { setItems(await api('clamav_quarantine_list') || []); }
-    catch { showToast('Nie udaĹ‚o siÄ™ odczytaÄ‡ kwarantanny.', 'warning'); }
+    catch { showToast('Nie udało się odczytać kwarantanny.', 'warning'); }
     finally { setLoading(false); }
   }, [showToast]);
 
   useEffect(() => { if (isActive) loadItems(); }, [isActive]);
 
   const restore = async item => {
-    if (!window.confirm(`PrzywrĂłciÄ‡ plik mimo wykrycia â€ž${item.virus}â€ť?
+    if (!window.confirm(`Przywrócić plik mimo wykrycia „${item.virus}”?
 
 ${item.original_path}
 
-JeĹ›li plik juĹĽ istnieje, przywrĂłcona kopia otrzyma innÄ… nazwÄ™.`)) return;
+Jeśli plik już istnieje, przywrócona kopia otrzyma inną nazwę.`)) return;
     setBusyId(item.id);
     try {
       const result = await api('clamav_quarantine_restore', item.id);
-      showToast(result?.success ? `PrzywrĂłcono: ${result.path}` : result?.error || 'Nie udaĹ‚o siÄ™ przywrĂłciÄ‡ pliku.', result?.success ? 'success' : 'warning', 12000);
+      showToast(result?.success ? `Przywrócono: ${result.path}` : result?.error || 'Nie udało się przywrócić pliku.', result?.success ? 'success' : 'warning', 12000);
       if (result?.success) setItems(current => current.filter(entry => entry.id !== item.id));
     } finally { setBusyId(null); }
   };
 
   const remove = async item => {
-    if (!window.confirm(`Trwale usunÄ…Ä‡ plik z kwarantanny?
+    if (!window.confirm(`Trwale usunąć plik z kwarantanny?
 
 ${item.original_name}\nWykrycie: ${item.virus}
 
-Tej operacji nie moĹĽna cofnÄ…Ä‡.`)) return;
+Tej operacji nie można cofnąć.`)) return;
     setBusyId(item.id);
     try {
       const result = await api('clamav_quarantine_delete', item.id, true);
-      showToast(result?.success ? 'Plik zostaĹ‚ trwale usuniÄ™ty z kwarantanny.' : result?.error || 'Nie udaĹ‚o siÄ™ usunÄ…Ä‡ pliku.', result?.success ? 'success' : 'warning');
+      showToast(result?.success ? 'Plik został trwale usunięty z kwarantanny.' : result?.error || 'Nie udało się usunąć pliku.', result?.success ? 'success' : 'warning');
       if (result?.success) setItems(current => current.filter(entry => entry.id !== item.id));
     } finally { setBusyId(null); }
   };
@@ -2467,22 +2467,22 @@ Tej operacji nie moĹĽna cofnÄ…Ä‡.`)) return;
   return (
     <div className="quarantine-section">
       <div className="quarantine-head">
-        <div><h2>{Ic.shield} Kwarantanna</h2><p>Odizolowane pliki nie mogÄ… dziaĹ‚aÄ‡ w swojej pierwotnej lokalizacji.</p></div>
-        <button className="btn btn-ghost" onClick={loadItems} disabled={loading}>{Ic.refresh} OdĹ›wieĹĽ</button>
+        <div><h2>{Ic.shield} Kwarantanna</h2><p>Odizolowane pliki nie mogą działać w swojej pierwotnej lokalizacji.</p></div>
+        <button className="btn btn-ghost" onClick={loadItems} disabled={loading}>{Ic.refresh} Odśwież</button>
       </div>
       <div className="quarantine-summary">
         <div><span>Pliki</span><strong>{items.length}</strong></div>
-        <div><span>ZajÄ™te miejsce</span><strong>{items.length ? formatSize(totalSize) : '0 B'}</strong></div>
-        <div><span>Stan</span><strong className={items.some(item => !item.exists) ? 'warning-text' : 'safe-text'}>{items.some(item => !item.exists) ? 'Wymaga uwagi' : 'SpĂłjna'}</strong></div>
+        <div><span>Zajęte miejsce</span><strong>{items.length ? formatSize(totalSize) : '0 B'}</strong></div>
+        <div><span>Stan</span><strong className={items.some(item => !item.exists) ? 'warning-text' : 'safe-text'}>{items.some(item => !item.exists) ? 'Wymaga uwagi' : 'Spójna'}</strong></div>
       </div>
-      <div className="toast toast-warning quarantine-warning">{Ic.warn}<span>Przywracaj plik tylko wtedy, gdy masz pewnoĹ›Ä‡, ĹĽe wykrycie byĹ‚o faĹ‚szywe.</span></div>
-      {items.length > 0 && <div className="search-wrap quarantine-search">{Ic.search}<input className="search-input" value={query} onChange={event => setQuery(event.target.value)} placeholder="Szukaj nazwy, zagroĹĽenia lub pierwotnej lokalizacjiâ€¦" /></div>}
+      <div className="toast toast-warning quarantine-warning">{Ic.warn}<span>Przywracaj plik tylko wtedy, gdy masz pewność, że wykrycie było fałszywe.</span></div>
+      {items.length > 0 && <div className="search-wrap quarantine-search">{Ic.search}<input className="search-input" value={query} onChange={event => setQuery(event.target.value)} placeholder="Szukaj nazwy, zagrożenia lub pierwotnej lokalizacji…" /></div>}
       {loading ? (
-        <div className="state-center"><div className="spinner"></div><p>Wczytywanie kwarantannyâ€¦</p></div>
+        <div className="state-center"><div className="spinner"></div><p>Wczytywanie kwarantanny…</p></div>
       ) : !items.length ? (
-        <div className="state-center">{Ic.check}<h3>Kwarantanna jest pusta</h3><p>Nie ma obecnie ĹĽadnych odizolowanych plikĂłw.</p></div>
+        <div className="state-center">{Ic.check}<h3>Kwarantanna jest pusta</h3><p>Nie ma obecnie żadnych odizolowanych plików.</p></div>
       ) : !visibleItems.length ? (
-        <div className="state-center">{Ic.search}<h3>Brak pasujÄ…cych plikĂłw</h3><p>ZmieĹ„ wyszukiwanÄ… frazÄ™.</p></div>
+        <div className="state-center">{Ic.search}<h3>Brak pasujących plików</h3><p>Zmień wyszukiwaną frazę.</p></div>
       ) : (
         <div className="quarantine-manager-list">
           {visibleItems.map(item => (
@@ -2492,11 +2492,11 @@ Tej operacji nie moĹĽna cofnÄ…Ä‡.`)) return;
                 <div className="quarantine-file-title"><strong>{item.original_name || 'Nieznany plik'}</strong><span>{item.exists ? 'Odizolowany' : 'Brak pliku'}</span></div>
                 <div className="quarantine-detection">{item.virus || 'Nieznane wykrycie'}</div>
                 <div className="quarantine-original-path">{item.original_path}</div>
-                <div className="quarantine-file-meta">{formatWhen(item.quarantined_at)} Â· {item.exists ? formatSize(item.size || 0) : 'plik niedostÄ™pny'}</div>
+                <div className="quarantine-file-meta">{formatWhen(item.quarantined_at)} · {item.exists ? formatSize(item.size || 0) : 'plik niedostępny'}</div>
               </div>
               <div className="quarantine-row-actions">
-                <button className="btn btn-ghost" disabled={!item.exists || busyId === item.id} onClick={() => restore(item)}>PrzywrĂłÄ‡</button>
-                <button className="btn btn-uninstall" disabled={busyId === item.id} onClick={() => remove(item)}>UsuĹ„ trwale</button>
+                <button className="btn btn-ghost" disabled={!item.exists || busyId === item.id} onClick={() => restore(item)}>Przywróć</button>
+                <button className="btn btn-uninstall" disabled={busyId === item.id} onClick={() => remove(item)}>Usuń trwale</button>
               </div>
             </article>
           ))}
@@ -2506,9 +2506,9 @@ Tej operacji nie moĹĽna cofnÄ…Ä‡.`)) return;
   );
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════
    ScanHistorySection
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════════════════════ */
 function ScanHistorySection({ showToast, isActive }) {
   const [entries, setEntries] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -2516,19 +2516,19 @@ function ScanHistorySection({ showToast, isActive }) {
   const loadHistory = useCallback(async () => {
     setLoading(true);
     try { setEntries(await api('scan_history_list') || []); }
-    catch { showToast('Nie udaĹ‚o siÄ™ odczytaÄ‡ historii skanowania.', 'warning'); }
+    catch { showToast('Nie udało się odczytać historii skanowania.', 'warning'); }
     finally { setLoading(false); }
   }, [showToast]);
 
   useEffect(() => { if (isActive) loadHistory(); }, [isActive]);
 
   const clearHistory = async () => {
-    if (!entries.length || !window.confirm('UsunÄ…Ä‡ caĹ‚Ä… historiÄ™ skanowania?\\n\\nNie wpĹ‚ynie to na kwarantannÄ™ ani wyniki obecnego skanu.')) return;
+    if (!entries.length || !window.confirm('Usunąć całą historię skanowania?\\n\\nNie wpłynie to na kwarantannę ani wyniki obecnego skanu.')) return;
     const result = await api('scan_history_clear', true);
     if (result?.success) {
       setEntries([]);
-      showToast('Historia skanowania zostaĹ‚a usuniÄ™ta.', 'success');
-    } else showToast(result?.error || 'Nie udaĹ‚o siÄ™ usunÄ…Ä‡ historii.', 'warning');
+      showToast('Historia skanowania została usunięta.', 'success');
+    } else showToast(result?.error || 'Nie udało się usunąć historii.', 'warning');
   };
 
   const formatWhen = value => {
@@ -2543,41 +2543,41 @@ function ScanHistorySection({ showToast, isActive }) {
     return `${Math.floor(total / 60)} min ${total % 60} s`;
   };
   const resultText = entry => ({
-    success:'ZakoĹ„czono', threats:'Wykryto zagroĹĽenia', partial:'CzÄ™Ĺ›ciowy wynik',
-    error:'BĹ‚Ä…d', cancelled:'Anulowano'
-  }[entry.result] || 'ZakoĹ„czono');
+    success:'Zakończono', threats:'Wykryto zagrożenia', partial:'Częściowy wynik',
+    error:'Błąd', cancelled:'Anulowano'
+  }[entry.result] || 'Zakończono');
 
   return (
     <div className="history-section">
       <div className="history-head">
-        <div><h2>{Ic.layers} Historia skanowania</h2><p>Lokalne podsumowania analiz dyskĂłw i skanĂłw bezpieczeĹ„stwa.</p></div>
+        <div><h2>{Ic.layers} Historia skanowania</h2><p>Lokalne podsumowania analiz dysków i skanów bezpieczeństwa.</p></div>
         <div className="history-actions">
-          <button className="btn btn-ghost" onClick={loadHistory} disabled={loading}>{Ic.refresh} OdĹ›wieĹĽ</button>
-          <button className="btn btn-uninstall" onClick={clearHistory} disabled={!entries.length}>WyczyĹ›Ä‡ historiÄ™</button>
+          <button className="btn btn-ghost" onClick={loadHistory} disabled={loading}>{Ic.refresh} Odśwież</button>
+          <button className="btn btn-uninstall" onClick={clearHistory} disabled={!entries.length}>Wyczyść historię</button>
         </div>
       </div>
-      <div className="toast toast-info history-privacy">{Ic.info}<span>Historia nie zawiera nazw ani peĹ‚nych Ĺ›cieĹĽek skanowanych plikĂłw.</span></div>
+      <div className="toast toast-info history-privacy">{Ic.info}<span>Historia nie zawiera nazw ani pełnych ścieżek skanowanych plików.</span></div>
       {loading ? (
-        <div className="state-center"><div className="spinner"></div><p>Wczytywanie historiiâ€¦</p></div>
+        <div className="state-center"><div className="spinner"></div><p>Wczytywanie historii…</p></div>
       ) : !entries.length ? (
-        <div className="state-center">{Ic.layers}<h3>Historia jest pusta</h3><p>Po zakoĹ„czeniu analizy dyskĂłw lub skanu bezpieczeĹ„stwa wynik pojawi siÄ™ tutaj.</p></div>
+        <div className="state-center">{Ic.layers}<h3>Historia jest pusta</h3><p>Po zakończeniu analizy dysków lub skanu bezpieczeństwa wynik pojawi się tutaj.</p></div>
       ) : (
         <div className="history-list">
           {entries.map(entry => (
             <article className={`history-row result-${entry.result || 'success'}`} key={entry.id}>
               <span className="history-kind-icon">{entry.kind === 'disk' ? Ic.disc : Ic.shield}</span>
               <div className="history-main">
-                <div className="history-title"><strong>{entry.kind === 'disk' ? 'Analiza dyskĂłw' : 'Skan bezpieczeĹ„stwa'}</strong>
+                <div className="history-title"><strong>{entry.kind === 'disk' ? 'Analiza dysków' : 'Skan bezpieczeństwa'}</strong>
                   <span className={`history-result result-${entry.result || 'success'}`}>{resultText(entry)}</span></div>
                 <div className="history-target">{entry.target}</div>
                 <div className="history-meta">
                   <span>{formatWhen(entry.finished_at)}</span><span>Czas: {formatDuration(entry.elapsed_seconds)}</span>
                   {entry.kind === 'disk' ? <span>Foldery: {entry.folders_found || 0}</span> : <>
                     <span>Pliki: {Number(entry.scanned || 0).toLocaleString('pl-PL')}</span>
-                    <span>ZagroĹĽenia: {entry.infected || 0}</span>
+                    <span>Zagrożenia: {entry.infected || 0}</span>
                   </>}
                 </div>
-                {entry.engines?.length > 0 && <div className="history-engines">{entry.engines.join(' + ')} Â· {entry.mode === 'quick' ? 'szybki' : 'peĹ‚ny'}</div>}
+                {entry.engines?.length > 0 && <div className="history-engines">{entry.engines.join(' + ')} · {entry.mode === 'quick' ? 'szybki' : 'pełny'}</div>}
               </div>
             </article>
           ))}
@@ -2587,9 +2587,9 @@ function ScanHistorySection({ showToast, isActive }) {
   );
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════
    HomeSection
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════════════════════ */
 function HomeSection({ onNavigate }) {
   const [overview, setOverview] = useState({loading:true, drives:[], engines:[], cleaner:null, status:null});
 
@@ -2620,8 +2620,8 @@ function HomeSection({ onNavigate }) {
         <div className="home-hero-icon">{Ic.shield}</div>
         <div>
           <span className="home-eyebrow">Smart Assistant Maciek</span>
-          <h2>Co chcesz dziĹ› sprawdziÄ‡?</h2>
-          <p>NajwaĹĽniejsze narzÄ™dzia i bieĹĽÄ…cy stan komputera w jednym miejscu.</p>
+          <h2>Co chcesz dziś sprawdzić?</h2>
+          <p>Najważniejsze narzędzia i bieżący stan komputera w jednym miejscu.</p>
         </div>
       </div>
 
@@ -2629,24 +2629,24 @@ function HomeSection({ onNavigate }) {
         <div className="system-overview-head">
           <div><h3>Stan komputera</h3><p>Szybkie podsumowanie bez uruchamiania skanowania</p></div>
           <button className="btn btn-ghost" onClick={loadOverview} disabled={overview.loading}>
-            {overview.loading ? 'Sprawdzanieâ€¦' : 'OdĹ›wieĹĽ stan'}
+            {overview.loading ? 'Sprawdzanie…' : 'Odśwież stan'}
           </button>
         </div>
         <div className="system-overview-grid">
           <button className={`overview-card ${crowdedDrives.length ? 'warning' : 'ok'}`} onClick={() => onNavigate('drives')}>
             <span className="overview-icon">{Ic.hdd}</span>
-            <div><span>Dyski</span><strong>{overview.loading ? 'Sprawdzanieâ€¦' : `${overview.drives.length} wykryte`}</strong>
-              <small>{overview.drives.length ? `${totalFreeGB.toFixed(1)} GB wolnego${crowdedDrives.length ? ` Â· ${crowdedDrives.length} prawie peĹ‚ny` : ''}` : 'Brak danych'}</small></div>
+            <div><span>Dyski</span><strong>{overview.loading ? 'Sprawdzanie…' : `${overview.drives.length} wykryte`}</strong>
+              <small>{overview.drives.length ? `${totalFreeGB.toFixed(1)} GB wolnego${crowdedDrives.length ? ` · ${crowdedDrives.length} prawie pełny` : ''}` : 'Brak danych'}</small></div>
           </button>
           <button className={`overview-card ${readyEngines.length ? 'ok' : 'warning'}`} onClick={() => onNavigate('security')}>
             <span className="overview-icon">{Ic.shield}</span>
-            <div><span>Ochrona</span><strong>{overview.loading ? 'Sprawdzanieâ€¦' : `${readyEngines.length} gotowe`}</strong>
+            <div><span>Ochrona</span><strong>{overview.loading ? 'Sprawdzanie…' : `${readyEngines.length} gotowe`}</strong>
               <small>{installedEngines.length ? installedEngines.map(engine => engine.name).join(', ') : 'Nie wykryto aktywnego silnika'}</small></div>
           </button>
           <button className={`overview-card ${overview.cleaner?.available ? 'ok' : 'warning'}`} onClick={() => onNavigate('cleaner')}>
             <span className="overview-icon">{Ic.trash}</span>
-            <div><span>Cleaner</span><strong>{overview.loading ? 'Sprawdzanieâ€¦' : overview.cleaner?.available ? 'Gotowy' : 'NarzÄ™dzia plikowe'}</strong>
-              <small>{overview.cleaner?.engine || 'Silnik nie zostaĹ‚ znaleziony'}</small></div>
+            <div><span>Cleaner</span><strong>{overview.loading ? 'Sprawdzanie…' : overview.cleaner?.available ? 'Gotowy' : 'Narzędzia plikowe'}</strong>
+              <small>{overview.cleaner?.engine || 'Silnik nie został znaleziony'}</small></div>
           </button>
           <div className="overview-card neutral">
             <span className="overview-icon">{Ic.info}</span>
@@ -2657,19 +2657,19 @@ function HomeSection({ onNavigate }) {
       </section>
 
       <div className="home-actions">
-        <button className="home-action primary" onClick={() => onNavigate('drives')}><span>{Ic.disc}</span><div><strong>Analiza dyskĂłw</strong><small>ZnajdĹş duĹĽe foldery, gry i aplikacje</small></div></button>
-        <button className="home-action" onClick={() => onNavigate('security')}><span>{Ic.shield}</span><div><strong>Skaner bezpieczeĹ„stwa</strong><small>Przeskanuj plik, folder, dysk lub komputer</small></div></button>
-        <button className="home-action" onClick={() => onNavigate('cleaner')}><span>{Ic.trash}</span><div><strong>Cleaner</strong><small>Najpierw sprawdĹş, potem bezpiecznie wyczyĹ›Ä‡</small></div></button>
-        <button className="home-action" onClick={() => onNavigate('history')}><span>{Ic.layers}</span><div><strong>Historia skanowania</strong><small>Zobacz wczeĹ›niejsze wyniki i czas skanĂłw</small></div></button>
-        <button className="home-action" onClick={() => onNavigate('quarantine')}><span>{Ic.shield}</span><div><strong>Kwarantanna</strong><small>ZarzÄ…dzaj bezpiecznie odizolowanymi plikami</small></div></button>
+        <button className="home-action primary" onClick={() => onNavigate('drives')}><span>{Ic.disc}</span><div><strong>Analiza dysków</strong><small>Znajdź duże foldery, gry i aplikacje</small></div></button>
+        <button className="home-action" onClick={() => onNavigate('security')}><span>{Ic.shield}</span><div><strong>Skaner bezpieczeństwa</strong><small>Przeskanuj plik, folder, dysk lub komputer</small></div></button>
+        <button className="home-action" onClick={() => onNavigate('cleaner')}><span>{Ic.trash}</span><div><strong>Cleaner</strong><small>Najpierw sprawdź, potem bezpiecznie wyczyść</small></div></button>
+        <button className="home-action" onClick={() => onNavigate('history')}><span>{Ic.layers}</span><div><strong>Historia skanowania</strong><small>Zobacz wcześniejsze wyniki i czas skanów</small></div></button>
+        <button className="home-action" onClick={() => onNavigate('quarantine')}><span>{Ic.shield}</span><div><strong>Kwarantanna</strong><small>Zarządzaj bezpiecznie odizolowanymi plikami</small></div></button>
       </div>
     </div>
   );
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════
    DrivesSection
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════════════════════ */
 function DrivesSection({ showToast, onAskAI, onFoldersUpdate, safetyMode='safe' }) {
   const [drives, setDrives] = useState([]);
   const [selectedDrives, setSelectedDrives] = useState([]);
@@ -2714,7 +2714,7 @@ function DrivesSection({ showToast, onAskAI, onFoldersUpdate, safetyMode='safe' 
       showToast(
         availableDrives.length
           ? `Wykryto dyski: ${availableDrives.map(drive => drive.letter + ':').join(', ')}`
-          : (lastError ? 'Windows nie odpowiedziaĹ‚ podczas wykrywania dyskĂłw.' : 'Nie wykryto dostÄ™pnych dyskĂłw.'),
+          : (lastError ? 'Windows nie odpowiedział podczas wykrywania dysków.' : 'Nie wykryto dostępnych dysków.'),
         availableDrives.length ? 'success' : 'warning'
       );
     }
@@ -2810,8 +2810,8 @@ function DrivesSection({ showToast, onAskAI, onFoldersUpdate, safetyMode='safe' 
         ...current,
         [folder.path]: result?.success
           ? {...result, loading:false}
-          : {loading:false, status:'caution', label:'Nie udaĹ‚o siÄ™ przeanalizowaÄ‡',
-             comment:result?.comment || 'SprawdĹş wybrany tryb AI w ustawieniach.'}
+          : {loading:false, status:'caution', label:'Nie udało się przeanalizować',
+             comment:result?.comment || 'Sprawdź wybrany tryb AI w ustawieniach.'}
       }));
     });
   };
@@ -2846,23 +2846,23 @@ function DrivesSection({ showToast, onAskAI, onFoldersUpdate, safetyMode='safe' 
     setSnapshotMeta(null);
     setFolderQuery('');
     
-    setScanInfo({progress:0,status:'Przygotowanieâ€¦',current_path:'',folders_found:0,elapsed_seconds:0,eta_seconds:null});
+    setScanInfo({progress:0,status:'Przygotowanie…',current_path:'',folders_found:0,elapsed_seconds:0,eta_seconds:null});
     const drivesToScan = wholeComputer || selectedDrives.length === drives.length ? ['ALL'] : selectedDrives;
 
     try {
       const started = await api('disk_scan_start', drivesToScan, minSizeBytes / (1024 * 1024));
-      if (!started.success) throw new Error(started.error || 'Nie udaĹ‚o siÄ™ rozpoczÄ…Ä‡ analizy.');
+      if (!started.success) throw new Error(started.error || 'Nie udało się rozpocząć analizy.');
       diskScanIdRef.current = started.scan_id;
       while (true) {
         await new Promise(resolve => setTimeout(resolve, 500));
         const state = await api('disk_scan_progress', started.scan_id);
-        if (!state) throw new Error('Aplikacja nie zwrĂłciĹ‚a postÄ™pu skanowania.');
+        if (!state) throw new Error('Aplikacja nie zwróciła postępu skanowania.');
         setScanInfo(state);
         if (!state.active) {
           diskScanIdRef.current = null;
           if (state.cancelled) {
             setScanning(false);
-            showToast('Analiza dyskĂłw zostaĹ‚a anulowana.', 'info');
+            showToast('Analiza dysków została anulowana.', 'info');
             break;
           }
           const result = state.results || [];
@@ -2872,9 +2872,9 @@ function DrivesSection({ showToast, onAskAI, onFoldersUpdate, safetyMode='safe' 
           setSnapshotMeta(state.snapshot || null);
           setScanning(false);
           if (state.warnings?.length) {
-            showToast(`Znaleziono ${result.length} folderĂłw. PominiÄ™to czÄ™Ĺ›Ä‡ niedostÄ™pnych miejsc.`, 'warning', 12000);
+            showToast(`Znaleziono ${result.length} folderów. Pominięto część niedostępnych miejsc.`, 'warning', 12000);
           } else {
-            showToast(`âś“ Znaleziono ${result.length} folderĂłw powyĹĽej ${formatSizeThreshold(minSizeBytes)}`, 'success');
+            showToast(`✓ Znaleziono ${result.length} folderów powyżej ${formatSizeThreshold(minSizeBytes)}`, 'success');
           }
           break;
         }
@@ -2882,12 +2882,12 @@ function DrivesSection({ showToast, onAskAI, onFoldersUpdate, safetyMode='safe' 
     } catch (err) {
       diskScanIdRef.current = null;
       setScanning(false);
-      showToast(`BĹ‚Ä…d podczas skanowania dyskĂłw: ${err.message || err}`, 'warning');
+      showToast(`Błąd podczas skanowania dysków: ${err.message || err}`, 'warning');
     }
   };
 
   const formatDuration = seconds => {
-    if (seconds === null || seconds === undefined) return 'obliczanieâ€¦';
+    if (seconds === null || seconds === undefined) return 'obliczanie…';
     if (seconds < 60) return `${seconds} s`;
     const minutes = Math.floor(seconds / 60);
     return `${minutes} min ${seconds % 60} s`;
@@ -2919,11 +2919,11 @@ function DrivesSection({ showToast, onAskAI, onFoldersUpdate, safetyMode='safe' 
       }
       return [...withoutOldResult, {
         path: status.registration_path,
-        name: `${folder.name} â€” nieaktualny wpis Epic`,
+        name: `${folder.name} — nieaktualny wpis Epic`,
         drive: String(status.registration_path).slice(0, 1).toUpperCase(),
         size_mb: 0.001,
         size_gb: 0,
-        type: 'PozostaĹ‚oĹ›ci',
+        type: 'Pozostałości',
         level: 0,
         target_path: folder.path,
         leftover_reason: 'Epic Games nadal ma wpis instalacji, ale katalog gry nie istnieje.'
@@ -2932,7 +2932,7 @@ function DrivesSection({ showToast, onAskAI, onFoldersUpdate, safetyMode='safe' 
   };
 
   const verifyUninstallResult = async folder => {
-    // Deinstalator dziaĹ‚a poza aplikacjÄ…, wiÄ™c sprawdzamy realny folder.
+    // Deinstalator działa poza aplikacją, więc sprawdzamy realny folder.
     for (let attempt = 0; attempt < 150; attempt += 1) {
       await new Promise(resolve => setTimeout(resolve, 2000));
       try {
@@ -2940,7 +2940,7 @@ function DrivesSection({ showToast, onAskAI, onFoldersUpdate, safetyMode='safe' 
         if (status?.removed) {
           replaceRemovedSoftware(folder, status);
           showToast(status.stale_registration
-            ? `Folder ${folder.name} usuniÄ™to, ale wykryto pozostawiony wpis Epic Games.`
+            ? `Folder ${folder.name} usunięto, ale wykryto pozostawiony wpis Epic Games.`
             : `Potwierdzono odinstalowanie: ${folder.name}.`,
             status.stale_registration ? 'warning' : 'success', 12000);
           return;
@@ -2952,11 +2952,11 @@ function DrivesSection({ showToast, onAskAI, onFoldersUpdate, safetyMode='safe' 
   const handleDeleteFolder = async folder => {
     const isSoftware = folder.type === 'Gry' || folder.type === 'Aplikacje';
     if (isSoftware) {
-      if (!window.confirm(`UruchomiÄ‡ oficjalne odinstalowanie?
+      if (!window.confirm(`Uruchomić oficjalne odinstalowanie?
 
 ${folder.name}\n${folder.path}
 
-Program nie skasuje folderu rÄ™cznie.`)) return;
+Program nie skasuje folderu ręcznie.`)) return;
       try {
         const result = await api('uninstall_folder_software', folder.path, folder.name);
         if (result?.removed) {
@@ -2965,43 +2965,43 @@ Program nie skasuje folderu rÄ™cznie.`)) return;
           return;
         }
         if (result.success && result.verification_required) verifyUninstallResult(folder);
-        showToast(result.message || 'Nie udaĹ‚o siÄ™ uruchomiÄ‡ deinstalatora.', result.success ? 'success' : 'warning', 12000);
+        showToast(result.message || 'Nie udało się uruchomić deinstalatora.', result.success ? 'success' : 'warning', 12000);
       } catch {
-        showToast('Nie udaĹ‚o siÄ™ uruchomiÄ‡ deinstalatora.', 'warning');
+        showToast('Nie udało się uruchomić deinstalatora.', 'warning');
       }
       return;
     }
 
-    if (!window.confirm(`PrzenieĹ›Ä‡ folder do Kosza?
+    if (!window.confirm(`Przenieść folder do Kosza?
 
 ${folder.name}\n(${folder.size_gb} GB)
 
-OperacjÄ™ bÄ™dzie moĹĽna cofnÄ…Ä‡.`)) return;
+Operację będzie można cofnąć.`)) return;
     try {
       const result = await api('trash_folder', folder.path);
       showToast(result.message, result.success ? 'success' : 'warning', 10000);
       if (result.success) setFolders(current => current.filter(item => item.path !== folder.path));
     } catch {
-      showToast('Nie udaĹ‚o siÄ™ przenieĹ›Ä‡ folderu do Kosza.', 'warning');
+      showToast('Nie udało się przenieść folderu do Kosza.', 'warning');
     }
   };
 
   const handleDeleteFolderDeep = async (folder) => {
     if (!window.confirm(
-      `đź’€ USUĹ DO ZERA:\n${folder.name}\n(${folder.size_gb} GB)
+      `💀 USUŃ DO ZERA:\n${folder.name}\n(${folder.size_gb} GB)
 
 ` +
-      `âš ď¸Ź TrwaĹ‚e usuniÄ™cie BEZ KOSZA!\nTej operacji nie moĹĽna cofnÄ…Ä‡.
+      `⚠️ Trwałe usunięcie BEZ KOSZA!\nTej operacji nie można cofnąć.
 
-KontynuowaÄ‡?`
+Kontynuować?`
     )) return;
 
-    showToast(`đź’€ TrwaĹ‚e usuwanie: ${folder.name}â€¦`, 'warning', 10000);
+    showToast(`💀 Trwałe usuwanie: ${folder.name}…`, 'warning', 10000);
     try {
       const results = await api('delete_folder_permanently', folder.path, true);
       const result = Array.isArray(results) ? results[0] : null;
       if (result?.success) {
-        showToast(`âś… Folder ${folder.name} caĹ‚kowicie usuniÄ™ty. Odzyskano ${folder.size_gb} GB.`, 'success');
+        showToast(`✅ Folder ${folder.name} całkowicie usunięty. Odzyskano ${folder.size_gb} GB.`, 'success');
         setFolders(current => current.filter(item => item.path !== folder.path));
         return;
       }
@@ -3009,13 +3009,13 @@ KontynuowaÄ‡?`
         const elevate = window.confirm(
           `${result.status}
 
-UruchomiÄ‡ Smart Assistant ponownie jako administrator?\n` +
-          `Windows pokaĹĽe wĹ‚asne okno zgody. Po ponownym uruchomieniu powtĂłrz usuwanie.`
+Uruchomić Smart Assistant ponownie jako administrator?\n` +
+          `Windows pokaże własne okno zgody. Po ponownym uruchomieniu powtórz usuwanie.`
         );
         if (elevate) {
           const elevated = await api('restart_as_admin', true);
           showToast(
-            elevated?.message || 'Nie udaĹ‚o siÄ™ uruchomiÄ‡ jako administrator.',
+            elevated?.message || 'Nie udało się uruchomić jako administrator.',
             elevated?.success ? 'success' : 'warning',
             12000
           );
@@ -3024,18 +3024,18 @@ UruchomiÄ‡ Smart Assistant ponownie jako administrator?\n` +
         }
         return;
       }
-      showToast(`âťŚ ${result?.status || 'Nie udaĹ‚o siÄ™ usunÄ…Ä‡ folderu.'}`, 'warning', 12000);
+      showToast(`❌ ${result?.status || 'Nie udało się usunąć folderu.'}`, 'warning', 12000);
     } catch {
-      showToast('âťŚ Nie udaĹ‚o siÄ™ wykonaÄ‡ operacji usuwania.', 'warning', 12000);
+      showToast('❌ Nie udało się wykonać operacji usuwania.', 'warning', 12000);
     }
   };
 
   const typeColor = (type) => {
     if (type === 'System') return '#f59e0b';
-    if (type === 'UĹĽytkownik') return '#06b6d4';
+    if (type === 'Użytkownik') return '#06b6d4';
     if (type === 'Gry') return '#f43f5e';
     if (type === 'Aplikacje') return '#6366f1';
-    if (type === 'PozostaĹ‚oĹ›ci') return '#f97316';
+    if (type === 'Pozostałości') return '#f97316';
     return '#94a3b8';
   };
 
@@ -3073,13 +3073,13 @@ UruchomiÄ‡ Smart Assistant ponownie jako administrator?\n` +
       <div className="drives-header">
         <div>
           <h2 style={{display:'flex',alignItems:'center',gap:10}}>
-            {Ic.disc} Analiza DyskĂłw
+            {Ic.disc} Analiza Dysków
           </h2>
           <p style={{fontSize:'.85rem',color:'var(--t2)',marginTop:4}}>
-            ZnajdĹş najwiÄ™ksze foldery
+            Znajdź największe foldery
           </p>
           <p style={{fontSize:'.73rem',color:'var(--amber)',marginTop:4,display:'flex',alignItems:'center',gap:4}}>
-            {Ic.warn} PeĹ‚ne skanowanie ~1-3 min
+            {Ic.warn} Pełne skanowanie ~1-3 min
           </p>
         </div>
           <div className="scan-controls">
@@ -3105,7 +3105,7 @@ UruchomiÄ‡ Smart Assistant ponownie jako administrator?\n` +
             </select>
           </label>
           <button className="btn btn-ghost" onClick={() => loadDrives(true)} disabled={loadingDrives || scanning}>
-            {Ic.hdd} OdĹ›wieĹĽ dyski
+            {Ic.hdd} Odśwież dyski
           </button>
           <button className="btn btn-ghost" onClick={selectAll} disabled={loadingDrives}>
             Zaznacz wszystkie
@@ -3117,9 +3117,9 @@ UruchomiÄ‡ Smart Assistant ponownie jako administrator?\n` +
             className="btn btn-ghost"
             onClick={() => handleScan(true)}
             disabled={scanning || loadingDrives || drives.length === 0}
-            title="Przeskanuj wszystkie dostÄ™pne dyski"
+            title="Przeskanuj wszystkie dostępne dyski"
           >
-            {Ic.hdd} CaĹ‚y komputer
+            {Ic.hdd} Cały komputer
           </button>
           <button 
             className="btn btn-ghost" 
@@ -3128,7 +3128,7 @@ UruchomiÄ‡ Smart Assistant ponownie jako administrator?\n` +
             disabled={scanning || selectedDrives.length === 0}
           >
             {scanning ? (
-              <><span className="spinner" style={{width:14,height:14,borderWidth:2}}></span> Skanowanieâ€¦</>
+              <><span className="spinner" style={{width:14,height:14,borderWidth:2}}></span> Skanowanie…</>
             ) : (
               <>{Ic.search} Skanuj dyski</>
             )}
@@ -3139,13 +3139,13 @@ UruchomiÄ‡ Smart Assistant ponownie jako administrator?\n` +
       {loadingDrives ? (
         <div className="state-center" style={{padding:'40px 0'}}>
           <div className="spinner"></div>
-          <p>Ĺadowanie dostÄ™pnych dyskĂłwâ€¦</p>
+          <p>Ładowanie dostępnych dysków…</p>
         </div>
       ) : drives.length === 0 ? (
         <div className="state-center" style={{padding:'40px 0'}}>
           {Ic.warn}
-          <h3>Brak dostÄ™pnych dyskĂłw</h3>
-          <p>{driveLoadError ? 'Windows chwilowo nie zwrĂłciĹ‚ listy dyskĂłw.' : 'Nie znaleziono lokalnych dyskĂłw.'}</p>
+          <h3>Brak dostępnych dysków</h3>
+          <p>{driveLoadError ? 'Windows chwilowo nie zwrócił listy dysków.' : 'Nie znaleziono lokalnych dysków.'}</p>
           <button className="btn btn-primary" onClick={() => loadDrives(true)}>
             {Ic.hdd} Wykryj dyski ponownie
           </button>
@@ -3162,7 +3162,7 @@ UruchomiÄ‡ Smart Assistant ponownie jako administrator?\n` +
                   <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start'}}>
                     <div className="drive-letter">{drive.letter}:</div>
                     {selectedDrives.includes(drive.letter) && (
-                      <div style={{color:'var(--cyan)',fontSize:'1.2rem'}}>âś“</div>
+                      <div style={{color:'var(--cyan)',fontSize:'1.2rem'}}>✓</div>
                     )}
                   </div>
                   <div className="drive-usage">
@@ -3181,18 +3181,18 @@ UruchomiÄ‡ Smart Assistant ponownie jako administrator?\n` +
                   </div>
                 </div>
                 
-                {/* Przycisk szybkiego czyszczenia jest dostÄ™pny tylko Ĺ›wiadomie w trybie zaawansowanym. */}
+                {/* Przycisk szybkiego czyszczenia jest dostępny tylko świadomie w trybie zaawansowanym. */}
                 {safetyMode === 'advanced' && <div style={{marginTop:12}} onClick={e => e.stopPropagation()}>
                   <button 
                     className="btn btn-primary" 
                     onClick={async () => {
                       if (!confirm(`Szybkie czyszczenie dysku ${drive.letter}:
 
-âś“ Windows Disk Cleanup\nâś“ WyĹ‚Ä…czenie hibernacji (hiberfil.sys)\nâś“ Czyszczenie Windows Update
+✓ Windows Disk Cleanup\n✓ Wyłączenie hibernacji (hiberfil.sys)\n✓ Czyszczenie Windows Update
 
-MoĹĽesz odzyskaÄ‡ kilka GB.
+Możesz odzyskać kilka GB.
 
-KontynuowaÄ‡?`)) return;
+Kontynuować?`)) return;
                       
                       showToast(`Szybkie czyszczenie ${drive.letter}: - trwa...`, 'info', 15000);
                       
@@ -3206,16 +3206,16 @@ KontynuowaÄ‡?`)) return;
                       const result = await api('cleanup_windows_update');
                       
                       if (result.success) {
-                        showToast(`âś… Szybkie czyszczenie ${drive.letter}: zakoĹ„czone!`, 'success', 10000);
+                        showToast(`✅ Szybkie czyszczenie ${drive.letter}: zakończone!`, 'success', 10000);
                         loadDrives(true);
                       } else {
-                        showToast(`CzÄ™Ĺ›ciowo wykonano. ${result.error || ''}`, 'warning');
+                        showToast(`Częściowo wykonano. ${result.error || ''}`, 'warning');
                       }
                     }}
                     style={{fontSize:'.85rem',padding:'6px 12px',width:'100%'}}
                     title="Disk Cleanup + Hibernacja + Windows Update"
                   >
-                    âšˇ Szybkie czyszczenie
+                    ⚡ Szybkie czyszczenie
                   </button>
                 </div>}
               </div>
@@ -3224,19 +3224,19 @@ KontynuowaÄ‡?`)) return;
 
           {scanning && (
             <div className="state-center" style={{padding:'50px 0'}}>
-              <h3>{scanInfo.status || 'Skanowanie dyskĂłwâ€¦'}</h3>
+              <h3>{scanInfo.status || 'Skanowanie dysków…'}</h3>
               <div className="progress-container" style={{width:'min(620px,90%)',marginTop:6}}>
                 <div className="progress-fill" style={{width:`${scanInfo.progress || 0}%`}}></div>
               </div>
               <div className="progress-percent">{scanInfo.progress || 0}%</div>
               <p>
-                Czas: {formatDuration(scanInfo.elapsed_seconds || 0)} â€˘ PozostaĹ‚o okoĹ‚o: {formatDuration(scanInfo.eta_seconds)} â€˘ Znaleziono: {scanInfo.folders_found || 0}
+                Czas: {formatDuration(scanInfo.elapsed_seconds || 0)} • Pozostało około: {formatDuration(scanInfo.eta_seconds)} • Znaleziono: {scanInfo.folders_found || 0}
               </p>
               {scanInfo.current_path && <div className="scan-current-file" style={{maxWidth:700}}>{scanInfo.current_path}</div>}
-              <p style={{fontSize:'.72rem',color:'var(--t3)'}}>Szacunek moĹĽe siÄ™ zmieniaÄ‡, poniewaĹĽ foldery majÄ… rĂłĹĽnÄ… liczbÄ™ plikĂłw.</p>
+              <p style={{fontSize:'.72rem',color:'var(--t3)'}}>Szacunek może się zmieniać, ponieważ foldery mają różną liczbę plików.</p>
               <button className="btn btn-uninstall" onClick={async () => {
                 if (diskScanIdRef.current) await api('disk_scan_abort', diskScanIdRef.current);
-              }}>{Ic.x} Anuluj analizÄ™</button>
+              }}>{Ic.x} Anuluj analizę</button>
             </div>
           )}
 
@@ -3244,22 +3244,22 @@ KontynuowaÄ‡?`)) return;
             <>
               <div className="disk-monitor-panel">
                 <div className="disk-monitor-head">
-                  <div><span>{Ic.layers}</span><div><strong>Monitor zajÄ™toĹ›ci dysku</strong><small>
+                  <div><span>{Ic.layers}</span><div><strong>Monitor zajętości dysku</strong><small>
                     {snapshotMeta?.created_at
-                      ? `${snapshotMeta.restored ? 'PrzywrĂłcono lokalny wynik z ' : 'Ostatnia analiza: '}${new Date(snapshotMeta.created_at).toLocaleString('pl-PL')}`
-                      : 'PorĂłwnanie z poprzedniÄ… analizÄ… tych samych dyskĂłw'}
+                      ? `${snapshotMeta.restored ? 'Przywrócono lokalny wynik z ' : 'Ostatnia analiza: '}${new Date(snapshotMeta.created_at).toLocaleString('pl-PL')}`
+                      : 'Porównanie z poprzednią analizą tych samych dysków'}
                   </small></div></div>
                   {diskComparison?.has_previous && <span className="comparison-count">{diskComparison.changes?.length || 0} istotnych zmian</span>}
                 </div>
                 {!diskComparison?.has_previous ? (
-                  <div className="disk-monitor-empty">Po nastÄ™pnej analizie tego samego zestawu dyskĂłw pokaĹĽemy, ktĂłre foldery urosĹ‚y lub zmalaĹ‚y.</div>
+                  <div className="disk-monitor-empty">Po następnej analizie tego samego zestawu dysków pokażemy, które foldery urosły lub zmalały.</div>
                 ) : diskComparison.changes?.length ? (
                   <div className="disk-change-list">
                     {diskComparison.changes.slice(0,8).map((change,index) => (
                       <div key={`${change.path}-${index}`} className={`disk-change-row ${change.delta_bytes > 0 ? 'grown' : 'shrunk'}`}>
-                        <span className="disk-change-icon">{change.delta_bytes > 0 ? 'â†‘' : 'â†“'}</span>
+                        <span className="disk-change-icon">{change.delta_bytes > 0 ? '↑' : '↓'}</span>
                         <div><strong>{change.name}</strong><small>{change.path}</small></div>
-                        <b>{change.delta_bytes > 0 ? '+' : 'â’'}{formatDelta(change.delta_bytes)}</b>
+                        <b>{change.delta_bytes > 0 ? '+' : '−'}{formatDelta(change.delta_bytes)}</b>
                       </div>
                     ))}
                   </div>
@@ -3279,11 +3279,11 @@ KontynuowaÄ‡?`)) return;
                 </div>
                 <div style={{display:'flex',gap:10,alignItems:'center',flexWrap:'wrap'}}>
                   <select className="sel" value={folderSort} onChange={e => setFolderSort(e.target.value)}
-                    title="Sortowanie znalezionych folderĂłw">
-                    <option value="size_desc">Rozmiar: najwiÄ™ksze</option>
+                    title="Sortowanie znalezionych folderów">
+                    <option value="size_desc">Rozmiar: największe</option>
                     <option value="size_asc">Rozmiar: najmniejsze</option>
-                    <option value="name_asc">Nazwa: Aâ€“Z</option>
-                    <option value="name_desc">Nazwa: Zâ€“A</option>
+                    <option value="name_asc">Nazwa: A–Z</option>
+                    <option value="name_desc">Nazwa: Z–A</option>
                     <option value="type_asc">Typ folderu</option>
                     <option value="drive_asc">Dysk</option>
                   </select>
@@ -3291,10 +3291,10 @@ KontynuowaÄ‡?`)) return;
                     {Ic.search}
                     <input className="search-input" type="text"
                       style={{paddingRight:44}}
-                      placeholder="Szukaj nazwy, Ĺ›cieĹĽki lub typu folderuâ€¦"
+                      placeholder="Szukaj nazwy, ścieżki lub typu folderu…"
                       value={folderQuery} onChange={e => setFolderQuery(e.target.value)}/>
                     {folderQuery && (
-                      <button type="button" className="close-btn" title="WyczyĹ›Ä‡ wyszukiwanie"
+                      <button type="button" className="close-btn" title="Wyczyść wyszukiwanie"
                         onClick={() => setFolderQuery('')}
                         style={{position:'absolute',right:9,top:'50%',transform:'translateY(-50%)',display:'flex'}}>
                         {Ic.x}
@@ -3329,12 +3329,12 @@ KontynuowaÄ‡?`)) return;
                           {folder.type}
                         </span>
                         <span className={`confidence-badge ${folder.recognition_confidence || 'uncertain'}`}
-                          title="Ocena pewnoĹ›ci rozpoznania programu lub rodzaju folderu">
-                          {folder.recognition_reason || 'Niepewne â€” podobny folder'}
+                          title="Ocena pewności rozpoznania programu lub rodzaju folderu">
+                          {folder.recognition_reason || 'Niepewne — podobny folder'}
                         </span>
                         {folder.level > 1 && (
-                          <span className="badge b-dim" title="Poziom zagnieĹĽdĹĽenia">
-                            đź“‚ L{folder.level}
+                          <span className="badge b-dim" title="Poziom zagnieżdżenia">
+                            📂 L{folder.level}
                           </span>
                         )}
                       </div>
@@ -3342,7 +3342,7 @@ KontynuowaÄ‡?`)) return;
 
                     {folder.leftover_reason && (
                       <div className="folder-leftover-status found" style={{display:'block'}}>
-                        <div>{Ic.warn} <strong>PozostaĹ‚oĹ›Ä‡ po odinstalowaniu</strong></div>
+                        <div>{Ic.warn} <strong>Pozostałość po odinstalowaniu</strong></div>
                         <div style={{marginTop:5}}>{folder.leftover_reason}</div>
                         {folder.target_path && (
                           <div className="folder-path" style={{marginTop:5}}>Poprzednia lokalizacja: {folder.target_path}</div>
@@ -3354,7 +3354,7 @@ KontynuowaÄ‡?`)) return;
                       <div className={`folder-ai-advice ${advice.loading ? 'loading' : advice.status || 'caution'}`}>
                         <div className="folder-ai-title">
                           {Ic.robot}
-                          <strong>{advice.loading ? 'AI analizuje ten folderâ€¦' : advice.label}</strong>
+                          <strong>{advice.loading ? 'AI analizuje ten folder…' : advice.label}</strong>
                         </div>
                         {!advice.loading && <div className="folder-ai-comment">{advice.comment}</div>}
                         {!advice.loading && advice.evidence && (
@@ -3365,10 +3365,10 @@ KontynuowaÄ‡?`)) return;
 
                     {leftoverState && (
                       <div className={`folder-leftover-status ${leftoverState.status}`}>
-                        {leftoverState.status === 'checking' && <><span className="spinner"></span> Sprawdzanie pozostaĹ‚oĹ›ciâ€¦</>}
-                        {leftoverState.status === 'empty' && <>{Ic.check} Nie wykryto pozostaĹ‚oĹ›ci</>}
-                        {leftoverState.status === 'found' && <>{Ic.search} Wykryto pozostaĹ‚oĹ›ci: {leftoverState.count}{leftoverState.confidence ? ` â€˘ ${leftoverState.confidence}` : ''}</>}
-                        {leftoverState.status === 'error' && <>{Ic.warn} Nie udaĹ‚o siÄ™ sprawdziÄ‡ pozostaĹ‚oĹ›ci</>}
+                        {leftoverState.status === 'checking' && <><span className="spinner"></span> Sprawdzanie pozostałości…</>}
+                        {leftoverState.status === 'empty' && <>{Ic.check} Nie wykryto pozostałości</>}
+                        {leftoverState.status === 'found' && <>{Ic.search} Wykryto pozostałości: {leftoverState.count}{leftoverState.confidence ? ` • ${leftoverState.confidence}` : ''}</>}
+                        {leftoverState.status === 'error' && <>{Ic.warn} Nie udało się sprawdzić pozostałości</>}
                       </div>
                     )}
                     
@@ -3381,21 +3381,21 @@ KontynuowaÄ‡?`)) return;
                         disabled={advice?.loading}
                         title="Zapytaj AI o ten folder"
                       >
-                        {Ic.robot} {advice?.loading ? 'AnalizujÄ™â€¦' : advice ? 'SprawdĹş ponownie' : 'AI oceĹ„'}
+                        {Ic.robot} {advice?.loading ? 'Analizuję…' : advice ? 'Sprawdź ponownie' : 'AI oceń'}
                       </button>
                       <button
                         className="btn btn-ghost"
                         style={{fontSize:'.75rem',padding:'7px 11px'}}
                         onClick={() => checkFolderLeftovers(folder)}
                         disabled={leftoverState?.status === 'checking'}
-                        title="ZnajdĹş powiÄ…zane pozostaĹ‚oĹ›ci w AppData i ProgramData"
+                        title="Znajdź powiązane pozostałości w AppData i ProgramData"
                       >
-                        {Ic.search} {leftoverState?.status === 'checking' ? 'Sprawdzamâ€¦' : 'PozostaĹ‚oĹ›ci'}
+                        {Ic.search} {leftoverState?.status === 'checking' ? 'Sprawdzam…' : 'Pozostałości'}
                       </button>
                       <button 
                         className="btn btn-uninstall" 
                         style={{padding:'7px 11px',fontSize:'.8rem'}}
-                        title={folder.type === 'Gry' || folder.type === 'Aplikacje' ? 'Uruchom oficjalny deinstalator' : 'PrzenieĹ› folder do Kosza'}
+                        title={folder.type === 'Gry' || folder.type === 'Aplikacje' ? 'Uruchom oficjalny deinstalator' : 'Przenieś folder do Kosza'}
                         onClick={() => handleDeleteFolder(folder)}
                       >
                         {Ic.trash}
@@ -3404,10 +3404,10 @@ KontynuowaÄ‡?`)) return;
                         <button 
                           className="btn btn-skull" 
                           style={{padding:'7px 11px'}}
-                          title="UsuĹ„ do zera (trwale, BEZ kosza!)"
+                          title="Usuń do zera (trwale, BEZ kosza!)"
                           onClick={() => handleDeleteFolderDeep(folder)}
                         >
-                          đź’€
+                          💀
                         </button>
                       )}
                     </div>
@@ -3418,8 +3418,8 @@ KontynuowaÄ‡?`)) return;
               {visibleFolders.length === 0 && (
                 <div className="state-center" style={{padding:'35px 20px'}}>
                   {Ic.search}
-                  <h3>Brak pasujÄ…cych folderĂłw</h3>
-                  <p>ZmieĹ„ wyszukiwanÄ… frazÄ™ albo wyczyĹ›Ä‡ filtr.</p>
+                  <h3>Brak pasujących folderów</h3>
+                  <p>Zmień wyszukiwaną frazę albo wyczyść filtr.</p>
                 </div>
               )}
             </>
@@ -3428,7 +3428,7 @@ KontynuowaÄ‡?`)) return;
           {!scanning && folders.length === 0 && selectedDrives.length > 0 && (
             <div className="toast toast-info" style={{margin:'20px 0'}}>
               {Ic.info}
-              <span>Kliknij "Skanuj dyski" aby rozpoczÄ…Ä‡ analizÄ™ wybranych dyskĂłw.</span>
+              <span>Kliknij "Skanuj dyski" aby rozpocząć analizę wybranych dysków.</span>
             </div>
           )}
         </>
@@ -3445,9 +3445,9 @@ KontynuowaÄ‡?`)) return;
   );
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════
    Drivers Section
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════════════════════ */
 
 function DriversSection({ showToast }) {
   const [drivers, setDrivers] = useState([]);
@@ -3458,7 +3458,7 @@ function DriversSection({ showToast }) {
 
   const scanDrivers = async () => {
     setScanning(true);
-    showToast('Skanowanie sterownikĂłw...', 'info', 5000);
+    showToast('Skanowanie sterowników...', 'info', 5000);
 
     try {
       const result = await api('scan_drivers');
@@ -3466,12 +3466,12 @@ function DriversSection({ showToast }) {
         setDrivers(result.drivers || []);
         setSummary(result.summary || { total: result.drivers?.length || 0, missing: 0, problem: 0, ok: 0 });
         setUpdaterAvailable(result.updater_available !== false);
-        showToast(`Znaleziono ${result.summary?.total ?? result.drivers?.length ?? 0} sterownikĂłw`, 'success');
+        showToast(`Znaleziono ${result.summary?.total ?? result.drivers?.length ?? 0} sterowników`, 'success');
       } else {
-        showToast(result.error || 'BĹ‚Ä…d skanowania', 'warning');
+        showToast(result.error || 'Błąd skanowania', 'warning');
       }
     } catch (err) {
-      showToast('Nie udaĹ‚o siÄ™ zeskanowaÄ‡ sterownikĂłw', 'warning');
+      showToast('Nie udało się zeskanować sterowników', 'warning');
     } finally {
       setScanning(false);
     }
@@ -3479,7 +3479,7 @@ function DriversSection({ showToast }) {
 
   const updateAll = async () => {
     if (updating) return;
-    if (!window.confirm('UruchomiÄ‡ pobieranie i instalacjÄ™ brakujÄ…cych lub nowszych sterownikĂłw przez SDIO?\\n\\nOperacja otworzy osobne okno i moĹĽe potrwaÄ‡ kilka minut.')) return;
+    if (!window.confirm('Uruchomić pobieranie i instalację brakujących lub nowszych sterowników przez SDIO?\\n\\nOperacja otworzy osobne okno i może potrwać kilka minut.')) return;
 
     setUpdating(true);
     showToast('Uruchamiam SDIO...', 'info', 8000);
@@ -3487,12 +3487,12 @@ function DriversSection({ showToast }) {
     try {
       const result = await api('update_driver', 'all');
       if (result.success) {
-        showToast(result.message || 'SDIO zostaĹ‚o uruchomione', 'success', 8000);
+        showToast(result.message || 'SDIO zostało uruchomione', 'success', 8000);
       } else {
-        showToast(result.error || 'Nie udaĹ‚o siÄ™ uruchomiÄ‡ aktualizacji sterownikĂłw', 'warning');
+        showToast(result.error || 'Nie udało się uruchomić aktualizacji sterowników', 'warning');
       }
     } catch (err) {
-      showToast('Nie udaĹ‚o siÄ™ uruchomiÄ‡ aktualizacji sterownikĂłw', 'warning');
+      showToast('Nie udało się uruchomić aktualizacji sterowników', 'warning');
     } finally {
       setUpdating(false);
     }
@@ -3537,9 +3537,9 @@ function DriversSection({ showToast }) {
             {Ic.plug}
           </div>
           <div>
-            <h2 style={{margin:0}}>MenedĹĽer sterownikĂłw</h2>
+            <h2 style={{margin:0}}>Menedżer sterowników</h2>
             <p style={{color:'var(--t2)',fontSize:'.88rem',marginTop:6}}>
-              Skanuje zainstalowane sterowniki i uruchamia SDIO do pobierania brakujÄ…cych lub nowszych pakietĂłw
+              Skanuje zainstalowane sterowniki i uruchamia SDIO do pobierania brakujących lub nowszych pakietów
             </p>
           </div>
         </div>
@@ -3577,7 +3577,7 @@ function DriversSection({ showToast }) {
             {updating ? (
               <><span className="spinner" style={{width:14,height:14,borderWidth:2,marginRight:8}}></span> Uruchamianie SDIO...</>
             ) : (
-              <>{Ic.download} Pobierz i zainstaluj brakujÄ…ce / nowsze</>
+              <>{Ic.download} Pobierz i zainstaluj brakujące / nowsze</>
             )}
           </button>
         </div>
@@ -3591,10 +3591,10 @@ function DriversSection({ showToast }) {
           color:'var(--t2)',
           lineHeight:1.6
         }}>
-          <div style={{fontWeight:700,marginBottom:6,color:'var(--t1)'}}>Jak to dziaĹ‚a</div>
+          <div style={{fontWeight:700,marginBottom:6,color:'var(--t1)'}}>Jak to działa</div>
           <div>
-            SDIO pobiera indeksy, dociÄ…ga brakujÄ…ce paczki i instaluje sterowniki oznaczone jako <strong>missing</strong>, <strong>newer</strong> lub <strong>better</strong>.
-            JeĹ›li Windows blokuje dostÄ™p, uruchom aplikacjÄ™ jako administrator.
+            SDIO pobiera indeksy, dociąga brakujące paczki i instaluje sterowniki oznaczone jako <strong>missing</strong>, <strong>newer</strong> lub <strong>better</strong>.
+            Jeśli Windows blokuje dostęp, uruchom aplikację jako administrator.
           </div>
         </div>
 
@@ -3608,10 +3608,10 @@ function DriversSection({ showToast }) {
               {Ic.plug}
             </div>
             <h3 style={{fontSize:'1.1rem',fontWeight:700,marginBottom:8,color:'var(--t2)'}}>
-              Brak wynikĂłw skanowania
+              Brak wyników skanowania
             </h3>
             <p style={{fontSize:'.9rem',marginBottom:0}}>
-              Kliknij skanowanie albo uruchom pobieranie i instalacjÄ™ przez SDIO.
+              Kliknij skanowanie albo uruchom pobieranie i instalację przez SDIO.
             </p>
           </div>
         )}
@@ -3619,7 +3619,7 @@ function DriversSection({ showToast }) {
         {drivers.length > 0 && (
           <div>
             <div style={{fontSize:'.85rem',fontWeight:700,marginBottom:12,color:'var(--t2)'}}>
-              Znaleziono {drivers.length} sterownikĂłw
+              Znaleziono {drivers.length} sterowników
             </div>
             <div style={{display:'grid',gap:'12px'}}>
               {drivers.map(driver => {
@@ -3691,7 +3691,7 @@ function DriversSection({ showToast }) {
             borderRadius:'var(--r-md)',
             borderLeft:'3px solid var(--amber)'
           }}>
-            Do peĹ‚nej aktualizacji potrzebny jest doĹ‚Ä…czony folder SDIO w paczce aplikacji.
+            Do pełnej aktualizacji potrzebny jest dołączony folder SDIO w paczce aplikacji.
           </div>
         )}
       </div>
@@ -3707,71 +3707,71 @@ function OptimizationSection({ showToast, safetyMode='safe' }) {
   const tweaks = [
     {
       id: 'telemetry',
-      name: 'WyĹ‚Ä…cz telemetriÄ™ Windows',
-      icon: 'đź”’',
-      desc: 'WyĹ‚Ä…cza zbieranie danych przez Microsoft (telemetria, aktywnoĹ›Ä‡)',
-      category: 'PrywatnoĹ›Ä‡',
+      name: 'Wyłącz telemetrię Windows',
+      icon: '🔒',
+      desc: 'Wyłącza zbieranie danych przez Microsoft (telemetria, aktywność)',
+      category: 'Prywatność',
       dangerous: false,
       reversible: true
     },
     {
       id: 'location',
-      name: 'WyĹ‚Ä…cz Ĺ›ledzenie lokalizacji',
-      icon: 'đź“Ť',
-      desc: 'WyĹ‚Ä…cza lokalizacjÄ™ i historiÄ™ aktywnoĹ›ci Windows',
-      category: 'PrywatnoĹ›Ä‡',
+      name: 'Wyłącz śledzenie lokalizacji',
+      icon: '📍',
+      desc: 'Wyłącza lokalizację i historię aktywności Windows',
+      category: 'Prywatność',
       dangerous: false,
       reversible: true
     },
     {
       id: 'widgets',
       name: 'Ukryj widgety',
-      icon: 'đź—‘ď¸Ź',
-      desc: 'Ukrywa widgety na pasku zadaĹ„ bez odinstalowywania skĹ‚adnika Windows',
-      category: 'WyglÄ…d',
+      icon: '🗑️',
+      desc: 'Ukrywa widgety na pasku zadań bez odinstalowywania składnika Windows',
+      category: 'Wygląd',
       dangerous: true,
       reversible: true
     },
     {
       id: 'services',
-      name: 'Optymalizuj usĹ‚ugi',
-      icon: 'âš™ď¸Ź',
-      desc: 'Ustaw niepotrzebne usĹ‚ugi na Manual (szybszy start)',
-      category: 'WydajnoĹ›Ä‡',
+      name: 'Optymalizuj usługi',
+      icon: '⚙️',
+      desc: 'Ustaw niepotrzebne usługi na Manual (szybszy start)',
+      category: 'Wydajność',
       dangerous: true,
       reversible: true
     },
     {
       id: 'hibernation',
-      name: 'WyĹ‚Ä…cz hibernacjÄ™',
-      icon: 'đź’¤',
+      name: 'Wyłącz hibernację',
+      icon: '💤',
       desc: 'Usuwa hiberfil.sys - odzyskujesz kilka GB',
-      category: 'WydajnoĹ›Ä‡',
+      category: 'Wydajność',
       dangerous: true,
       reversible: true
     },
     {
       id: 'temp_cleanup',
-      name: 'WyczyĹ›Ä‡ pliki tymczasowe',
-      icon: 'đź§ą',
-      desc: 'Usuwa pliki z katalogĂłw TEMP uĹĽytkownika i Windows',
+      name: 'Wyczyść pliki tymczasowe',
+      icon: '🧹',
+      desc: 'Usuwa pliki z katalogów TEMP użytkownika i Windows',
       category: 'Czyszczenie',
       dangerous: true,
       reversible: false
     },
     {
       id: 'restore_point',
-      name: 'UtwĂłrz punkt przywracania',
-      icon: 'đź’ľ',
-      desc: 'Backup przed zmianami - bezpieczeĹ„stwo',
-      category: 'BezpieczeĹ„stwo',
+      name: 'Utwórz punkt przywracania',
+      icon: '💾',
+      desc: 'Backup przed zmianami - bezpieczeństwo',
+      category: 'Bezpieczeństwo',
       dangerous: false,
       reversible: false
     },
     {
       id: 'disk_cleanup',
       name: 'Windows Disk Cleanup',
-      icon: 'đź”§',
+      icon: '🔧',
       desc: 'Zaawansowane czyszczenie Windows (cleanmgr)',
       category: 'Czyszczenie',
       dangerous: true,
@@ -3799,11 +3799,11 @@ function OptimizationSection({ showToast, safetyMode='safe' }) {
   const applyTweak = async (tweak) => {
     if (applying.has(tweak.id)) return;
     
-    if (!confirm(`ZastosowaÄ‡: ${tweak.name}?
+    if (!confirm(`Zastosować: ${tweak.name}?
 
 ${tweak.desc}
 
-KontynuowaÄ‡?`)) return;
+Kontynuować?`)) return;
     
     setApplying(prev => new Set(prev).add(tweak.id));
     showToast(`Wykonywanie: ${tweak.name}...`, 'info', 5000);
@@ -3813,18 +3813,18 @@ KontynuowaÄ‡?`)) return;
       if (result?.restore_point_failed && safetyMode === 'advanced' && window.confirm(
         `${result.error}
 
-Tryb zaawansowany pozwala kontynuowaÄ‡ bez punktu przywracania. WykonaÄ‡ zmianÄ™ mimo to?`
+Tryb zaawansowany pozwala kontynuować bez punktu przywracania. Wykonać zmianę mimo to?`
       )) {
         result = await api('apply_optimization', tweak.id, true);
       }
       if (result.success) {
-        showToast(`âś… ${tweak.name}: ${result.message || 'gotowe.'}`, 'success', 9000);
+        showToast(`✅ ${tweak.name}: ${result.message || 'gotowe.'}`, 'success', 9000);
         await loadHistory();
       } else {
-        showToast(`âťŚ ${result.error || 'BĹ‚Ä…d'}`, 'warning');
+        showToast(`❌ ${result.error || 'Błąd'}`, 'warning');
       }
     } catch (err) {
-      showToast(`âťŚ Nie udaĹ‚o siÄ™ zastosowaÄ‡`, 'warning');
+      showToast(`❌ Nie udało się zastosować`, 'warning');
     } finally {
       setApplying(prev => {
         const newSet = new Set(prev);
@@ -3836,16 +3836,16 @@ Tryb zaawansowany pozwala kontynuowaÄ‡ bez punktu przywracania. WykonaÄ‡ z
 
   const undoTweak = async (tweak, change) => {
     if (!change?.id || undoing.has(change.id)) return;
-    if (!window.confirm(`CofnÄ…Ä‡ zmianÄ™ â€ž${tweak.name}â€ť i przywrĂłciÄ‡ poprzedniÄ… wartoĹ›Ä‡?`)) return;
+    if (!window.confirm(`Cofnąć zmianę „${tweak.name}” i przywrócić poprzednią wartość?`)) return;
     setUndoing(current => new Set(current).add(change.id));
     try {
       const result = await api('undo_optimization', change.id);
       if (result?.success) {
-        showToast(`â†©ď¸Ź ${tweak.name}: przywrĂłcono poprzednie ustawienie.`, 'success');
+        showToast(`↩️ ${tweak.name}: przywrócono poprzednie ustawienie.`, 'success');
         await loadHistory();
-      } else showToast(result?.error || 'Nie udaĹ‚o siÄ™ cofnÄ…Ä‡ zmiany.', 'warning', 10000);
+      } else showToast(result?.error || 'Nie udało się cofnąć zmiany.', 'warning', 10000);
     } catch {
-      showToast('Nie udaĹ‚o siÄ™ cofnÄ…Ä‡ zmiany.', 'warning');
+      showToast('Nie udało się cofnąć zmiany.', 'warning');
     } finally {
       setUndoing(current => { const next = new Set(current); next.delete(change.id); return next; });
     }
@@ -3855,7 +3855,7 @@ Tryb zaawansowany pozwala kontynuowaÄ‡ bez punktu przywracania. WykonaÄ‡ z
     <div className="card">
       <div className="card-head">
         <div>
-          <h2>âšˇ Optymalizacja komputera</h2>
+          <h2>⚡ Optymalizacja komputera</h2>
           <p style={{color:'var(--t2)',fontSize:'.88rem',marginTop:6}}>
             Jawnie wybierane ustawienia systemu Windows
           </p>
@@ -3867,8 +3867,8 @@ Tryb zaawansowany pozwala kontynuowaÄ‡ bez punktu przywracania. WykonaÄ‡ z
           {safetyMode === 'safe' ? Ic.shield : Ic.warn}
           <div><strong>{safetyMode === 'safe' ? 'Tryb bezpieczny' : 'Tryb zaawansowany'}</strong><span>
             {safetyMode === 'safe'
-              ? 'Ryzykowne zmiany i nieodwracalne czyszczenie sÄ… ukryte.'
-              : 'Widoczne sÄ… wszystkie zmiany. Przed odwracalnymi ustawieniami program tworzy punkt przywracania.'}
+              ? 'Ryzykowne zmiany i nieodwracalne czyszczenie są ukryte.'
+              : 'Widoczne są wszystkie zmiany. Przed odwracalnymi ustawieniami program tworzy punkt przywracania.'}
           </span></div>
         </div>
 
@@ -3897,7 +3897,7 @@ Tryb zaawansowany pozwala kontynuowaÄ‡ bez punktu przywracania. WykonaÄ‡ z
           </div>
         </div>
 
-        {/* Lista tweakĂłw */}
+        {/* Lista tweaków */}
         <div style={{display:'grid',gap:'12px'}}>
           {filteredTweaks.map(tweak => {
             const change = latestChange(tweak.id);
@@ -3920,18 +3920,18 @@ Tryb zaawansowany pozwala kontynuowaÄ‡ bez punktu przywracania. WykonaÄ‡ z
                   {tweak.desc}
                 </div>
                 <div style={{fontSize:'.75rem',color:'var(--t3)'}}>
-                  Kategoria: {tweak.category} â€˘ {tweak.reversible ? 'ZmianÄ™ moĹĽna cofnÄ…Ä‡' : 'Operacja nieodwracalna'}
+                  Kategoria: {tweak.category} • {tweak.reversible ? 'Zmianę można cofnąć' : 'Operacja nieodwracalna'}
                 </div>
                 {change && <div className="optimization-applied">{Ic.check} Zastosowano {new Date(change.applied_at).toLocaleString('pl-PL')}</div>}
               </div>
               <div className="optimization-actions">
                 <button className="btn btn-primary" onClick={() => applyTweak(tweak)}
                   disabled={applying.has(tweak.id)}>
-                  {applying.has(tweak.id) ? 'Trwaâ€¦' : change ? 'Zastosuj ponownie' : 'Zastosuj'}
+                  {applying.has(tweak.id) ? 'Trwa…' : change ? 'Zastosuj ponownie' : 'Zastosuj'}
                 </button>
                 {change?.reversible && (
                   <button className="btn btn-ghost" onClick={() => undoTweak(tweak, change)} disabled={undoing.has(change.id)}>
-                    {undoing.has(change.id) ? 'Cofanieâ€¦' : 'â†© Cofnij'}
+                    {undoing.has(change.id) ? 'Cofanie…' : '↩ Cofnij'}
                   </button>
                 )}
               </div>
@@ -3949,13 +3949,13 @@ Tryb zaawansowany pozwala kontynuowaÄ‡ bez punktu przywracania. WykonaÄ‡ z
           borderRadius:'var(--r-md)',
           borderLeft:'3px solid var(--primary)'
         }}>
-          <div style={{fontWeight:600,marginBottom:6,color:'var(--t2)'}}>â„ąď¸Ź Informacje</div>
+          <div style={{fontWeight:600,marginBottom:6,color:'var(--t2)'}}>ℹ️ Informacje</div>
           <div style={{lineHeight:1.6}}>
-            â€˘ KaĹĽdÄ… zmianÄ™ uruchamiasz osobno po potwierdzeniu<br/>
-            â€˘ Program sprawdza wynik polecenia i nie zgĹ‚asza sukcesu po bĹ‚Ä™dzie<br/>
-            â€˘ Przed odwracalnÄ… zmianÄ… program automatycznie tworzy lub wykorzystuje Ĺ›wieĹĽy punkt przywracania<br/>
-            â€˘ Poprzednie wartoĹ›ci sÄ… zapisywane lokalnie i dostÄ™pne pod przyciskiem â€žCofnijâ€ť<br/>
-            â€˘ Czyszczenia plikĂłw nie moĹĽna uczciwie cofnÄ…Ä‡ â€” jest widoczne tylko w trybie zaawansowanym
+            • Każdą zmianę uruchamiasz osobno po potwierdzeniu<br/>
+            • Program sprawdza wynik polecenia i nie zgłasza sukcesu po błędzie<br/>
+            • Przed odwracalną zmianą program automatycznie tworzy lub wykorzystuje świeży punkt przywracania<br/>
+            • Poprzednie wartości są zapisywane lokalnie i dostępne pod przyciskiem „Cofnij”<br/>
+            • Czyszczenia plików nie można uczciwie cofnąć — jest widoczne tylko w trybie zaawansowanym
           </div>
         </div>
       </div>
@@ -3963,52 +3963,52 @@ Tryb zaawansowany pozwala kontynuowaÄ‡ bez punktu przywracania. WykonaÄ‡ z
   );
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════
    Recommended Apps
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════════════════════ */
 const RECOMMENDED_APPS = [
-  {id:'chrome',name:'Google Chrome',category:'Internet',icon:'đźŚ',desc:'Popularna przeglÄ…darka z synchronizacjÄ… konta Google.',winget:'Google.Chrome',link:'https://www.google.com/chrome/',featured:true},
-  {id:'firefox',name:'Mozilla Firefox',category:'Internet',icon:'đź¦Š',desc:'Otwarta przeglÄ…darka z rozbudowanÄ… ochronÄ… prywatnoĹ›ci.',winget:'Mozilla.Firefox',link:'https://www.mozilla.org/firefox/',featured:true},
-  {id:'brave',name:'Brave Browser',category:'Internet',icon:'đź¦',desc:'PrzeglÄ…darka z wbudowanym blokowaniem reklam i trackerĂłw.',winget:'Brave.Brave',link:'https://brave.com/'},
-  {id:'thunderbird',name:'Mozilla Thunderbird',category:'Internet',icon:'đź“¨',desc:'Darmowa poczta, kalendarz i obsĹ‚uga wielu kont.',winget:'Mozilla.Thunderbird',link:'https://www.thunderbird.net/'},
-  {id:'signal',name:'Signal',category:'Internet',icon:'đź’¬',desc:'Komunikator z szyfrowaniem rozmĂłw i poĹ‚Ä…czeĹ„.',winget:'OpenWhisperSystems.Signal',link:'https://signal.org/download/',featured:true},
-  {id:'discord',name:'Discord',category:'Internet',icon:'đźŽ§',desc:'Rozmowy tekstowe i gĹ‚osowe dla znajomych oraz spoĹ‚ecznoĹ›ci.',winget:'Discord.Discord',link:'https://discord.com/download'},
-  {id:'localsend',name:'LocalSend',category:'Internet',icon:'đź“˛',desc:'PrzesyĹ‚anie plikĂłw w sieci lokalnej bez chmury i konta.',winget:'LocalSend.LocalSend',link:'https://localsend.org/',featured:true},
+  {id:'chrome',name:'Google Chrome',category:'Internet',icon:'🌐',desc:'Popularna przeglądarka z synchronizacją konta Google.',winget:'Google.Chrome',link:'https://www.google.com/chrome/',featured:true},
+  {id:'firefox',name:'Mozilla Firefox',category:'Internet',icon:'🦊',desc:'Otwarta przeglądarka z rozbudowaną ochroną prywatności.',winget:'Mozilla.Firefox',link:'https://www.mozilla.org/firefox/',featured:true},
+  {id:'brave',name:'Brave Browser',category:'Internet',icon:'🦁',desc:'Przeglądarka z wbudowanym blokowaniem reklam i trackerów.',winget:'Brave.Brave',link:'https://brave.com/'},
+  {id:'thunderbird',name:'Mozilla Thunderbird',category:'Internet',icon:'📨',desc:'Darmowa poczta, kalendarz i obsługa wielu kont.',winget:'Mozilla.Thunderbird',link:'https://www.thunderbird.net/'},
+  {id:'signal',name:'Signal',category:'Internet',icon:'💬',desc:'Komunikator z szyfrowaniem rozmów i połączeń.',winget:'OpenWhisperSystems.Signal',link:'https://signal.org/download/',featured:true},
+  {id:'discord',name:'Discord',category:'Internet',icon:'🎧',desc:'Rozmowy tekstowe i głosowe dla znajomych oraz społeczności.',winget:'Discord.Discord',link:'https://discord.com/download'},
+  {id:'localsend',name:'LocalSend',category:'Internet',icon:'📲',desc:'Przesyłanie plików w sieci lokalnej bez chmury i konta.',winget:'LocalSend.LocalSend',link:'https://localsend.org/',featured:true},
 
-  {id:'7zip',name:'7-Zip',category:'NarzÄ™dzia',icon:'đź“¦',desc:'Lekki archiwizer ZIP, 7z, TAR oraz odczyt wielu innych formatĂłw.',winget:'7zip.7zip',link:'https://www.7-zip.org/',featured:true},
-  {id:'powertoys',name:'Microsoft PowerToys',category:'NarzÄ™dzia',icon:'âšˇ',desc:'Zestaw oficjalnych narzÄ™dzi rozszerzajÄ…cych moĹĽliwoĹ›ci Windows.',winget:'Microsoft.PowerToys',link:'https://learn.microsoft.com/windows/powertoys/',featured:true},
-  {id:'everything',name:'Everything',category:'NarzÄ™dzia',icon:'đź”Ž',desc:'BĹ‚yskawiczne wyszukiwanie plikĂłw i folderĂłw po nazwie.',winget:'voidtools.Everything',link:'https://www.voidtools.com/',featured:true},
-  {id:'sharex',name:'ShareX',category:'NarzÄ™dzia',icon:'đź“¸',desc:'Zrzuty ekranu, nagrywanie, OCR i prosta edycja obrazu.',winget:'ShareX.ShareX',link:'https://getsharex.com/',featured:true},
-  {id:'rufus',name:'Rufus',category:'NarzÄ™dzia',icon:'đź’ľ',desc:'Tworzenie bootowalnych pendriveâ€™Ăłw z obrazĂłw ISO.',winget:'Rufus.Rufus',link:'https://rufus.ie/'},
-  {id:'notepadpp',name:'Notepad++',category:'NarzÄ™dzia',icon:'đź“ť',desc:'Szybki edytor tekstu i plikĂłw konfiguracyjnych.',winget:'Notepad++.Notepad++',link:'https://notepad-plus-plus.org/'},
-  {id:'eartrumpet',name:'EarTrumpet',category:'NarzÄ™dzia',icon:'đź”Š',desc:'Wygodniejsza regulacja gĹ‚oĹ›noĹ›ci osobno dla kaĹĽdej aplikacji.',winget:'File-New-Project.EarTrumpet',link:'https://eartrumpet.app/'},
+  {id:'7zip',name:'7-Zip',category:'Narzędzia',icon:'📦',desc:'Lekki archiwizer ZIP, 7z, TAR oraz odczyt wielu innych formatów.',winget:'7zip.7zip',link:'https://www.7-zip.org/',featured:true},
+  {id:'powertoys',name:'Microsoft PowerToys',category:'Narzędzia',icon:'⚡',desc:'Zestaw oficjalnych narzędzi rozszerzających możliwości Windows.',winget:'Microsoft.PowerToys',link:'https://learn.microsoft.com/windows/powertoys/',featured:true},
+  {id:'everything',name:'Everything',category:'Narzędzia',icon:'🔎',desc:'Błyskawiczne wyszukiwanie plików i folderów po nazwie.',winget:'voidtools.Everything',link:'https://www.voidtools.com/',featured:true},
+  {id:'sharex',name:'ShareX',category:'Narzędzia',icon:'📸',desc:'Zrzuty ekranu, nagrywanie, OCR i prosta edycja obrazu.',winget:'ShareX.ShareX',link:'https://getsharex.com/',featured:true},
+  {id:'rufus',name:'Rufus',category:'Narzędzia',icon:'💾',desc:'Tworzenie bootowalnych pendrive’ów z obrazów ISO.',winget:'Rufus.Rufus',link:'https://rufus.ie/'},
+  {id:'notepadpp',name:'Notepad++',category:'Narzędzia',icon:'📝',desc:'Szybki edytor tekstu i plików konfiguracyjnych.',winget:'Notepad++.Notepad++',link:'https://notepad-plus-plus.org/'},
+  {id:'eartrumpet',name:'EarTrumpet',category:'Narzędzia',icon:'🔊',desc:'Wygodniejsza regulacja głośności osobno dla każdej aplikacji.',winget:'File-New-Project.EarTrumpet',link:'https://eartrumpet.app/'},
 
-  {id:'libreoffice',name:'LibreOffice',category:'Biuro',icon:'đź“„',desc:'Darmowy pakiet dokumentĂłw, arkuszy i prezentacji.',winget:'TheDocumentFoundation.LibreOffice',link:'https://www.libreoffice.org/',featured:true},
-  {id:'sumatrapdf',name:'SumatraPDF',category:'Biuro',icon:'đź“•',desc:'Lekki i szybki czytnik PDF, EPUB, MOBI oraz komiksĂłw.',winget:'SumatraPDF.SumatraPDF',link:'https://www.sumatrapdfreader.org/free-pdf-reader',featured:true},
+  {id:'libreoffice',name:'LibreOffice',category:'Biuro',icon:'📄',desc:'Darmowy pakiet dokumentów, arkuszy i prezentacji.',winget:'TheDocumentFoundation.LibreOffice',link:'https://www.libreoffice.org/',featured:true},
+  {id:'sumatrapdf',name:'SumatraPDF',category:'Biuro',icon:'📕',desc:'Lekki i szybki czytnik PDF, EPUB, MOBI oraz komiksów.',winget:'SumatraPDF.SumatraPDF',link:'https://www.sumatrapdfreader.org/free-pdf-reader',featured:true},
 
-  {id:'vlc',name:'VLC Media Player',category:'Multimedia',icon:'đźŽ¬',desc:'Odtwarzacz filmĂłw, muzyki i transmisji sieciowych.',winget:'VideoLAN.VLC',link:'https://www.videolan.org/vlc/',featured:true},
-  {id:'obs',name:'OBS Studio',category:'Multimedia',icon:'đźŽĄ',desc:'Nagrywanie ekranu i prowadzenie transmisji na ĹĽywo.',winget:'OBSProject.OBSStudio',link:'https://obsproject.com/'},
-  {id:'handbrake',name:'HandBrake',category:'Multimedia',icon:'đźŽžď¸Ź',desc:'Konwersja i kompresja materiaĹ‚Ăłw wideo.',winget:'HandBrake.HandBrake',link:'https://handbrake.fr/'},
-  {id:'audacity',name:'Audacity',category:'Multimedia',icon:'đźŽ™ď¸Ź',desc:'Nagrywanie i edycja dĹşwiÄ™ku na wielu Ĺ›cieĹĽkach.',winget:'Audacity.Audacity',link:'https://www.audacityteam.org/'},
-  {id:'spotify',name:'Spotify',category:'Multimedia',icon:'đźŽµ',desc:'Aplikacja do sĹ‚uchania muzyki i podcastĂłw.',winget:'Spotify.Spotify',link:'https://www.spotify.com/download/windows/'},
+  {id:'vlc',name:'VLC Media Player',category:'Multimedia',icon:'🎬',desc:'Odtwarzacz filmów, muzyki i transmisji sieciowych.',winget:'VideoLAN.VLC',link:'https://www.videolan.org/vlc/',featured:true},
+  {id:'obs',name:'OBS Studio',category:'Multimedia',icon:'🎥',desc:'Nagrywanie ekranu i prowadzenie transmisji na żywo.',winget:'OBSProject.OBSStudio',link:'https://obsproject.com/'},
+  {id:'handbrake',name:'HandBrake',category:'Multimedia',icon:'🎞️',desc:'Konwersja i kompresja materiałów wideo.',winget:'HandBrake.HandBrake',link:'https://handbrake.fr/'},
+  {id:'audacity',name:'Audacity',category:'Multimedia',icon:'🎙️',desc:'Nagrywanie i edycja dźwięku na wielu ścieżkach.',winget:'Audacity.Audacity',link:'https://www.audacityteam.org/'},
+  {id:'spotify',name:'Spotify',category:'Multimedia',icon:'🎵',desc:'Aplikacja do słuchania muzyki i podcastów.',winget:'Spotify.Spotify',link:'https://www.spotify.com/download/windows/'},
 
-  {id:'steam',name:'Steam',category:'Gry',icon:'đźŽ®',desc:'NajwiÄ™ksza platforma gier PC z warsztatem i spoĹ‚ecznoĹ›ciÄ….',winget:'Valve.Steam',link:'https://store.steampowered.com/about/',featured:true},
-  {id:'epicgames',name:'Epic Games Launcher',category:'Gry',icon:'đź•ąď¸Ź',desc:'Sklep i biblioteka gier Epic Games.',winget:'EpicGames.EpicGamesLauncher',link:'https://store.epicgames.com/download'},
-  {id:'gog',name:'GOG Galaxy',category:'Gry',icon:'đźŚŚ',desc:'Biblioteka GOG oraz Ĺ‚Ä…czenie kolekcji z rĂłĹĽnych platform.',winget:'GOG.Galaxy',link:'https://www.gog.com/galaxy'},
+  {id:'steam',name:'Steam',category:'Gry',icon:'🎮',desc:'Największa platforma gier PC z warsztatem i społecznością.',winget:'Valve.Steam',link:'https://store.steampowered.com/about/',featured:true},
+  {id:'epicgames',name:'Epic Games Launcher',category:'Gry',icon:'🕹️',desc:'Sklep i biblioteka gier Epic Games.',winget:'EpicGames.EpicGamesLauncher',link:'https://store.epicgames.com/download'},
+  {id:'gog',name:'GOG Galaxy',category:'Gry',icon:'🌌',desc:'Biblioteka GOG oraz łączenie kolekcji z różnych platform.',winget:'GOG.Galaxy',link:'https://www.gog.com/galaxy'},
 
-  {id:'bitwarden',name:'Bitwarden',category:'BezpieczeĹ„stwo',icon:'đź”',desc:'MenedĹĽer haseĹ‚ z synchronizacjÄ… miÄ™dzy urzÄ…dzeniami.',winget:'Bitwarden.Bitwarden',link:'https://bitwarden.com/download/',featured:true},
-  {id:'keepassxc',name:'KeePassXC',category:'BezpieczeĹ„stwo',icon:'đź—ťď¸Ź',desc:'Lokalny menedĹĽer haseĹ‚ z zaszyfrowanÄ… bazÄ… danych.',winget:'KeePassXCTeam.KeePassXC',link:'https://keepassxc.org/',featured:true},
-  {id:'veracrypt',name:'VeraCrypt',category:'BezpieczeĹ„stwo',icon:'đź›ˇď¸Ź',desc:'Szyfrowanie dyskĂłw, partycji i kontenerĂłw z plikami.',winget:'IDRIX.VeraCrypt',link:'https://veracrypt.io/en/Home.html'},
+  {id:'bitwarden',name:'Bitwarden',category:'Bezpieczeństwo',icon:'🔐',desc:'Menedżer haseł z synchronizacją między urządzeniami.',winget:'Bitwarden.Bitwarden',link:'https://bitwarden.com/download/',featured:true},
+  {id:'keepassxc',name:'KeePassXC',category:'Bezpieczeństwo',icon:'🗝️',desc:'Lokalny menedżer haseł z zaszyfrowaną bazą danych.',winget:'KeePassXCTeam.KeePassXC',link:'https://keepassxc.org/',featured:true},
+  {id:'veracrypt',name:'VeraCrypt',category:'Bezpieczeństwo',icon:'🛡️',desc:'Szyfrowanie dysków, partycji i kontenerów z plikami.',winget:'IDRIX.VeraCrypt',link:'https://veracrypt.io/en/Home.html'},
 
-  {id:'vscode',name:'Visual Studio Code',category:'Programowanie',icon:'đź’»',desc:'Edytor kodu Microsoft z duĹĽÄ… bazÄ… rozszerzeĹ„.',winget:'Microsoft.VisualStudioCode',link:'https://code.visualstudio.com/',featured:true},
-  {id:'git',name:'Git',category:'Programowanie',icon:'đź”§',desc:'System kontroli wersji uĹĽywany przez wiÄ™kszoĹ›Ä‡ projektĂłw.',winget:'Git.Git',link:'https://git-scm.com/'},
-  {id:'python',name:'Python 3.14',category:'Programowanie',icon:'đźŤ',desc:'Aktualna stabilna linia jÄ™zyka Python dla Windows.',winget:'Python.Python.3.14',link:'https://www.python.org/downloads/windows/'},
-  {id:'nodejs',name:'Node.js LTS',category:'Programowanie',icon:'đźź˘',desc:'Wspierane wydanie LTS Ĺ›rodowiska Node.js.',winget:'OpenJS.NodeJS.LTS',link:'https://nodejs.org/en/download'},
-  {id:'githubdesktop',name:'GitHub Desktop',category:'Programowanie',icon:'đź™',desc:'Graficzna obsĹ‚uga repozytoriĂłw Git i GitHub.',winget:'GitHub.GitHubDesktop',link:'https://desktop.github.com/'},
+  {id:'vscode',name:'Visual Studio Code',category:'Programowanie',icon:'💻',desc:'Edytor kodu Microsoft z dużą bazą rozszerzeń.',winget:'Microsoft.VisualStudioCode',link:'https://code.visualstudio.com/',featured:true},
+  {id:'git',name:'Git',category:'Programowanie',icon:'🔧',desc:'System kontroli wersji używany przez większość projektów.',winget:'Git.Git',link:'https://git-scm.com/'},
+  {id:'python',name:'Python 3.14',category:'Programowanie',icon:'🐍',desc:'Aktualna stabilna linia języka Python dla Windows.',winget:'Python.Python.3.14',link:'https://www.python.org/downloads/windows/'},
+  {id:'nodejs',name:'Node.js LTS',category:'Programowanie',icon:'🟢',desc:'Wspierane wydanie LTS środowiska Node.js.',winget:'OpenJS.NodeJS.LTS',link:'https://nodejs.org/en/download'},
+  {id:'githubdesktop',name:'GitHub Desktop',category:'Programowanie',icon:'🐙',desc:'Graficzna obsługa repozytoriów Git i GitHub.',winget:'GitHub.GitHubDesktop',link:'https://desktop.github.com/'},
 
-  {id:'crystaldiskinfo',name:'CrystalDiskInfo',category:'SprzÄ™t',icon:'đź’ż',desc:'Odczyt kondycji S.M.A.R.T. dyskĂłw HDD, SSD i NVMe.',winget:'CrystalDewWorld.CrystalDiskInfo',link:'https://crystalmark.info/en/software/crystaldiskinfo/',featured:true},
-  {id:'hwinfo',name:'HWiNFO',category:'SprzÄ™t',icon:'đźŚˇď¸Ź',desc:'SzczegĂłĹ‚owe informacje, temperatury i monitoring podzespoĹ‚Ăłw.',winget:'REALiX.HWiNFO',link:'https://www.hwinfo.com/',featured:true},
-  {id:'cpuz',name:'CPU-Z',category:'SprzÄ™t',icon:'đź§©',desc:'Informacje o procesorze, pamiÄ™ci RAM i pĹ‚ycie gĹ‚Ăłwnej.',winget:'CPUID.CPU-Z',link:'https://www.cpuid.com/softwares/cpu-z.html'},
+  {id:'crystaldiskinfo',name:'CrystalDiskInfo',category:'Sprzęt',icon:'💿',desc:'Odczyt kondycji S.M.A.R.T. dysków HDD, SSD i NVMe.',winget:'CrystalDewWorld.CrystalDiskInfo',link:'https://crystalmark.info/en/software/crystaldiskinfo/',featured:true},
+  {id:'hwinfo',name:'HWiNFO',category:'Sprzęt',icon:'🌡️',desc:'Szczegółowe informacje, temperatury i monitoring podzespołów.',winget:'REALiX.HWiNFO',link:'https://www.hwinfo.com/',featured:true},
+  {id:'cpuz',name:'CPU-Z',category:'Sprzęt',icon:'🧩',desc:'Informacje o procesorze, pamięci RAM i płycie głównej.',winget:'CPUID.CPU-Z',link:'https://www.cpuid.com/softwares/cpu-z.html'},
 ];
 
 function RecommendedApps({ showToast }) {
@@ -4031,16 +4031,16 @@ function RecommendedApps({ showToast }) {
   const installApp = async (app) => {
     if (installing.has(app.id)) return;
     setInstalling(prev => new Set(prev).add(app.id));
-    showToast(`Instalowanie ${app.name}â€¦`, 'info', 12000);
+    showToast(`Instalowanie ${app.name}…`, 'info', 12000);
     try {
       const result = await api('install_app', app.winget);
       if (result.success) {
-        showToast(`âś… ${app.name}: ${result.message || 'program zostaĹ‚ zainstalowany.'}`, 'success');
+        showToast(`✅ ${app.name}: ${result.message || 'program został zainstalowany.'}`, 'success');
       } else {
-        showToast(result.error || 'Nie udaĹ‚o siÄ™ zainstalowaÄ‡ programu.', 'warning', 12000);
+        showToast(result.error || 'Nie udało się zainstalować programu.', 'warning', 12000);
       }
     } catch (err) {
-      showToast('Nie udaĹ‚o siÄ™ uruchomiÄ‡ instalacji.', 'warning');
+      showToast('Nie udało się uruchomić instalacji.', 'warning');
     } finally {
       setInstalling(prev => {
         const newSet = new Set(prev);
@@ -4059,18 +4059,18 @@ function RecommendedApps({ showToast }) {
           <span>{Ic.box}</span>
           <div>
             <h2>Polecane programy</h2>
-            <p>Starannie wybrane aplikacje z oficjalnymi stronami i dokĹ‚adnymi pakietami Winget.</p>
+            <p>Starannie wybrane aplikacje z oficjalnymi stronami i dokładnymi pakietami Winget.</p>
           </div>
         </div>
         <div className={`winget-pill ${wingetStatus?.available ? 'ready' : wingetStatus ? 'missing' : ''}`}>
           <span className="status-dot"></span>
-          {!wingetStatus ? 'Sprawdzanie Wingetâ€¦' : wingetStatus.available ? `Winget ${wingetStatus.version || 'gotowy'}` : 'Winget niedostÄ™pny'}
+          {!wingetStatus ? 'Sprawdzanie Winget…' : wingetStatus.available ? `Winget ${wingetStatus.version || 'gotowy'}` : 'Winget niedostępny'}
         </div>
       </div>
 
       {wingetStatus && !wingetStatus.available && (
         <div className="recommended-apps-warning">
-          {Ic.warn}<div><strong>Automatyczna instalacja jest niedostÄ™pna.</strong><span>MoĹĽesz nadal otworzyÄ‡ oficjalnÄ… stronÄ™ kaĹĽdego programu.</span></div>
+          {Ic.warn}<div><strong>Automatyczna instalacja jest niedostępna.</strong><span>Możesz nadal otworzyć oficjalną stronę każdego programu.</span></div>
         </div>
       )}
 
@@ -4083,12 +4083,12 @@ function RecommendedApps({ showToast }) {
           ))}
         </div>
         <div className="recommended-apps-search">
-          {Ic.search}<input value={query} onChange={event => setQuery(event.target.value)} placeholder="Szukaj programuâ€¦" />
-          {query && <button onClick={() => setQuery('')} aria-label="WyczyĹ›Ä‡ wyszukiwanie">Ă—</button>}
+          {Ic.search}<input value={query} onChange={event => setQuery(event.target.value)} placeholder="Szukaj programu…" />
+          {query && <button onClick={() => setQuery('')} aria-label="Wyczyść wyszukiwanie">×</button>}
         </div>
       </div>
 
-      <div className="recommended-apps-count">WyĹ›wietlono {filteredApps.length} z {RECOMMENDED_APPS.length} programĂłw</div>
+      <div className="recommended-apps-count">Wyświetlono {filteredApps.length} z {RECOMMENDED_APPS.length} programów</div>
       {filteredApps.length ? (
         <div className="recommended-apps-grid">
           {filteredApps.map(app => (
@@ -4102,14 +4102,14 @@ function RecommendedApps({ showToast }) {
                 {app.featured && <span className="recommended-badge">POLECANY</span>}
               </div>
               <p>{app.desc}</p>
-              <div className="recommended-app-source">{Ic.check}<span>Oficjalna strona â€˘ dokĹ‚adny identyfikator Winget</span></div>
+              <div className="recommended-app-source">{Ic.check}<span>Oficjalna strona • dokładny identyfikator Winget</span></div>
               <div className="recommended-app-actions">
                 <button className="btn btn-primary" onClick={() => installApp(app)}
                   disabled={installing.has(app.id) || wingetStatus?.available === false}>
-                  {installing.has(app.id) ? 'Instalowanieâ€¦' : <>{Ic.download} Instaluj</>}
+                  {installing.has(app.id) ? 'Instalowanie…' : <>{Ic.download} Instaluj</>}
                 </button>
-                <button className="btn btn-ghost" onClick={() => openLink(app.link)} title="OtwĂłrz oficjalnÄ… stronÄ™">
-                  Oficjalna strona â†—
+                <button className="btn btn-ghost" onClick={() => openLink(app.link)} title="Otwórz oficjalną stronę">
+                  Oficjalna strona ↗
                 </button>
               </div>
             </article>
@@ -4117,18 +4117,18 @@ function RecommendedApps({ showToast }) {
         </div>
       ) : (
         <div className="recommended-apps-empty">
-          {Ic.search}<strong>Nie znaleziono takiego programu</strong><span>ZmieĹ„ kategoriÄ™ albo wpisz innÄ… nazwÄ™.</span>
+          {Ic.search}<strong>Nie znaleziono takiego programu</strong><span>Zmień kategorię albo wpisz inną nazwę.</span>
         </div>
       )}
     </div>
   );
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════
    Shutdown Scheduler
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════════════════════ */
 function ShutdownScheduler({ showToast }) {
-  const [schedules, setSchedules] = useState([]); // Lista wszystkich harmonogramĂłw
+  const [schedules, setSchedules] = useState([]); // Lista wszystkich harmonogramów
   const [loading, setLoading] = useState(true);
   const [time, setTime] = useState('22:00');
   const [warningMinutes, setWarningMinutes] = useState(5);
@@ -4147,7 +4147,7 @@ function ShutdownScheduler({ showToast }) {
         setSchedules(result.schedules || []);
       }
     } catch (err) {
-      console.error('BĹ‚Ä…d Ĺ‚adowania harmonogramĂłw:', err);
+      console.error('Błąd ładowania harmonogramów:', err);
     } finally {
       setLoading(false);
     }
@@ -4155,7 +4155,7 @@ function ShutdownScheduler({ showToast }) {
 
   const addSchedule = async () => {
     if (!scheduleName.trim()) {
-      showToast('Podaj nazwÄ™ harmonogramu.', 'warning');
+      showToast('Podaj nazwę harmonogramu.', 'warning');
       return;
     }
     try {
@@ -4166,32 +4166,32 @@ function ShutdownScheduler({ showToast }) {
         recurring
       });
       if (result.success) {
-        showToast(`Harmonogram â€ž${scheduleName}â€ť zostaĹ‚ dodany.`, 'success');
+        showToast(`Harmonogram „${scheduleName}” został dodany.`, 'success');
         setScheduleName('');
         setTime('22:00');
         setWarningMinutes(5);
         setRecurring(true);
         loadSchedule();
       } else {
-        showToast(result.error || 'BĹ‚Ä…d dodawania harmonogramu.', 'warning');
+        showToast(result.error || 'Błąd dodawania harmonogramu.', 'warning');
       }
     } catch (err) {
-      showToast('Nie udaĹ‚o siÄ™ dodaÄ‡ harmonogramu.', 'warning');
+      showToast('Nie udało się dodać harmonogramu.', 'warning');
     }
   };
 
   const deleteSchedule = async (scheduleId) => {
-    if (!confirm('UsunÄ…Ä‡ ten harmonogram?')) return;
+    if (!confirm('Usunąć ten harmonogram?')) return;
     try {
       const result = await api('delete_shutdown_schedule', scheduleId);
       if (result.success) {
-        showToast('Harmonogram zostaĹ‚ usuniÄ™ty.', 'success');
+        showToast('Harmonogram został usunięty.', 'success');
         loadSchedule();
       } else {
-        showToast(result.error || 'BĹ‚Ä…d usuwania harmonogramu.', 'warning');
+        showToast(result.error || 'Błąd usuwania harmonogramu.', 'warning');
       }
     } catch (err) {
-      showToast('Nie udaĹ‚o siÄ™ usunÄ…Ä‡ harmonogramu.', 'warning');
+      showToast('Nie udało się usunąć harmonogramu.', 'warning');
     }
   };
 
@@ -4199,27 +4199,27 @@ function ShutdownScheduler({ showToast }) {
     try {
       const result = await api('toggle_shutdown_schedule', scheduleId, !currentEnabled);
       if (result.success) {
-        showToast(currentEnabled ? 'Harmonogram zostaĹ‚ wyĹ‚Ä…czony.' : 'Harmonogram zostaĹ‚ wĹ‚Ä…czony.', 'success');
+        showToast(currentEnabled ? 'Harmonogram został wyłączony.' : 'Harmonogram został włączony.', 'success');
         loadSchedule();
       } else {
-        showToast(result.error || 'BĹ‚Ä…d zmiany stanu harmonogramu.', 'warning');
+        showToast(result.error || 'Błąd zmiany stanu harmonogramu.', 'warning');
       }
     } catch (err) {
-      showToast('Nie udaĹ‚o siÄ™ zmieniÄ‡ stanu harmonogramu.', 'warning');
+      showToast('Nie udało się zmienić stanu harmonogramu.', 'warning');
     }
   };
 
   const testShutdown = async () => {
-    if (!confirm('UruchomiÄ‡ bezpiecznÄ… symulacjÄ™ harmonogramu? Komputer nie zostanie wyĹ‚Ä…czony.')) return;
+    if (!confirm('Uruchomić bezpieczną symulację harmonogramu? Komputer nie zostanie wyłączony.')) return;
     try {
       const result = await api('test_shutdown', 30);
       if (result.success) {
-        showToast('Symulacja zakoĹ„czona â€” komputer nie zostanie wyĹ‚Ä…czony.', 'success');
+        showToast('Symulacja zakończona — komputer nie zostanie wyłączony.', 'success');
       } else {
-        showToast(result.error || 'BĹ‚Ä…d symulacji.', 'warning');
+        showToast(result.error || 'Błąd symulacji.', 'warning');
       }
     } catch (err) {
-      showToast('Nie udaĹ‚o siÄ™ uruchomiÄ‡ symulacji.', 'warning');
+      showToast('Nie udało się uruchomić symulacji.', 'warning');
     }
   };
 
@@ -4228,7 +4228,7 @@ function ShutdownScheduler({ showToast }) {
       <div className="card">
         <div className="state-center">
           <div className="spinner"></div>
-          <h3>Ĺadowanie harmonogramu...</h3>
+          <h3>Ładowanie harmonogramu...</h3>
         </div>
       </div>
     );
@@ -4238,20 +4238,20 @@ function ShutdownScheduler({ showToast }) {
     <div className="card">
       <div className="card-head">
         <div>
-          <h2>âŹ° Harmonogram wyĹ‚Ä…czenia komputera</h2>
+          <h2>⏰ Harmonogram wyłączenia komputera</h2>
           <p style={{color:'var(--t2)',fontSize:'.88rem',marginTop:6}}>
-            UtwĂłrz harmonogramy automatycznego wyĹ‚Ä…czenia z ostrzeĹĽeniem
+            Utwórz harmonogramy automatycznego wyłączenia z ostrzeżeniem
           </p>
         </div>
       </div>
 
       <div style={{display:'grid',gap:'20px',padding:'20px'}}>
         
-        {/* Lista harmonogramĂłw */}
+        {/* Lista harmonogramów */}
         {schedules.length > 0 && (
           <div>
             <h3 style={{fontSize:'.95rem',fontWeight:600,marginBottom:12,color:'var(--t2)'}}>
-              đź“‹ Zapisane harmonogramy ({schedules.length})
+              📋 Zapisane harmonogramy ({schedules.length})
             </h3>
             <div style={{display:'grid',gap:'10px'}}>
               {schedules.map((sched) => (
@@ -4266,14 +4266,14 @@ function ShutdownScheduler({ showToast }) {
                   flexWrap:'wrap'
                 }}>
                   <div style={{fontSize:'1.5rem'}}>
-                    {sched.enabled ? 'âś…' : 'âŹ¸ď¸Ź'}
+                    {sched.enabled ? '✅' : '⏸️'}
                   </div>
                   <div style={{flex:1,minWidth:'200px'}}>
                     <div style={{fontWeight:700,fontSize:'.95rem',marginBottom:3}}>
                       {sched.name}
                     </div>
                     <div style={{fontSize:'.82rem',color:'var(--t2)'}}>
-                      {sched.recurring ? 'đź”„ Codziennie' : 'âŹ±ď¸Ź Jednorazowo'} o {sched.time} â€˘ OstrzeĹĽenie {sched.warning_minutes} min
+                      {sched.recurring ? '🔄 Codziennie' : '⏱️ Jednorazowo'} o {sched.time} • Ostrzeżenie {sched.warning_minutes} min
                     </div>
                   </div>
                   <div style={{display:'flex',gap:'8px'}}>
@@ -4282,14 +4282,14 @@ function ShutdownScheduler({ showToast }) {
                       onClick={() => toggleSchedule(sched.id, sched.enabled)}
                       style={{padding:'6px 12px',fontSize:'.82rem'}}
                     >
-                      {sched.enabled ? 'âŹ¸ď¸Ź WyĹ‚Ä…cz' : 'â–¶ď¸Ź WĹ‚Ä…cz'}
+                      {sched.enabled ? '⏸️ Wyłącz' : '▶️ Włącz'}
                     </button>
                     <button
                       className="btn btn-ghost"
                       onClick={() => deleteSchedule(sched.id)}
                       style={{padding:'6px 12px',fontSize:'.82rem',background:'rgba(244,63,94,.12)',color:'#fda4af',borderColor:'rgba(244,63,94,.3)'}}
                     >
-                      đź—‘ď¸Ź UsuĹ„
+                      🗑️ Usuń
                     </button>
                   </div>
                 </div>
@@ -4306,7 +4306,7 @@ function ShutdownScheduler({ showToast }) {
           padding:'18px'
         }}>
           <h3 style={{fontSize:'.95rem',fontWeight:600,marginBottom:14,color:'var(--t1)'}}>
-            âž• Dodaj nowy harmonogram
+            ➕ Dodaj nowy harmonogram
           </h3>
           
           <div style={{display:'grid',gap:'14px'}}>
@@ -4317,7 +4317,7 @@ function ShutdownScheduler({ showToast }) {
               </label>
               <input
                 type="text"
-                placeholder="np. WyĹ‚Ä…czenie wieczorne, Weekend, Praca..."
+                placeholder="np. Wyłączenie wieczorne, Weekend, Praca..."
                 value={scheduleName}
                 onChange={(e) => setScheduleName(e.target.value)}
                 style={{
@@ -4333,7 +4333,7 @@ function ShutdownScheduler({ showToast }) {
               />
             </div>
 
-            {/* Godzina, typ, ostrzeĹĽenie */}
+            {/* Godzina, typ, ostrzeżenie */}
             <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit, minmax(180px, 1fr))',gap:'12px'}}>
               <div>
                 <label style={{display:'block',fontSize:'.85rem',fontWeight:600,marginBottom:8,color:'var(--t2)'}}>
@@ -4375,14 +4375,14 @@ function ShutdownScheduler({ showToast }) {
                     cursor:'pointer'
                   }}
                 >
-                  <option value="daily">đź”„ Codziennie</option>
-                  <option value="once">âŹ±ď¸Ź Jednorazowo</option>
+                  <option value="daily">🔄 Codziennie</option>
+                  <option value="once">⏱️ Jednorazowo</option>
                 </select>
               </div>
 
               <div>
                 <label style={{display:'block',fontSize:'.85rem',fontWeight:600,marginBottom:8,color:'var(--t2)'}}>
-                  OstrzeĹĽenie (min)
+                  Ostrzeżenie (min)
                 </label>
                 <input
                   type="number"
@@ -4406,7 +4406,7 @@ function ShutdownScheduler({ showToast }) {
 
             {/* Przycisk dodaj */}
             <button className="btn btn-primary" onClick={addSchedule}>
-              âž• Dodaj harmonogram
+              ➕ Dodaj harmonogram
             </button>
           </div>
         </div>
@@ -4414,10 +4414,10 @@ function ShutdownScheduler({ showToast }) {
         {/* Test */}
         <div style={{display:'flex',gap:'10px',flexWrap:'wrap'}}>
           <button className="btn btn-ghost" onClick={testShutdown}>
-            đź§Ş Test wiadomoĹ›ci
+            🧪 Test wiadomości
           </button>
           <button className="btn btn-ghost" onClick={loadSchedule}>
-            đź”„ OdĹ›wieĹĽ listÄ™
+            🔄 Odśwież listę
           </button>
         </div>
 
@@ -4430,12 +4430,12 @@ function ShutdownScheduler({ showToast }) {
           borderRadius:'var(--r-md)',
           borderLeft:'3px solid var(--primary)'
         }}>
-          <div style={{fontWeight:600,marginBottom:6,color:'var(--t2)'}}>â„ąď¸Ź Jak to dziaĹ‚a?</div>
+          <div style={{fontWeight:600,marginBottom:6,color:'var(--t2)'}}>ℹ️ Jak to działa?</div>
           <div style={{lineHeight:1.6}}>
-            â€˘ MoĹĽesz mieÄ‡ wiele harmonogramĂłw (np. praca, weekend)<br/>
-            â€˘ WĹ‚Ä…cz/wyĹ‚Ä…cz je w zaleĹĽnoĹ›ci od potrzeb<br/>
-            â€˘ Harmonogramy jednorazowe wyĹ‚Ä…czajÄ… siÄ™ automatycznie po wykonaniu<br/>
-            â€˘ Anuluj wyĹ‚Ä…czenie komendÄ…: <code style={{background:'rgba(0,0,0,.4)',padding:'2px 5px',borderRadius:'3px'}}>shutdown /a</code>
+            • Możesz mieć wiele harmonogramów (np. praca, weekend)<br/>
+            • Włącz/wyłącz je w zależności od potrzeb<br/>
+            • Harmonogramy jednorazowe wyłączają się automatycznie po wykonaniu<br/>
+            • Anuluj wyłączenie komendą: <code style={{background:'rgba(0,0,0,.4)',padding:'2px 5px',borderRadius:'3px'}}>shutdown /a</code>
           </div>
         </div>
       </div>
@@ -4443,9 +4443,9 @@ function ShutdownScheduler({ showToast }) {
   );
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════
    Autostart Manager
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════════════════════ */
 function AutostartSection({ showToast }) {
   const [programs, setPrograms] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -4462,7 +4462,7 @@ function AutostartSection({ showToast }) {
       const result = await api('get_autostart_programs');
       setPrograms(result.programs || []);
     } catch (err) {
-      showToast('âťŚ Nie udaĹ‚o siÄ™ pobraÄ‡ programĂłw autostartu', 'warning');
+      showToast('❌ Nie udało się pobrać programów autostartu', 'warning');
     } finally {
       setLoading(false);
     }
@@ -4475,13 +4475,13 @@ function AutostartSection({ showToast }) {
         : await api('enable_autostart_program', program.id, program.type, program.name);
       
       if (result.success) {
-        showToast(`âś… ${result.message}`, 'success');
+        showToast(`✅ ${result.message}`, 'success');
         loadPrograms();
       } else {
-        showToast(`âťŚ ${result.message}`, 'warning', 8000);
+        showToast(`❌ ${result.message}`, 'warning', 8000);
       }
     } catch (err) {
-      showToast('âťŚ BĹ‚Ä…d zmiany statusu autostartu', 'warning');
+      showToast('❌ Błąd zmiany statusu autostartu', 'warning');
     }
   };
 
@@ -4501,7 +4501,7 @@ function AutostartSection({ showToast }) {
       return matchesSearch && matchesStatus;
     })
     .sort((a, b) => {
-      // WĹ‚Ä…czone na gĂłrze
+      // Włączone na górze
       if (a.enabled && !b.enabled) return -1;
       if (!a.enabled && b.enabled) return 1;
       // Alfabetycznie po nazwie
@@ -4516,7 +4516,7 @@ function AutostartSection({ showToast }) {
       <div className="security-section">
         <div className="state-center">
           <div className="spinner"></div>
-          <p>Wykrywanie programĂłw w autostarcie...</p>
+          <p>Wykrywanie programów w autostarcie...</p>
         </div>
       </div>
     );
@@ -4526,14 +4526,14 @@ function AutostartSection({ showToast }) {
     <div className="security-section">
       <div className="security-head">
         <div>
-          <h2 style={{fontFamily:'var(--fh)',fontSize:'1.35rem',fontWeight:750}}>MenedĹĽer Autostartu</h2>
+          <h2 style={{fontFamily:'var(--fh)',fontSize:'1.35rem',fontWeight:750}}>Menedżer Autostartu</h2>
           <p style={{fontSize:'.84rem',color:'var(--t2)',marginTop:'5px'}}>
-            Wykryto {programs.length} programĂłw: <strong style={{color:'var(--emerald)'}}>{enabledCount} wĹ‚Ä…czonych</strong>, <strong style={{color:'var(--t3)'}}>{disabledCount} wyĹ‚Ä…czonych</strong>
+            Wykryto {programs.length} programów: <strong style={{color:'var(--emerald)'}}>{enabledCount} włączonych</strong>, <strong style={{color:'var(--t3)'}}>{disabledCount} wyłączonych</strong>
           </p>
         </div>
         <div style={{display:'flex',gap:'8px'}}>
           <button className="btn btn-ghost" onClick={loadPrograms}>
-            {Ic.search} OdĹ›wieĹĽ listÄ™
+            {Ic.search} Odśwież listę
           </button>
         </div>
       </div>
@@ -4560,21 +4560,21 @@ function AutostartSection({ showToast }) {
           className={`btn ${filterMode === 'enabled' ? 'btn-primary' : 'btn-ghost'}`}
           onClick={() => setFilterMode('enabled')}
         >
-          WĹ‚Ä…czone ({enabledCount})
+          Włączone ({enabledCount})
         </button>
         <button 
           className={`btn ${filterMode === 'disabled' ? 'btn-primary' : 'btn-ghost'}`}
           onClick={() => setFilterMode('disabled')}
         >
-          WyĹ‚Ä…czone ({disabledCount})
+          Wyłączone ({disabledCount})
         </button>
       </div>
 
       {filteredPrograms.length === 0 ? (
         <div className="state-center">
           {searchQuery ? Ic.warn : Ic.check}
-          <h3>{searchQuery ? 'Nie znaleziono' : 'Brak programĂłw w autostarcie'}</h3>
-          <p>{searchQuery ? `Brak wynikĂłw dla "${searchQuery}"` : 'Nie wykryto ĹĽadnych programĂłw uruchamianych przy starcie Windows.'}</p>
+          <h3>{searchQuery ? 'Nie znaleziono' : 'Brak programów w autostarcie'}</h3>
+          <p>{searchQuery ? `Brak wyników dla "${searchQuery}"` : 'Nie wykryto żadnych programów uruchamianych przy starcie Windows.'}</p>
         </div>
       ) : (
         <div style={{display:'flex',flexDirection:'column',gap:'12px'}}>
@@ -4609,7 +4609,7 @@ function AutostartSection({ showToast }) {
                 className={prog.enabled ? 'btn btn-uninstall' : 'btn btn-ghost'}
                 onClick={() => toggleProgram(prog)}
               >
-                {prog.enabled ? 'WyĹ‚Ä…cz' : 'WĹ‚Ä…cz'}
+                {prog.enabled ? 'Wyłącz' : 'Włącz'}
               </button>
             </div>
           ))}
@@ -4619,21 +4619,21 @@ function AutostartSection({ showToast }) {
       <div className="toast toast-info" style={{marginTop:'18px'}}>
         {Ic.info}
         <span>
-          Autostart Registry System wymaga uprawnieĹ„ administratora. WyĹ‚Ä…czenie programu z folderu Startup przenosi plik do .disabled.
+          Autostart Registry System wymaga uprawnień administratora. Wyłączenie programu z folderu Startup przenosi plik do .disabled.
         </span>
       </div>
     </div>
   );
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════
    Cleaner
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════════════════════ */
 const GHOST_KIND_META = {
   registry_uninstall:{label:'Deinstalatory',icon:Ic.layers},
-  dead_shortcut:{label:'SkrĂłty',icon:Ic.file},
+  dead_shortcut:{label:'Skróty',icon:Ic.file},
   dead_autostart:{label:'Autostart',icon:Ic.power},
-  orphan_service:{label:'UsĹ‚ugi',icon:Ic.settings},
+  orphan_service:{label:'Usługi',icon:Ic.settings},
   orphan_task:{label:'Zadania',icon:Ic.layers},
   orphan_folder:{label:'Foldery',icon:Ic.folder},
   steam_manifest:{label:'Steam',icon:Ic.game},
@@ -4682,10 +4682,10 @@ function CleanerSection({ showToast, safetyMode='safe' }) {
     Promise.all([api('cleaner_status'), api('get_ui_preferences')])
       .then(([status, preferences]) => {
         setEngine(status);
-        // Startuj z pustym wyborem - uĹĽytkownik musi wybraÄ‡ sam
+        // Startuj z pustym wyborem - użytkownik musi wybrać sam
         setSelected([]);
       })
-      .catch(() => showToast('Nie udaĹ‚o siÄ™ uruchomiÄ‡ moduĹ‚u Cleaner.', 'warning'))
+      .catch(() => showToast('Nie udało się uruchomić modułu Cleaner.', 'warning'))
       .finally(() => setLoading(false));
   }, []);
 
@@ -4699,17 +4699,17 @@ function CleanerSection({ showToast, safetyMode='safe' }) {
           clearInterval(timer);
           if (current.success && current.mode === 'preview') {
             setPreview(current);
-            showToast(`Analiza zakoĹ„czona: znaleziono ${formatBytes(current.bytes)}.`, 'success');
+            showToast(`Analiza zakończona: znaleziono ${formatBytes(current.bytes)}.`, 'success');
           } else if (current.success && current.mode === 'clean') {
             setPreview(null);
-            showToast(`Cleaner zakoĹ„czyĹ‚ pracÄ™. Oczyszczono ${current.files || 0} elementĂłw.`, 'success', 10000);
+            showToast(`Cleaner zakończył pracę. Oczyszczono ${current.files || 0} elementów.`, 'success', 10000);
           } else {
-            showToast(current.error || 'Cleaner zakoĹ„czyĹ‚ siÄ™ bĹ‚Ä™dem.', 'warning', 12000);
+            showToast(current.error || 'Cleaner zakończył się błędem.', 'warning', 12000);
           }
         }
       } catch {
         clearInterval(timer);
-        setTask(current => ({...(current || {}),active:false,success:false,error:'Utracono poĹ‚Ä…czenie z Cleanerem.'}));
+        setTask(current => ({...(current || {}),active:false,success:false,error:'Utracono połączenie z Cleanerem.'}));
       }
     }, 700);
     return () => clearInterval(timer);
@@ -4725,9 +4725,9 @@ function CleanerSection({ showToast, safetyMode='safe' }) {
         setLargeFileTask(current);
         if (current.active) setTimeout(poll, 650);
         else if (current.error) showToast(current.error, 'warning', 12000);
-        else showToast(`Znaleziono ${current.found_count || 0} duĹĽych plikĂłw. Nic nie zostaĹ‚o usuniÄ™te.`, 'success', 10000);
+        else showToast(`Znaleziono ${current.found_count || 0} dużych plików. Nic nie zostało usunięte.`, 'success', 10000);
       } catch {
-        if (!stopped) setLargeFileTask(current => ({...(current || {}),active:false,error:'Utracono poĹ‚Ä…czenie z wyszukiwaniem.'}));
+        if (!stopped) setLargeFileTask(current => ({...(current || {}),active:false,error:'Utracono połączenie z wyszukiwaniem.'}));
       }
     };
     poll();
@@ -4743,11 +4743,11 @@ function CleanerSection({ showToast, safetyMode='safe' }) {
         if (stopped) return;
         setDuplicateTask(current);
         if (current.active) setTimeout(poll, 650);
-        else if (current.cancelled) showToast('Wyszukiwanie duplikatĂłw zostaĹ‚o anulowane.', 'info');
+        else if (current.cancelled) showToast('Wyszukiwanie duplikatów zostało anulowane.', 'info');
         else if (current.error) showToast(current.error, 'warning', 12000);
-        else showToast(`Znaleziono ${current.groups_count || 0} grup identycznych plikĂłw. Nic nie zostaĹ‚o usuniÄ™te.`, 'success', 10000);
+        else showToast(`Znaleziono ${current.groups_count || 0} grup identycznych plików. Nic nie zostało usunięte.`, 'success', 10000);
       } catch {
-        if (!stopped) setDuplicateTask(current => ({...(current || {}),active:false,error:'Utracono poĹ‚Ä…czenie z wyszukiwaniem duplikatĂłw.'}));
+        if (!stopped) setDuplicateTask(current => ({...(current || {}),active:false,error:'Utracono połączenie z wyszukiwaniem duplikatów.'}));
       }
     };
     poll();
@@ -4789,71 +4789,71 @@ function CleanerSection({ showToast, safetyMode='safe' }) {
     setSelected(next);
     setPreview(null);
     setTask(null);
-    // NIE zapisuj - uĹĽytkownik musi wybieraÄ‡ za kaĹĽdym razem
+    // NIE zapisuj - użytkownik musi wybierać za każdym razem
   };
 
   const startPreview = async () => {
     if (!selected.length) return;
     const result = await api('cleaner_preview_start', selected);
     if (!result?.success) {
-      showToast(result?.error || 'Nie udaĹ‚o siÄ™ rozpoczÄ…Ä‡ analizy.', 'warning');
+      showToast(result?.error || 'Nie udało się rozpocząć analizy.', 'warning');
       return;
     }
     setPreview(null);
-    setTask({id:result.task_id,mode:'preview',active:true,status:'Przygotowanieâ€¦',progress:5});
+    setTask({id:result.task_id,mode:'preview',active:true,status:'Przygotowanie…',progress:5});
   };
 
   const startClean = async () => {
     if (!preview?.id) return;
     
-    // SprawdĹş czy sÄ… wybrane niebezpieczne kategorie
+    // Sprawdź czy są wybrane niebezpieczne kategorie
     const dangerousSelected = (engine?.groups || [])
       .filter(g => selected.includes(g.id) && g.dangerous)
       .map(g => g.name);
     
-    let question = `UsunÄ…Ä‡ ${preview.files || 0} elementĂłw i odzyskaÄ‡ okoĹ‚o ${formatBytes(preview.bytes)}?
+    let question = `Usunąć ${preview.files || 0} elementów i odzyskać około ${formatBytes(preview.bytes)}?
 
-Zamknij przeglÄ…darki i aplikacje, ktĂłrych cache wybrano. Tej operacji nie moĹĽna cofnÄ…Ä‡.`;
+Zamknij przeglądarki i aplikacje, których cache wybrano. Tej operacji nie można cofnąć.`;
     
     if (dangerousSelected.length > 0) {
       question += `
 
-âš ď¸Ź UWAGA! Wybrano niebezpieczne kategorie:\n${dangerousSelected.join(', ')}
+⚠️ UWAGA! Wybrano niebezpieczne kategorie:\n${dangerousSelected.join(', ')}
 
-MoĹĽesz straciÄ‡ waĹĽne dane!`;
+Możesz stracić ważne dane!`;
     }
     
     if (!window.confirm(question)) return;
     const result = await api('cleaner_clean_start', selected, preview.id, true);
     if (!result?.success) {
-      showToast(result?.error || 'Nie udaĹ‚o siÄ™ rozpoczÄ…Ä‡ czyszczenia.', 'warning', 10000);
+      showToast(result?.error || 'Nie udało się rozpocząć czyszczenia.', 'warning', 10000);
       return;
     }
-    setTask({id:result.task_id,mode:'clean',active:true,status:'Przygotowanieâ€¦',progress:5});
+    setTask({id:result.task_id,mode:'clean',active:true,status:'Przygotowanie…',progress:5});
   };
 
   const startLargeFileScan = async () => {
     const result = await api('cleaner_large_files_start', largeFileMin);
     if (!result?.success) {
-      showToast(result?.error || 'Nie udaĹ‚o siÄ™ rozpoczÄ…Ä‡ wyszukiwania duĹĽych plikĂłw.', 'warning');
+      showToast(result?.error || 'Nie udało się rozpocząć wyszukiwania dużych plików.', 'warning');
       return;
     }
-    setLargeFileTask({id:result.task_id,active:true,status:'Przygotowanieâ€¦',progress:0,scanned_files:0,found_count:0,results:[]});
+    setLargeFileTask({id:result.task_id,active:true,status:'Przygotowanie…',progress:0,scanned_files:0,found_count:0,results:[]});
   };
 
   const abortLargeFileScan = async () => {
     if (!largeFileTask?.id) return;
     await api('cleaner_large_files_abort', largeFileTask.id);
-    setLargeFileTask(current => ({...(current || {}),status:'Anulowanieâ€¦'}));
+    setLargeFileTask(current => ({...(current || {}),status:'Anulowanie…'}));
   };
 
   const startDuplicateScan = async () => {
     const result = await api('cleaner_duplicates_start', duplicateMin);
     if (!result?.success) {
-      showToast(result?.error || 'Nie udaĹ‚o siÄ™ rozpoczÄ…Ä‡ wyszukiwania duplikatĂłw.', 'warning');
+      showToast(result?.error || 'Nie udało się rozpocząć wyszukiwania duplikatów.', 'warning');
       return;
     }
-    setDuplicateTask({id:result.task_id,active:true,status:'Grupowanie plikĂłw wedĹ‚ug rozmiaruâ€¦',stage:'sizes',progress:0,scanned_files:0,hashed_files:0,results:[]});
+    setDuplicateTask({id:result.task_id,active:true,status:'Grupowanie plików według rozmiaru…',stage:'sizes',progress:0,scanned_files:0,hashed_files:0,results:[]});
   };
 
   const scanGhosts = async () => {
@@ -4862,13 +4862,13 @@ MoĹĽesz straciÄ‡ waĹĽne dane!`;
     setGhostFilter('all');
     try {
       const result = await api('ghost_scan', true);
-      if (!result?.success) throw new Error(result?.error || 'Nie udaĹ‚o siÄ™ wykonaÄ‡ analizy.');
+      if (!result?.success) throw new Error(result?.error || 'Nie udało się wykonać analizy.');
       const items = Array.isArray(result.items) ? result.items : [];
       setGhostState({loading:false,scanned:true,items,counts:result.counts || {}});
-      showToast(items.length ? `Wykryto ${items.length} osieroconych elementĂłw. Nic nie usuniÄ™to.` : 'Nie wykryto ghostĂłw po programach.', items.length ? 'info' : 'success', 9000);
+      showToast(items.length ? `Wykryto ${items.length} osieroconych elementów. Nic nie usunięto.` : 'Nie wykryto ghostów po programach.', items.length ? 'info' : 'success', 9000);
     } catch (error) {
       setGhostState(current => ({...current,loading:false,scanned:true,error:error?.message}));
-      showToast(error?.message || 'Nie udaĹ‚o siÄ™ przeskanowaÄ‡ ghostĂłw.', 'warning');
+      showToast(error?.message || 'Nie udało się przeskanować ghostów.', 'warning');
     }
   };
 
@@ -4877,7 +4877,7 @@ MoĹĽesz straciÄ‡ waĹĽne dane!`;
     setGhostSelected(current => {
       if (current.includes(item.id)) return current.filter(id => id !== item.id);
       if (current.length >= 50) {
-        showToast('Jednorazowo moĹĽna usunÄ…Ä‡ maksymalnie 50 ghostĂłw.', 'warning');
+        showToast('Jednorazowo można usunąć maksymalnie 50 ghostów.', 'warning');
         return current;
       }
       return [...current, item.id];
@@ -4888,27 +4888,27 @@ MoĹĽesz straciÄ‡ waĹĽne dane!`;
     const certain = visibleGhostItems.filter(item => item.confidence === 'certain').slice(0, 50).map(item => item.id);
     setGhostSelected(certain);
     if (visibleGhostItems.filter(item => item.confidence === 'certain').length > 50) {
-      showToast('Zaznaczono pierwsze 50 pewnych wynikĂłw.', 'info');
+      showToast('Zaznaczono pierwsze 50 pewnych wyników.', 'info');
     }
   };
 
   const removeGhosts = async () => {
     if (!ghostSelected.length) return;
-    const question = `UsunÄ…Ä‡ ${ghostSelected.length} wybranych ghostĂłw?
+    const question = `Usunąć ${ghostSelected.length} wybranych ghostów?
 
-SkrĂłty i manifesty trafiÄ… do Kosza. Wpisy deinstalatorĂłw otrzymajÄ… kopiÄ™ zapasowÄ….`;
+Skróty i manifesty trafią do Kosza. Wpisy deinstalatorów otrzymają kopię zapasową.`;
     if (!window.confirm(question)) return;
     const result = await api('ghost_remove', ghostSelected, true);
     if (result?.backup_id) setGhostBackup(result.backup_id);
     const failures = (result?.results || []).filter(item => !item.success);
-    showToast(result?.message || 'ZakoĹ„czono usuwanie ghostĂłw.', failures.length ? 'warning' : 'success', 12000);
+    showToast(result?.message || 'Zakończono usuwanie ghostów.', failures.length ? 'warning' : 'success', 12000);
     await scanGhosts();
   };
 
   const restoreGhostBackup = async () => {
-    if (!ghostBackup || !window.confirm('PrzywrĂłciÄ‡ usuniÄ™te wpisy deinstalatorĂłw z ostatniej kopii?')) return;
+    if (!ghostBackup || !window.confirm('Przywrócić usunięte wpisy deinstalatorów z ostatniej kopii?')) return;
     const result = await api('ghost_restore', ghostBackup, true);
-    showToast(result?.message || result?.error || 'ZakoĹ„czono przywracanie.', result?.success ? 'success' : 'warning', 12000);
+    showToast(result?.message || result?.error || 'Zakończono przywracanie.', result?.success ? 'success' : 'warning', 12000);
     if (result?.success) setGhostBackup('');
     await scanGhosts();
   };
@@ -4916,11 +4916,11 @@ SkrĂłty i manifesty trafiÄ… do Kosza. Wpisy deinstalatorĂłw otrzymajÄ…
   const abortDuplicateScan = async () => {
     if (!duplicateTask?.id) return;
     await api('cleaner_duplicates_abort', duplicateTask.id);
-    setDuplicateTask(current => ({...(current || {}),status:'Anulowanieâ€¦'}));
+    setDuplicateTask(current => ({...(current || {}),status:'Anulowanie…'}));
   };
 
   if (loading) {
-    return <div className="cleaner-section"><div className="state-center"><div className="spinner"></div><p>Uruchamianie Cleaneraâ€¦</p></div></div>;
+    return <div className="cleaner-section"><div className="state-center"><div className="spinner"></div><p>Uruchamianie Cleanera…</p></div></div>;
   }
 
   return (
@@ -4928,23 +4928,23 @@ SkrĂłty i manifesty trafiÄ… do Kosza. Wpisy deinstalatorĂłw otrzymajÄ…
       <div className="cleaner-header">
         <div>
           <h2>Cleaner</h2>
-          <p>{engine?.available ? `Bezpieczne czyszczenie przez ${engine.engine}. Najpierw wykonaj analizÄ™.` : 'NarzÄ™dzia do porzÄ…dkowania plikĂłw i pozostaĹ‚oĹ›ci.'}</p>
+          <p>{engine?.available ? `Bezpieczne czyszczenie przez ${engine.engine}. Najpierw wykonaj analizę.` : 'Narzędzia do porządkowania plików i pozostałości.'}</p>
         </div>
         {engine?.available && <span className="cleaner-engine-badge">{Ic.check} Silnik gotowy</span>}
       </div>
 
       {engine?.available ? <div className="toast toast-info">
-        {Ic.info}<span>Cleaner nigdy nie wybiera haseĹ‚, cookies, historii, sesji ani kwarantanny antywirusa. Przed usuniÄ™ciem zawsze zobaczysz wynik analizy.</span>
-      </div> : <div className="toast toast-warning">{Ic.warn}<span>Nie znaleziono BleachBit â€” czyszczenie cache jest niedostÄ™pne, ale ghosty, duĹĽe pliki i duplikaty nadal dziaĹ‚ajÄ….</span></div>}
+        {Ic.info}<span>Cleaner nigdy nie wybiera haseł, cookies, historii, sesji ani kwarantanny antywirusa. Przed usunięciem zawsze zobaczysz wynik analizy.</span>
+      </div> : <div className="toast toast-warning">{Ic.warn}<span>Nie znaleziono BleachBit — czyszczenie cache jest niedostępne, ale ghosty, duże pliki i duplikaty nadal działają.</span></div>}
 
       {safetyMode === 'safe' && (
-        <div className="safe-mode-note">{Ic.shield}<span>Tryb bezpieczny ukrywa gĹ‚Ä™bokie czyszczenie i kategorie oznaczone jako ryzykowne. MoĹĽesz zmieniÄ‡ tryb w Ustawieniach.</span></div>
+        <div className="safe-mode-note">{Ic.shield}<span>Tryb bezpieczny ukrywa głębokie czyszczenie i kategorie oznaczone jako ryzykowne. Możesz zmienić tryb w Ustawieniach.</span></div>
       )}
 
       {engine?.available && <>
       <div style={{display:'flex',gap:'8px',marginBottom:'12px',flexWrap:'wrap'}}>
         <button className="btn btn-ghost" onClick={selectRecommended} disabled={task?.active}>
-          âś“ Zaznacz zalecane
+          ✓ Zaznacz zalecane
         </button>
         <button className="btn btn-ghost" onClick={selectAll} disabled={task?.active}>
           Zaznacz wszystkie
@@ -4966,7 +4966,7 @@ SkrĂłty i manifesty trafiÄ… do Kosza. Wpisy deinstalatorĂłw otrzymajÄ…
                 {group.recommended && <span style={{background:'rgba(16,185,129,.12)',borderColor:'rgba(16,185,129,.25)',color:'#a7f3d0'}}>ZALECANE</span>}
                 {group.dangerous && <span style={{background:'rgba(244,63,94,.15)',borderColor:'rgba(244,63,94,.35)',color:'#fca5a5'}}>NIEBEZPIECZNE</span>}
               </div>
-              <p>{group.available ? group.description : 'Ta kategoria nie zostaĹ‚a wykryta na tym komputerze.'}</p>
+              <p>{group.available ? group.description : 'Ta kategoria nie została wykryta na tym komputerze.'}</p>
             </div>
           </label>
         ))}
@@ -4980,24 +4980,24 @@ SkrĂłty i manifesty trafiÄ… do Kosza. Wpisy deinstalatorĂłw otrzymajÄ…
       )}
 
       {task && !task.active && !task.success && (
-        <div className="toast toast-warning">{Ic.warn}<span>{task.error || 'Nie udaĹ‚o siÄ™ wykonaÄ‡ operacji.'}</span></div>
+        <div className="toast toast-warning">{Ic.warn}<span>{task.error || 'Nie udało się wykonać operacji.'}</span></div>
       )}
 
       {preview && (
         <div className="cleaner-result">
           {selected.includes('recycle_bin') && (
             <div className="toast toast-warning" style={{marginBottom:'12px'}}>
-              {Ic.warn}<span>Uwaga: Rozmiar plikĂłw w Koszu moĹĽe byÄ‡ zawyĹĽony. Kosz nie zajmuje tyle miejsca na dysku (Windows kompresuje).</span>
+              {Ic.warn}<span>Uwaga: Rozmiar plików w Koszu może być zawyżony. Kosz nie zajmuje tyle miejsca na dysku (Windows kompresuje).</span>
             </div>
           )}
           <div className="cleaner-result-summary">
             <div><span>Znaleziono</span><strong>{formatBytes(preview.bytes)}</strong></div>
-            <div><span>ElementĂłw</span><strong>{preview.files || 0}</strong></div>
+            <div><span>Elementów</span><strong>{preview.files || 0}</strong></div>
             <div><span>Czas analizy</span><strong>{preview.elapsed_seconds || 0} s</strong></div>
           </div>
           {preview.entries?.length > 0 && (
             <details className="cleaner-details">
-              <summary>PokaĹĽ przykĹ‚adowe znalezione pliki ({Math.min(preview.entries.length, 80)})</summary>
+              <summary>Pokaż przykładowe znalezione pliki ({Math.min(preview.entries.length, 80)})</summary>
               <div className="cleaner-file-list">
                 {preview.entries.map((entry, index) => <div key={index}><span>{entry.path}</span><strong>{formatBytes(entry.size_bytes)}</strong></div>)}
               </div>
@@ -5011,25 +5011,25 @@ SkrĂłty i manifesty trafiÄ… do Kosza. Wpisy deinstalatorĂłw otrzymajÄ…
           {Ic.search} Analizuj wybrane
         </button>
         <button className="btn btn-uninstall" onClick={startClean} disabled={!preview || task?.active}>
-          {Ic.trash} WyczyĹ›Ä‡ po analizie
+          {Ic.trash} Wyczyść po analizie
         </button>
       </div>
       </>}
 
       <section className='ghost-cleaner-panel'>
         <div className='large-files-head'>
-          <div><h3>{Ic.search} Ghosty po programach</h3><p>Sprawdza deinstalatory, foldery, skrĂłty, autostart, usĹ‚ugi, zadania oraz wpisy Steam i Epic Games.</p></div>
+          <div><h3>{Ic.search} Ghosty po programach</h3><p>Sprawdza deinstalatory, foldery, skróty, autostart, usługi, zadania oraz wpisy Steam i Epic Games.</p></div>
           <div className='ghost-controls'>
             <button className='btn btn-primary' onClick={scanGhosts} disabled={ghostState.loading}>
-              {ghostState.loading ? <><span className='spinner'></span> Sprawdzamâ€¦</> : <>{Ic.search} Skanuj ghosty</>}
+              {ghostState.loading ? <><span className='spinner'></span> Sprawdzam…</> : <>{Ic.search} Skanuj ghosty</>}
             </button>
             {ghostState.items.length > 0 && <button className='btn btn-ghost' onClick={selectCertainGhosts} disabled={ghostState.loading}>Zaznacz pewne</button>}
           </div>
         </div>
-        <div className='toast toast-info duplicate-info'>{Ic.info}<span>Skaner niczego nie zaznacza ani nie usuwa automatycznie. UsĹ‚ugi, zadania i prawdopodobne foldery sÄ… dostÄ™pne dopiero w trybie zaawansowanym.</span></div>
-        {ghostState.loading && <div className='cleaner-progress'><div className='spinner'></div><div><strong>Sprawdzanie ghostĂłwâ€¦</strong><span>Programy, AppData, autostart, usĹ‚ugi, zadania, skrĂłty, Steam i Epic Games</span></div></div>}
+        <div className='toast toast-info duplicate-info'>{Ic.info}<span>Skaner niczego nie zaznacza ani nie usuwa automatycznie. Usługi, zadania i prawdopodobne foldery są dostępne dopiero w trybie zaawansowanym.</span></div>
+        {ghostState.loading && <div className='cleaner-progress'><div className='spinner'></div><div><strong>Sprawdzanie ghostów…</strong><span>Programy, AppData, autostart, usługi, zadania, skróty, Steam i Epic Games</span></div></div>}
         {ghostState.error && !ghostState.loading && <div className='toast toast-warning'>{Ic.warn}<span>{ghostState.error}</span></div>}
-        {ghostState.scanned && !ghostState.loading && !ghostState.items.length && !ghostState.error && <div className='state-center compact'>{Ic.check}<h3>Nie wykryto ghostĂłw</h3><p>Nie znaleziono pewnych osieroconych elementĂłw.</p></div>}
+        {ghostState.scanned && !ghostState.loading && !ghostState.items.length && !ghostState.error && <div className='state-center compact'>{Ic.check}<h3>Nie wykryto ghostów</h3><p>Nie znaleziono pewnych osieroconych elementów.</p></div>}
         {ghostState.items.length > 0 && <>
           <div className='ghost-summary'>
             <span>Znaleziono <strong>{ghostState.items.length}</strong></span>
@@ -5046,12 +5046,12 @@ SkrĂłty i manifesty trafiÄ… do Kosza. Wpisy deinstalatorĂłw otrzymajÄ…
           <div className='ghost-list'>
             {visibleGhostItems.map(item => {
               const locked = safetyMode === 'safe' && item.confidence !== 'certain';
-              const meta = GHOST_KIND_META[item.kind] || {label:'PozostaĹ‚oĹ›Ä‡',icon:Ic.layers};
+              const meta = GHOST_KIND_META[item.kind] || {label:'Pozostałość',icon:Ic.layers};
               return <label key={item.id} className={`ghost-row ${ghostSelected.includes(item.id) ? 'selected' : ''} ${locked ? 'locked' : ''}`}>
                 <input type='checkbox' checked={ghostSelected.includes(item.id)} disabled={locked || ghostState.loading} onChange={() => toggleGhost(item)} />
                 <span className='ghost-kind' title={meta.label}>{meta.icon}</span>
                 <div className='ghost-copy'>
-                  <strong>{item.name}</strong><span>{item.source}{item.size_bytes > 0 ? ` Â· ${formatBytes(item.size_bytes)}` : ''}</span><small>{item.details}</small>
+                  <strong>{item.name}</strong><span>{item.source}{item.size_bytes > 0 ? ` · ${formatBytes(item.size_bytes)}` : ''}</span><small>{item.details}</small>
                   <div className='ghost-badges'>
                     <span className={`confidence-badge ${item.confidence}`}>{item.confidence_label}</span>
                     {item.requires_admin && <span className='ghost-admin'>Administrator</span>}
@@ -5062,16 +5062,16 @@ SkrĂłty i manifesty trafiÄ… do Kosza. Wpisy deinstalatorĂłw otrzymajÄ…
             })}
           </div>
           <div className='cleaner-actions ghost-actions'>
-            <button className='btn btn-uninstall' onClick={removeGhosts} disabled={!ghostSelected.length || ghostState.loading}>{Ic.trash} PrzenieĹ› / usuĹ„ wybrane ({ghostSelected.length})</button>
+            <button className='btn btn-uninstall' onClick={removeGhosts} disabled={!ghostSelected.length || ghostState.loading}>{Ic.trash} Przenieś / usuń wybrane ({ghostSelected.length})</button>
             <button className='btn btn-ghost' onClick={() => setGhostSelected([])} disabled={!ghostSelected.length}>Odznacz</button>
           </div>
         </>}
-        {ghostBackup && <div className='ghost-undo'><span>{Ic.check} Kopia wpisĂłw rejestru zostaĹ‚a zapisana lokalnie.</span><button className='btn btn-ghost' onClick={restoreGhostBackup}>Cofnij wpisy rejestru</button></div>}
+        {ghostBackup && <div className='ghost-undo'><span>{Ic.check} Kopia wpisów rejestru została zapisana lokalnie.</span><button className='btn btn-ghost' onClick={restoreGhostBackup}>Cofnij wpisy rejestru</button></div>}
       </section>
 
       <section className="large-files-panel">
         <div className="large-files-head">
-          <div><h3>{Ic.file} DuĹĽe pliki do sprawdzenia</h3><p>Przeszukuje foldery Pobrane, Pulpit, Dokumenty, Wideo, Obrazy i Muzyka. Niczego nie usuwa.</p></div>
+          <div><h3>{Ic.file} Duże pliki do sprawdzenia</h3><p>Przeszukuje foldery Pobrane, Pulpit, Dokumenty, Wideo, Obrazy i Muzyka. Niczego nie usuwa.</p></div>
           <div className="large-files-controls">
             <label>Minimum
               <select className="sel" value={largeFileMin} onChange={event => setLargeFileMin(Number(event.target.value))} disabled={largeFileTask?.active}>
@@ -5087,25 +5087,25 @@ SkrĂłty i manifesty trafiÄ… do Kosza. Wpisy deinstalatorĂłw otrzymajÄ…
         {largeFileTask?.active && <div className="large-files-progress">
           <div className="large-files-progress-head"><strong>{largeFileTask.status}</strong><span>{largeFileTask.progress || 0}%</span></div>
           <div className="progress-track"><div style={{width:`${largeFileTask.progress || 0}%`}}></div></div>
-          <div className="large-files-progress-meta">Sprawdzono {Number(largeFileTask.scanned_files || 0).toLocaleString('pl-PL')} plikĂłw Â· znaleziono {largeFileTask.found_count || 0} Â· czas {largeFileTask.elapsed_seconds || 0} s</div>
+          <div className="large-files-progress-meta">Sprawdzono {Number(largeFileTask.scanned_files || 0).toLocaleString('pl-PL')} plików · znaleziono {largeFileTask.found_count || 0} · czas {largeFileTask.elapsed_seconds || 0} s</div>
           {largeFileTask.current_path && <div className="large-files-current">{largeFileTask.current_path}</div>}
         </div>}
         {largeFileTask && !largeFileTask.active && largeFileTask.error && <div className="toast toast-warning">{Ic.warn}<span>{largeFileTask.error}</span></div>}
         {largeFileTask && !largeFileTask.active && !largeFileTask.error && (
           largeFileTask.results?.length ? <>
-            <div className="large-files-summary"><strong>{largeFileTask.found_count || largeFileTask.results.length} plikĂłw</strong><span>Pokazano najwiÄ™ksze {Math.min(largeFileTask.results.length, 100)} Â· nic nie zostaĹ‚o usuniÄ™te</span></div>
+            <div className="large-files-summary"><strong>{largeFileTask.found_count || largeFileTask.results.length} plików</strong><span>Pokazano największe {Math.min(largeFileTask.results.length, 100)} · nic nie zostało usunięte</span></div>
             <div className="large-files-list">
               {largeFileTask.results.slice(0,100).map((file, index) => <div className="large-file-row" key={`${file.path}-${index}`}>
                 <span className="large-file-icon">{Ic.file}</span><div><strong>{file.name}</strong><span>{file.path}</span></div><b>{formatBytes(file.size_bytes)}</b>
               </div>)}
             </div>
-          </> : <div className="state-center compact">{Ic.check}<h3>Nie znaleziono duĹĽych plikĂłw</h3><p>W folderach uĹĽytkownika nie ma plikĂłw przekraczajÄ…cych wybrany rozmiar.</p></div>
+          </> : <div className="state-center compact">{Ic.check}<h3>Nie znaleziono dużych plików</h3><p>W folderach użytkownika nie ma plików przekraczających wybrany rozmiar.</p></div>
         )}
       </section>
 
       <section className="duplicate-files-panel">
         <div className="large-files-head">
-          <div><h3>{Ic.layers} DokĹ‚adne duplikaty plikĂłw</h3><p>Najpierw grupuje po rozmiarze, a nastÄ™pnie porĂłwnuje peĹ‚nÄ… zawartoĹ›Ä‡ SHA-256. Niczego nie usuwa.</p></div>
+          <div><h3>{Ic.layers} Dokładne duplikaty plików</h3><p>Najpierw grupuje po rozmiarze, a następnie porównuje pełną zawartość SHA-256. Niczego nie usuwa.</p></div>
           <div className="large-files-controls">
             <label>Minimum
               <select className="sel" value={duplicateMin} onChange={event => setDuplicateMin(Number(event.target.value))} disabled={duplicateTask?.active}>
@@ -5115,57 +5115,57 @@ SkrĂłty i manifesty trafiÄ… do Kosza. Wpisy deinstalatorĂłw otrzymajÄ…
             </label>
             {duplicateTask?.active ?
               <button className="btn btn-uninstall" onClick={abortDuplicateScan}>Anuluj</button> :
-              <button className="btn btn-primary" onClick={startDuplicateScan}>{Ic.search} Szukaj duplikatĂłw</button>}
+              <button className="btn btn-primary" onClick={startDuplicateScan}>{Ic.search} Szukaj duplikatów</button>}
           </div>
         </div>
-        <div className="toast toast-info duplicate-info">{Ic.info}<span>Identyczny hash oznacza identycznÄ… zawartoĹ›Ä‡. Wynik nie wybiera automatycznie, ktĂłrÄ… kopiÄ™ zachowaÄ‡.</span></div>
+        <div className="toast toast-info duplicate-info">{Ic.info}<span>Identyczny hash oznacza identyczną zawartość. Wynik nie wybiera automatycznie, którą kopię zachować.</span></div>
         {duplicateTask?.active && <div className="large-files-progress">
           <div className="large-files-progress-head"><strong>{duplicateTask.status}</strong><span>{duplicateTask.progress || 0}%</span></div>
           <div className="progress-track"><div style={{width:`${duplicateTask.progress || 0}%`}}></div></div>
-          <div className="large-files-progress-meta">Sprawdzono {Number(duplicateTask.scanned_files || 0).toLocaleString('pl-PL')} Â· zahashowano {Number(duplicateTask.hashed_files || 0).toLocaleString('pl-PL')} z {Number(duplicateTask.candidate_files || 0).toLocaleString('pl-PL')} kandydatĂłw Â· czas {duplicateTask.elapsed_seconds || 0} s</div>
+          <div className="large-files-progress-meta">Sprawdzono {Number(duplicateTask.scanned_files || 0).toLocaleString('pl-PL')} · zahashowano {Number(duplicateTask.hashed_files || 0).toLocaleString('pl-PL')} z {Number(duplicateTask.candidate_files || 0).toLocaleString('pl-PL')} kandydatów · czas {duplicateTask.elapsed_seconds || 0} s</div>
           {duplicateTask.current_path && <div className="large-files-current">{duplicateTask.current_path}</div>}
         </div>}
         {duplicateTask && !duplicateTask.active && duplicateTask.error && <div className="toast toast-warning">{Ic.warn}<span>{duplicateTask.error}</span></div>}
         {duplicateTask && !duplicateTask.active && !duplicateTask.error && !duplicateTask.cancelled && (
           duplicateTask.results?.length ? <>
-            <div className="large-files-summary"><strong>{duplicateTask.groups_count} grup Â· {duplicateTask.duplicate_files} dodatkowych kopii</strong><span>PowtarzajÄ…ce siÄ™ dane: okoĹ‚o {formatBytes(duplicateTask.wasted_bytes)}</span></div>
+            <div className="large-files-summary"><strong>{duplicateTask.groups_count} grup · {duplicateTask.duplicate_files} dodatkowych kopii</strong><span>Powtarzające się dane: około {formatBytes(duplicateTask.wasted_bytes)}</span></div>
             <div className="duplicate-groups-list">
               {duplicateTask.results.map((group, groupIndex) => <details className="duplicate-group" key={`${group.hash}-${groupIndex}`}>
-                <summary><span>{group.copies} identyczne pliki Â· {formatBytes(group.size_bytes)} kaĹĽdy</span><strong>{formatBytes(group.duplicate_bytes)} powtĂłrzeĹ„</strong></summary>
+                <summary><span>{group.copies} identyczne pliki · {formatBytes(group.size_bytes)} każdy</span><strong>{formatBytes(group.duplicate_bytes)} powtórzeń</strong></summary>
                 <div>{group.files.map((path, pathIndex) => <div className="duplicate-path" key={`${path}-${pathIndex}`}>{Ic.file}<span>{path}</span></div>)}</div>
               </details>)}
             </div>
-          </> : <div className="state-center compact">{Ic.check}<h3>Nie znaleziono dokĹ‚adnych duplikatĂłw</h3><p>W sprawdzonych folderach nie ma identycznych plikĂłw powyĹĽej wybranego progu.</p></div>
+          </> : <div className="state-center compact">{Ic.check}<h3>Nie znaleziono dokładnych duplikatów</h3><p>W sprawdzonych folderach nie ma identycznych plików powyżej wybranego progu.</p></div>
         )}
       </section>
     </div>
   );
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════
    Main App
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════════════════════ */
 const HARDWARE_SENSOR_META = {
-  Temperature:{label:'Temperatura',unit:'Â°C',digits:1},
-  Load:{label:'ObciÄ…ĹĽenie',unit:'%',digits:1},
+  Temperature:{label:'Temperatura',unit:'°C',digits:1},
+  Load:{label:'Obciążenie',unit:'%',digits:1},
   Control:{label:'Sterowanie',unit:'%',digits:1},
   Level:{label:'Poziom',unit:'%',digits:1},
-  Humidity:{label:'WilgotnoĹ›Ä‡',unit:'%',digits:1},
+  Humidity:{label:'Wilgotność',unit:'%',digits:1},
   Clock:{label:'Taktowanie',unit:'MHz',digits:0},
   Fan:{label:'Wentylator',unit:'RPM',digits:0},
   Power:{label:'Moc',unit:'W',digits:1},
-  Voltage:{label:'NapiÄ™cie',unit:'V',digits:2},
-  Current:{label:'NatÄ™ĹĽenie',unit:'A',digits:2},
+  Voltage:{label:'Napięcie',unit:'V',digits:2},
+  Current:{label:'Natężenie',unit:'A',digits:2},
   Data:{label:'Dane',unit:'GB',digits:2},
-  SmallData:{label:'PamiÄ™Ä‡',unit:'MB',digits:0},
+  SmallData:{label:'Pamięć',unit:'MB',digits:0},
   Throughput:{label:'Transfer',unit:'B/s',digits:0},
   Energy:{label:'Energia',unit:'mWh',digits:0},
-  Frequency:{label:'CzÄ™stotliwoĹ›Ä‡',unit:'Hz',digits:0},
+  Frequency:{label:'Częstotliwość',unit:'Hz',digits:0},
 };
 
 const HARDWARE_TYPE_LABELS = {
   Cpu:'Procesor',GpuNvidia:'Karta graficzna',GpuAmd:'Karta graficzna',GpuIntel:'Karta graficzna',
-  Memory:'PamiÄ™Ä‡',Storage:'Dysk',Motherboard:'PĹ‚yta gĹ‚Ăłwna',Controller:'Kontroler',
+  Memory:'Pamięć',Storage:'Dysk',Motherboard:'Płyta główna',Controller:'Kontroler',
   Battery:'Bateria',Psu:'Zasilacz',PowerMonitor:'Pomiar zasilania'
 };
 
@@ -5179,7 +5179,7 @@ function hardwareDeviceIcon(type) {
 }
 function formatHardwareBytes(bytes) {
   const value = Number(bytes);
-  if (!Number.isFinite(value) || value <= 0) return 'â€”';
+  if (!Number.isFinite(value) || value <= 0) return '—';
   const units = ['B','KB','MB','GB','TB','PB'];
   const unitIndex = Math.min(Math.floor(Math.log(value) / Math.log(1024)), units.length - 1);
   const scaled = value / (1024 ** unitIndex);
@@ -5189,7 +5189,7 @@ function formatHardwareBytes(bytes) {
 function formatHardwareValue(sensor) {
   const meta = HARDWARE_SENSOR_META[sensor.type] || {unit:'',digits:1};
   const value = Number(sensor.value);
-  if (!Number.isFinite(value)) return 'â€”';
+  if (!Number.isFinite(value)) return '—';
   if (sensor.type === 'Throughput') {
     if (value >= 1024 ** 3) return `${(value / 1024 ** 3).toFixed(1)} GB/s`;
     if (value >= 1024 ** 2) return `${(value / 1024 ** 2).toFixed(1)} MB/s`;
@@ -5215,17 +5215,17 @@ class HardwareMonitorErrorBoundary extends React.Component {
     return {hasError:true,message:error?.message || String(error)};
   }
   componentDidCatch(error, info) {
-    console.error('BĹ‚Ä…d widoku Monitoring:', error, info);
+    console.error('Błąd widoku Monitoring:', error, info);
     api('report_frontend_error', error?.message || String(error), error?.stack || '', info?.componentStack || '').catch(() => {});
   }
   render() {
     if (this.state.hasError) {
       return <div className="state-center hardware-monitor-fallback">
         {Ic.warn}
-        <h3>Nie udaĹ‚o siÄ™ wyĹ›wietliÄ‡ monitoringu</h3>
-        <p>Widok zostaĹ‚ bezpiecznie zatrzymany. Dane komputera nie zostaĹ‚y zmienione.</p>
-        {this.state.message && <small className="hardware-error-code">BĹ‚Ä…d: {this.state.message}</small>}
-        <button className="btn btn-primary" onClick={() => window.location.reload()}>{Ic.refresh} OdĹ›wieĹĽ aplikacjÄ™</button>
+        <h3>Nie udało się wyświetlić monitoringu</h3>
+        <p>Widok został bezpiecznie zatrzymany. Dane komputera nie zostały zmienione.</p>
+        {this.state.message && <small className="hardware-error-code">Błąd: {this.state.message}</small>}
+        <button className="btn btn-primary" onClick={() => window.location.reload()}>{Ic.refresh} Odśwież aplikację</button>
       </div>;
     }
     return this.props.children;
@@ -5245,9 +5245,9 @@ function HardwareMonitorSection({ showToast, isActive }) {
     try {
       const result = await api('hardware_monitor_data', force);
       if (result?.success) setState({loading:false,data:result,error:null});
-      else setState(current => ({loading:false,data:current.data,error:result?.error || 'Nie udaĹ‚o siÄ™ odczytaÄ‡ czujnikĂłw.'}));
+      else setState(current => ({loading:false,data:current.data,error:result?.error || 'Nie udało się odczytać czujników.'}));
     } catch (error) {
-      setState(current => ({loading:false,data:current.data,error:error?.message || 'Nie udaĹ‚o siÄ™ odczytaÄ‡ czujnikĂłw.'}));
+      setState(current => ({loading:false,data:current.data,error:error?.message || 'Nie udało się odczytać czujników.'}));
     } finally {
       requestRef.current = false;
     }
@@ -5261,10 +5261,10 @@ function HardwareMonitorSection({ showToast, isActive }) {
       setSmartState({
         loading:false,
         data:result || null,
-        error:result?.success ? null : (result?.error || 'Nie udaĹ‚o siÄ™ odczytaÄ‡ kondycji dyskĂłw.')
+        error:result?.success ? null : (result?.error || 'Nie udało się odczytać kondycji dysków.')
       });
     } catch (error) {
-      setSmartState(current => ({loading:false,data:current.data,error:error?.message || 'Nie udaĹ‚o siÄ™ odczytaÄ‡ kondycji dyskĂłw.'}));
+      setSmartState(current => ({loading:false,data:current.data,error:error?.message || 'Nie udało się odczytać kondycji dysków.'}));
     } finally {
       smartRequestRef.current = false;
     }
@@ -5292,24 +5292,24 @@ function HardwareMonitorSection({ showToast, isActive }) {
       const result = await api('hardware_monitor_restart');
       if (result?.success) {
         setState({loading:false,data:result,error:null});
-        showToast('Monitoring podzespoĹ‚Ăłw zostaĹ‚ odĹ›wieĹĽony.', 'success');
+        showToast('Monitoring podzespołów został odświeżony.', 'success');
       } else {
-        setState(current => ({...current,loading:false,error:result?.error || 'Nie udaĹ‚o siÄ™ uruchomiÄ‡ monitoringu.'}));
+        setState(current => ({...current,loading:false,error:result?.error || 'Nie udało się uruchomić monitoringu.'}));
       }
     } catch (error) {
-      setState(current => ({...current,loading:false,error:error?.message || 'Nie udaĹ‚o siÄ™ uruchomiÄ‡ monitoringu.'}));
+      setState(current => ({...current,loading:false,error:error?.message || 'Nie udało się uruchomić monitoringu.'}));
     }
   };
 
   const restartAsAdmin = async () => {
-    if (!window.confirm('UruchomiÄ‡ aplikacjÄ™ ponownie jako administrator? MoĹĽe to udostÄ™pniÄ‡ dodatkowe temperatury i czujniki pĹ‚yty gĹ‚Ăłwnej.')) return;
+    if (!window.confirm('Uruchomić aplikację ponownie jako administrator? Może to udostępnić dodatkowe temperatury i czujniki płyty głównej.')) return;
     const result = await api('restart_as_admin', true);
-    if (!result?.success) showToast(result?.message || 'Nie udaĹ‚o siÄ™ uruchomiÄ‡ aplikacji jako administrator.', 'warning', 10000);
+    if (!result?.success) showToast(result?.message || 'Nie udało się uruchomić aplikacji jako administrator.', 'warning', 10000);
   };
 
   const openGSmartControl = async () => {
     const result = await api('open_gsmartcontrol');
-    if (!result?.success) showToast(result?.message || 'Nie udaĹ‚o siÄ™ otworzyÄ‡ GSmartControl.', 'warning', 9000);
+    if (!result?.success) showToast(result?.message || 'Nie udało się otworzyć GSmartControl.', 'warning', 9000);
   };
 
   const hardware = (state.data?.hardware || []).map(device => ({
@@ -5331,7 +5331,7 @@ function HardwareMonitorSection({ showToast, isActive }) {
   const dashboardCards = [
     {key:'cpu',icon:Ic.cpu,label:'Procesor',device:cpu,temperature:findSensor(cpu,'Temperature',/package|core/i),load:findSensor(cpu,'Load',/total/i),accent:'cyan'},
     {key:'gpu',icon:Ic.gpu,label:'Karta graficzna',device:gpu,temperature:findSensor(gpu,'Temperature',/core/i),load:findSensor(gpu,'Load',/core/i),accent:'violet'},
-    {key:'ram',icon:Ic.memory,label:'PamiÄ™Ä‡ RAM',device:memory,temperature:null,load:findSensor(memory,'Load',/memory/i),accent:'emerald'},
+    {key:'ram',icon:Ic.memory,label:'Pamięć RAM',device:memory,temperature:null,load:findSensor(memory,'Load',/memory/i),accent:'emerald'},
   ];
 
   const toggleExpanded = id => setExpanded(current => {
@@ -5346,18 +5346,18 @@ function HardwareMonitorSection({ showToast, isActive }) {
         <div className="hardware-monitor-hero-icon">{Ic.thermometer}</div>
         <div className="hardware-monitor-hero-copy">
           <span className="home-eyebrow">Libre Hardware Monitor {state.data?.version || '0.9.6'}</span>
-          <h2>Temperatury i obciÄ…ĹĽenie podzespoĹ‚Ăłw</h2>
-          <p>Odczyt lokalny z czujnikĂłw komputera, automatycznie odĹ›wieĹĽany co 2 sekundy.</p>
+          <h2>Temperatury i obciążenie podzespołów</h2>
+          <p>Odczyt lokalny z czujników komputera, automatycznie odświeżany co 2 sekundy.</p>
         </div>
         <div className="hardware-monitor-actions">
-          <span className={`live-badge ${state.error ? 'error' : 'active'}`}><i></i>{state.error ? 'Problem z odczytem' : 'Na ĹĽywo'}</span>
-          <button className="btn btn-ghost" onClick={restartMonitor} disabled={state.loading}>{Ic.refresh} OdĹ›wieĹĽ</button>
+          <span className={`live-badge ${state.error ? 'error' : 'active'}`}><i></i>{state.error ? 'Problem z odczytem' : 'Na żywo'}</span>
+          <button className="btn btn-ghost" onClick={restartMonitor} disabled={state.loading}>{Ic.refresh} Odśwież</button>
         </div>
       </div>
 
       {!state.data?.admin && (
         <div className="hardware-admin-note">
-          {Ic.info}<div><strong>Tryb standardowy</strong><span>NiektĂłre temperatury procesora i pĹ‚yty gĹ‚Ăłwnej mogÄ… wymagaÄ‡ uprawnieĹ„ administratora.</span></div>
+          {Ic.info}<div><strong>Tryb standardowy</strong><span>Niektóre temperatury procesora i płyty głównej mogą wymagać uprawnień administratora.</span></div>
           <button className="btn btn-ghost" onClick={restartAsAdmin}>Uruchom jako administrator</button>
         </div>
       )}
@@ -5365,12 +5365,12 @@ function HardwareMonitorSection({ showToast, isActive }) {
       {state.error && <div className="toast toast-warning hardware-monitor-error">{Ic.warn}<span>{state.error}</span></div>}
 
       {state.loading && !state.data ? (
-        <div className="state-center"><div className="spinner"></div><h3>Uruchamianie czujnikĂłwâ€¦</h3><p>Pierwszy odczyt moĹĽe potrwaÄ‡ kilka sekund.</p></div>
+        <div className="state-center"><div className="spinner"></div><h3>Uruchamianie czujników…</h3><p>Pierwszy odczyt może potrwać kilka sekund.</p></div>
       ) : (
         <>
           <div className="hardware-dashboard-head">
-            <div><span className="home-eyebrow">PodglÄ…d wydajnoĹ›ci</span><h3>NajwaĹĽniejsze parametry</h3></div>
-            <small>WartoĹ›ci zmieniajÄ… siÄ™ automatycznie</small>
+            <div><span className="home-eyebrow">Podgląd wydajności</span><h3>Najważniejsze parametry</h3></div>
+            <small>Wartości zmieniają się automatycznie</small>
           </div>
           <div className="hardware-performance-grid">
             {dashboardCards.map(item => {
@@ -5381,22 +5381,22 @@ function HardwareMonitorSection({ showToast, isActive }) {
                 <div className="hardware-performance-top">
                   <span className="hardware-performance-icon">{item.icon}</span>
                   <div><span>{item.label}</span><h3>{item.device?.name || 'Nie wykryto'}</h3></div>
-                  <span className="hardware-health-dot" title={level === 'normal' ? 'W normie' : 'PodwyĹĽszona wartoĹ›Ä‡'}></span>
+                  <span className="hardware-health-dot" title={level === 'normal' ? 'W normie' : 'Podwyższona wartość'}></span>
                 </div>
                 <div className="hardware-performance-values">
-                  <div><span>ObciÄ…ĹĽenie</span><strong>{item.load ? formatHardwareValue(item.load) : 'â€”'}</strong></div>
-                  <div><span>{item.temperature ? 'Temperatura' : 'Stan'}</span><strong className={item.temperature ? hardwareTemperatureClass(item.temperature.value) : ''}>{item.temperature ? formatHardwareValue(item.temperature) : item.device ? 'Aktywna' : 'â€”'}</strong></div>
+                  <div><span>Obciążenie</span><strong>{item.load ? formatHardwareValue(item.load) : '—'}</strong></div>
+                  <div><span>{item.temperature ? 'Temperatura' : 'Stan'}</span><strong className={item.temperature ? hardwareTemperatureClass(item.temperature.value) : ''}>{item.temperature ? formatHardwareValue(item.temperature) : item.device ? 'Aktywna' : '—'}</strong></div>
                 </div>
-                <div className="hardware-load-track" aria-label={`ObciÄ…ĹĽenie ${loadValue.toFixed(0)}%`}>
+                <div className="hardware-load-track" aria-label={`Obciążenie ${loadValue.toFixed(0)}%`}>
                   <span style={{width:`${loadValue}%`}}></span>
                 </div>
-                <div className="hardware-performance-foot"><span>0%</span><span>{loadValue < 60 ? 'Niskie uĹĽycie' : loadValue < 85 ? 'Ĺšrednie uĹĽycie' : 'Wysokie uĹĽycie'}</span><span>100%</span></div>
+                <div className="hardware-performance-foot"><span>0%</span><span>{loadValue < 60 ? 'Niskie użycie' : loadValue < 85 ? 'Średnie użycie' : 'Wysokie użycie'}</span><span>100%</span></div>
               </section>;
             })}
           </div>
 
           <div className="hardware-devices-head">
-            <div><h3>Wszystkie podzespoĹ‚y</h3><p>{hardware.length} urzÄ…dzeĹ„ z aktywnymi czujnikami</p></div>
+            <div><h3>Wszystkie podzespoły</h3><p>{hardware.length} urządzeń z aktywnymi czujnikami</p></div>
             {state.data?.timestamp && <span>Ostatni odczyt: {new Date(state.data.timestamp).toLocaleTimeString('pl-PL')}</span>}
           </div>
 
@@ -5407,7 +5407,7 @@ function HardwareMonitorSection({ showToast, isActive }) {
                 <div className="hardware-device-head">
                   <div className="hardware-device-symbol">{hardwareDeviceIcon(device.type)}</div>
                   <div><span>{HARDWARE_TYPE_LABELS[device.type] || device.type}</span><h3>{device.name}</h3></div>
-                  <span className="sensor-count">{device.sensors.length} czujnikĂłw</span>
+                  <span className="sensor-count">{device.sensors.length} czujników</span>
                 </div>
                 <div className="hardware-sensor-list">
                   {shown.map((sensor, sensorIndex) => <div className="hardware-sensor-row" key={`${sensor.id}-${sensorIndex}`}>
@@ -5416,29 +5416,29 @@ function HardwareMonitorSection({ showToast, isActive }) {
                   </div>)}
                 </div>
                 {device.sensors.length > 8 && <button className="hardware-expand-btn" onClick={() => toggleExpanded(device.id)}>
-                  {expanded.has(device.id) ? 'PokaĹĽ mniej' : `PokaĹĽ ukryte (${device.sensors.length})`}
+                  {expanded.has(device.id) ? 'Pokaż mniej' : `Pokaż ukryte (${device.sensors.length})`}
                 </button>}
               </section>;
             })}
-          </div> : <div className="state-center compact">{Ic.warn}<h3>Nie znaleziono aktywnych czujnikĂłw</h3><p>SprĂłbuj uruchomiÄ‡ aplikacjÄ™ jako administrator.</p></div>}
+          </div> : <div className="state-center compact">{Ic.warn}<h3>Nie znaleziono aktywnych czujników</h3><p>Spróbuj uruchomić aplikację jako administrator.</p></div>}
         </>
       )}
 
       <section className="smart-disk-section">
         <div className="smart-disk-heading">
           <div>
-            <span className="home-eyebrow">GSmartControl Â· smartctl {smartState.data?.version || '7.4'}</span>
-            <h3>Kondycja dyskĂłw S.M.A.R.T.</h3>
-            <p>Stan noĹ›nikĂłw, temperatura, zuĹĽycie pamiÄ™ci i waĹĽne ostrzeĹĽenia.</p>
+            <span className="home-eyebrow">GSmartControl · smartctl {smartState.data?.version || '7.4'}</span>
+            <h3>Kondycja dysków S.M.A.R.T.</h3>
+            <p>Stan nośników, temperatura, zużycie pamięci i ważne ostrzeżenia.</p>
           </div>
           <div className="smart-disk-actions">
-            <button className="btn btn-ghost" onClick={() => loadSmartDisks(true)} disabled={smartState.loading}>{Ic.refresh} SprawdĹş ponownie</button>
+            <button className="btn btn-ghost" onClick={() => loadSmartDisks(true)} disabled={smartState.loading}>{Ic.refresh} Sprawdź ponownie</button>
             {smartState.data?.gsmartcontrol_available && <button className="btn btn-ghost" onClick={openGSmartControl}>{Ic.settings} Zaawansowana diagnostyka</button>}
           </div>
         </div>
 
         {smartState.loading && !smartState.data ? (
-          <div className="state-center compact"><div className="spinner"></div><h3>Sprawdzanie dyskĂłwâ€¦</h3><p>Odczyt S.M.A.R.T. moĹĽe potrwaÄ‡ kilka sekund.</p></div>
+          <div className="state-center compact"><div className="spinner"></div><h3>Sprawdzanie dysków…</h3><p>Odczyt S.M.A.R.T. może potrwać kilka sekund.</p></div>
         ) : smartState.error ? (
           <div className="toast toast-warning hardware-monitor-error">{Ic.warn}<span>{smartState.error}</span></div>
         ) : (smartState.data?.disks || []).length ? (
@@ -5455,20 +5455,20 @@ function HardwareMonitorSection({ showToast, isActive }) {
                   <span className={`smart-health-badge ${disk.health_status || 'unknown'}`}>{disk.health_label || 'Brak oceny'}</span>
                 </div>
                 <div className="smart-disk-metrics">
-                  <div><span>Temperatura</span><strong className={Number.isFinite(temperature) ? hardwareTemperatureClass(temperature) : ''}>{Number.isFinite(temperature) ? `${temperature} Â°C` : 'â€”'}</strong></div>
-                  <div><span>PozostaĹ‚a ĹĽywotnoĹ›Ä‡</span><strong>{hasLife ? `${life}%` : disk.smart_passed === true ? 'OK' : 'â€”'}</strong></div>
-                  <div><span>Czas pracy</span><strong>{Number.isFinite(Number(disk.power_on_hours)) ? `${Number(disk.power_on_hours).toLocaleString('pl-PL')} h` : 'â€”'}</strong></div>
-                  <div><span>PojemnoĹ›Ä‡</span><strong>{Number(disk.capacity_bytes) > 0 ? formatHardwareBytes(disk.capacity_bytes) : 'â€”'}</strong></div>
+                  <div><span>Temperatura</span><strong className={Number.isFinite(temperature) ? hardwareTemperatureClass(temperature) : ''}>{Number.isFinite(temperature) ? `${temperature} °C` : '—'}</strong></div>
+                  <div><span>Pozostała żywotność</span><strong>{hasLife ? `${life}%` : disk.smart_passed === true ? 'OK' : '—'}</strong></div>
+                  <div><span>Czas pracy</span><strong>{Number.isFinite(Number(disk.power_on_hours)) ? `${Number(disk.power_on_hours).toLocaleString('pl-PL')} h` : '—'}</strong></div>
+                  <div><span>Pojemność</span><strong>{Number(disk.capacity_bytes) > 0 ? formatHardwareBytes(disk.capacity_bytes) : '—'}</strong></div>
                 </div>
-                {hasLife && <div className="smart-life-track" aria-label={`PozostaĹ‚a ĹĽywotnoĹ›Ä‡ ${life}%`}><span style={{width:`${life}%`}}></span></div>}
+                {hasLife && <div className="smart-life-track" aria-label={`Pozostała żywotność ${life}%`}><span style={{width:`${life}%`}}></span></div>}
                 {issues.length ? <div className="smart-issue-list">{issues.map((issue,index) => <div className={issue.level || 'warning'} key={`${disk.id}-${index}`}>{issue.level === 'critical' ? Ic.warn : Ic.info}<span>{issue.text}</span></div>)}</div>
-                  : <div className="smart-disk-ok">{Ic.check}<span>Nie wykryto istotnych ostrzeĹĽeĹ„ S.M.A.R.T.</span></div>}
+                  : <div className="smart-disk-ok">{Ic.check}<span>Nie wykryto istotnych ostrzeżeń S.M.A.R.T.</span></div>}
               </article>;
             })}
           </div>
-        ) : <div className="state-center compact">{Ic.hdd}<h3>Nie wykryto dostÄ™pnych danych S.M.A.R.T.</h3><p>NiektĂłre kontrolery USB lub RAID wymagajÄ… uruchomienia jako administrator.</p></div>}
+        ) : <div className="state-center compact">{Ic.hdd}<h3>Nie wykryto dostępnych danych S.M.A.R.T.</h3><p>Niektóre kontrolery USB lub RAID wymagają uruchomienia jako administrator.</p></div>}
 
-        {!!smartState.data?.unavailable?.length && <div className="smart-unavailable-note">{Ic.info}<span>{smartState.data.unavailable.length} urzÄ…dzenie(a) nie udostÄ™pniĹ‚y danych. Uruchomienie jako administrator moĹĽe pomĂłc.</span></div>}
+        {!!smartState.data?.unavailable?.length && <div className="smart-unavailable-note">{Ic.info}<span>{smartState.data.unavailable.length} urządzenie(a) nie udostępniły danych. Uruchomienie jako administrator może pomóc.</span></div>}
       </section>
     </div>
   );
@@ -5492,8 +5492,8 @@ function App() {
   const [updateNotificationShown, setUpdateNotificationShown] = useState(false);
   const [safetyMode, setSafetyMode] = useState('safe');
 
-  // CiÄ™ĹĽsze moduĹ‚y uruchamiaj dopiero przy pierwszym otwarciu. Raz otwarty
-  // moduĹ‚ pozostaje zamontowany, wiÄ™c zachowuje wyniki i trwajÄ…ce zadania.
+  // Cięższe moduły uruchamiaj dopiero przy pierwszym otwarciu. Raz otwarty
+  // moduł pozostaje zamontowany, więc zachowuje wyniki i trwające zadania.
   useEffect(() => {
     setMountedTabs(current => {
       if (current.has(activeTab)) return current;
@@ -5533,19 +5533,19 @@ function App() {
   const changeSafetyMode = async mode => {
     if (mode === safetyMode) return;
     if (mode === 'advanced' && !window.confirm(
-      'Tryb zaawansowany pokaĹĽe trwaĹ‚e usuwanie, gĹ‚Ä™bokie czyszczenie i bardziej ryzykowne zmiany systemu.\\n\\nWĹ‚Ä…czaj je tylko wtedy, gdy rozumiesz skutki. KontynuowaÄ‡?'
+      'Tryb zaawansowany pokaże trwałe usuwanie, głębokie czyszczenie i bardziej ryzykowne zmiany systemu.\\n\\nWłączaj je tylko wtedy, gdy rozumiesz skutki. Kontynuować?'
 
     )) return;
     const result = await api('save_ui_preferences', {safety_mode: mode});
     if (result?.success) {
       setSafetyMode(mode);
-      showToast(mode === 'safe' ? 'WĹ‚Ä…czono tryb bezpieczny.' : 'WĹ‚Ä…czono tryb zaawansowany.', mode === 'safe' ? 'success' : 'warning');
+      showToast(mode === 'safe' ? 'Włączono tryb bezpieczny.' : 'Włączono tryb zaawansowany.', mode === 'safe' ? 'success' : 'warning');
     } else {
-      showToast('Nie udaĹ‚o siÄ™ zapisaÄ‡ trybu bezpieczeĹ„stwa.', 'warning');
+      showToast('Nie udało się zapisać trybu bezpieczeństwa.', 'warning');
     }
   };
 
-  // SprawdĹş aktualizacje przy starcie aplikacji
+  // Sprawdź aktualizacje przy starcie aplikacji
   useEffect(() => {
     if (!RELEASE_UPDATES_ENABLED) return undefined;
     const checkUpdates = async () => {
@@ -5556,11 +5556,11 @@ function App() {
           setUpdateNotificationShown(true);
         }
       } catch (err) {
-        console.error('BĹ‚Ä…d sprawdzania aktualizacji:', err);
+        console.error('Błąd sprawdzania aktualizacji:', err);
       }
     };
     
-    // SprawdĹş po 3 sekundach od uruchomienia
+    // Sprawdź po 3 sekundach od uruchomienia
     const timer = setTimeout(checkUpdates, 3000);
     return () => clearTimeout(timer);
   }, []);
@@ -5569,17 +5569,17 @@ function App() {
     if (!updateInfo?.download_url) return;
     const started = await api('download_update_start', updateInfo.download_url, updateInfo.sha256 || '', true);
     if (!started?.success) {
-      showToast(started?.error || 'Nie udaĹ‚o siÄ™ rozpoczÄ…Ä‡ pobierania.', 'warning', 12000);
+      showToast(started?.error || 'Nie udało się rozpocząć pobierania.', 'warning', 12000);
       return;
     }
-    setUpdateDownload({active:true,progress:0,status:'ĹÄ…czenie z serweremâ€¦',downloaded_bytes:0,total_bytes:0});
+    setUpdateDownload({active:true,progress:0,status:'Łączenie z serwerem…',downloaded_bytes:0,total_bytes:0});
     try {
       while (true) {
         await new Promise(resolve => setTimeout(resolve, 500));
         const current = await api('download_update_progress');
         setUpdateDownload(current);
         if (!current.active) {
-          showToast(current.ready ? 'Aktualizacja zostaĹ‚a pobrana i zweryfikowana. Kliknij â€žZainstaluj terazâ€ť.' : current.error || 'Pobieranie nie powiodĹ‚o siÄ™.', current.ready ? 'success' : 'warning', 12000);
+          showToast(current.ready ? 'Aktualizacja została pobrana i zweryfikowana. Kliknij „Zainstaluj teraz”.' : current.error || 'Pobieranie nie powiodło się.', current.ready ? 'success' : 'warning', 12000);
           break;
         }
       }
@@ -5591,16 +5591,16 @@ function App() {
 
   const abortUpdateDownload = async () => {
     await api('download_update_abort');
-    setUpdateDownload(current => ({...(current || {}),status:'Anulowanieâ€¦'}));
+    setUpdateDownload(current => ({...(current || {}),status:'Anulowanie…'}));
   };
 
   const installDownloadedUpdate = async () => {
     if (!updateDownload?.ready || !updateDownload?.verified_path) return;
-    if (!window.confirm(`ZainstalowaÄ‡ wersjÄ™ ${updateInfo?.latest_version || ''}?
+    if (!window.confirm(`Zainstalować wersję ${updateInfo?.latest_version || ''}?
 
-Aplikacja zostanie zamkniÄ™ta, a Windows uruchomi zweryfikowany instalator.`)) return;
+Aplikacja zostanie zamknięta, a Windows uruchomi zweryfikowany instalator.`)) return;
     const result = await api('install_update', updateDownload.verified_path);
-    if (!result?.success) showToast(result?.error || 'Nie udaĹ‚o siÄ™ uruchomiÄ‡ instalatora.', 'warning', 12000);
+    if (!result?.success) showToast(result?.error || 'Nie udało się uruchomić instalatora.', 'warning', 12000);
   };
 
   const startAIAutoScan = async () => {
@@ -5609,21 +5609,21 @@ Aplikacja zostanie zamkniÄ™ta, a Windows uruchomi zweryfikowany instalator.`)
     setAutoScanning(true);
     setAiChatOpen(true);
     
-    // Wykryj co skanowaÄ‡ na podstawie aktualnej zakĹ‚adki
+    // Wykryj co skanować na podstawie aktualnej zakładki
     let scanMessage = '';
     let scanData = {};
     
     if (activeTab === 'drives') {
-      scanMessage = 'đź¤– AI skanuje dyski... To moĹĽe potrwaÄ‡ 30-60 sekund.';
+      scanMessage = '🤖 AI skanuje dyski... To może potrwać 30-60 sekund.';
       scanData = { type: 'drives', folders };
     } else if (activeTab === 'autostart') {
-      scanMessage = 'đź¤– AI analizuje programy w autostarcie...';
+      scanMessage = '🤖 AI analizuje programy w autostarcie...';
       scanData = { type: 'autostart' };
     } else if (activeTab === 'cleaner') {
-      scanMessage = 'đź¤– AI analizuje Cleaner...';
+      scanMessage = '🤖 AI analizuje Cleaner...';
       scanData = { type: 'cleaner' };
     } else {
-      scanMessage = `đź¤– AI analizuje zakĹ‚adkÄ™ ${activeTab}...`;
+      scanMessage = `🤖 AI analizuje zakładkę ${activeTab}...`;
       scanData = { type: activeTab };
     }
     
@@ -5632,14 +5632,14 @@ Aplikacja zostanie zamkniÄ™ta, a Windows uruchomi zweryfikowany instalator.`)
     try {
       const result = await api('ai_auto_scan_tab', activeTab, JSON.stringify(scanData));
       
-      // PrzekaĹĽ wynik do chatu AI
+      // Przekaż wynik do chatu AI
       if (aiChatRef.current) {
         aiChatRef.current.addScanResult(result);
       }
       
-      showToast('âś… AI Auto-Scan zakoĹ„czony! Zobacz rekomendacje w chacie.', 'success');
+      showToast('✅ AI Auto-Scan zakończony! Zobacz rekomendacje w chacie.', 'success');
     } catch (err) {
-      showToast('âťŚ BĹ‚Ä…d podczas AI Auto-Scan: ' + (err.message || 'nieznany bĹ‚Ä…d'), 'warning');
+      showToast('❌ Błąd podczas AI Auto-Scan: ' + (err.message || 'nieznany błąd'), 'warning');
     } finally {
       setAutoScanning(false);
     }
@@ -5653,7 +5653,7 @@ Aplikacja zostanie zamkniÄ™ta, a Windows uruchomi zweryfikowany instalator.`)
         const result = await api('ask_ai_folder_card', action.folder.path, JSON.stringify(folders));
         action.onResult?.(result);
       } catch {
-        action.onResult?.({success:false, comment:'BĹ‚Ä…d poĹ‚Ä…czenia z AI.'});
+        action.onResult?.({success:false, comment:'Błąd połączenia z AI.'});
       }
     }
     if (action.type === 'auto-scan') startAIAutoScan();
@@ -5664,7 +5664,7 @@ Aplikacja zostanie zamkniÄ™ta, a Windows uruchomi zweryfikowany instalator.`)
     try {
       let consent = await api('get_ai_consent');
       console.log('AI consent:', consent);
-      // Jednorazowa migracja starego wyboru z pamiÄ™ci okna do ustawieĹ„ aplikacji.
+      // Jednorazowa migracja starego wyboru z pamięci okna do ustawień aplikacji.
       if (!consent?.accepted && window.localStorage.getItem('smart-assistant-ai-consent') === 'yes') {
         await api('set_ai_consent', true);
         window.localStorage.removeItem('smart-assistant-ai-consent');
@@ -5685,8 +5685,8 @@ Aplikacja zostanie zamkniÄ™ta, a Windows uruchomi zweryfikowany instalator.`)
       setAiConsentOpen(true);
     } catch {
       setSettingsOpen(true);
-      showToast('Nie udaĹ‚o siÄ™ przygotowaÄ‡ AI. SprawdĹş ustawienia.', 'warning', 10000);
-      action.onResult?.({success:false, comment:'Nie udaĹ‚o siÄ™ przygotowaÄ‡ AI.'});
+      showToast('Nie udało się przygotować AI. Sprawdź ustawienia.', 'warning', 10000);
+      action.onResult?.({success:false, comment:'Nie udało się przygotować AI.'});
     }
   };
 
@@ -5696,8 +5696,8 @@ Aplikacja zostanie zamkniÄ™ta, a Windows uruchomi zweryfikowany instalator.`)
     setAiConsentOpen(false);
     const saved = await api('set_ai_consent', true);
     if (!saved?.success) {
-      showToast('Nie udaĹ‚o siÄ™ zapisaÄ‡ wyboru AI.', 'warning', 10000);
-      action?.onResult?.({success:false, comment:'Nie udaĹ‚o siÄ™ zapisaÄ‡ ustawienia AI.'});
+      showToast('Nie udało się zapisać wyboru AI.', 'warning', 10000);
+      action?.onResult?.({success:false, comment:'Nie udało się zapisać ustawienia AI.'});
       return;
     }
     window.localStorage.removeItem('smart-assistant-ai-consent');
@@ -5708,12 +5708,12 @@ Aplikacja zostanie zamkniÄ™ta, a Windows uruchomi zweryfikowany instalator.`)
       action?.onResult?.({success:false, comment:readiness?.message});
       return;
     }
-    showToast(`âś… ${readiness.message}`, 'success');
+    showToast(`✅ ${readiness.message}`, 'success');
     runAIAction(action);
   };
 
   const cancelAIConsent = () => {
-    pendingAIAction.current?.onResult?.({success:false, comment:'Analiza AI zostaĹ‚a anulowana.'});
+    pendingAIAction.current?.onResult?.({success:false, comment:'Analiza AI została anulowana.'});
     pendingAIAction.current = null;
     setAiConsentOpen(false);
   };
@@ -5723,14 +5723,14 @@ Aplikacja zostanie zamkniÄ™ta, a Windows uruchomi zweryfikowany instalator.`)
   const handleAIAutoScan = () => requestAIUse({type:'auto-scan'});
 
   const navigationGroups = [
-    {id:'home', label:'GĹ‚Ăłwna', description:'Podsumowanie komputera', icon:Ic.home, defaultTab:'home',
+    {id:'home', label:'Główna', description:'Podsumowanie komputera', icon:Ic.home, defaultTab:'home',
       tabs:[{id:'home',label:'Pulpit',icon:Ic.home}]},
-    {id:'storage', label:'Dyski i porzÄ…dki', description:'Miejsce, pliki i Cleaner', icon:Ic.disc, defaultTab:'drives',
-      tabs:[{id:'drives',label:'Analiza dyskĂłw',icon:Ic.disc},{id:'cleaner',label:'Cleaner i pliki',icon:Ic.trash}]},
-    {id:'security', label:'BezpieczeĹ„stwo', description:'Skaner, kwarantanna, historia', icon:Ic.shield, defaultTab:'security',
+    {id:'storage', label:'Dyski i porządki', description:'Miejsce, pliki i Cleaner', icon:Ic.disc, defaultTab:'drives',
+      tabs:[{id:'drives',label:'Analiza dysków',icon:Ic.disc},{id:'cleaner',label:'Cleaner i pliki',icon:Ic.trash}]},
+    {id:'security', label:'Bezpieczeństwo', description:'Skaner, kwarantanna, historia', icon:Ic.shield, defaultTab:'security',
       tabs:[{id:'security',label:'Skaner',icon:Ic.shield},{id:'quarantine',label:'Kwarantanna',icon:Ic.box},{id:'history',label:'Historia',icon:Ic.layers}]},
     {id:'system', label:'System', description:'Start, zasilanie i sterowniki', icon:Ic.settings, defaultTab:'autostart',
-      tabs:[{id:'autostart',label:'Autostart',icon:Ic.spark},{id:'processes',label:'Aplikacje w tle',icon:Ic.layers},{id:'shutdown',label:'WyĹ‚Ä…czanie',icon:Ic.power},{id:'optimize',label:'Optymalizacja',icon:Ic.spark},{id:'drivers',label:'Sterowniki',icon:Ic.settings},{id:'hardware',label:'Monitoring',icon:Ic.thermometer}]},
+      tabs:[{id:'autostart',label:'Autostart',icon:Ic.spark},{id:'processes',label:'Aplikacje w tle',icon:Ic.layers},{id:'shutdown',label:'Wyłączanie',icon:Ic.power},{id:'optimize',label:'Optymalizacja',icon:Ic.spark},{id:'drivers',label:'Sterowniki',icon:Ic.settings},{id:'hardware',label:'Monitoring',icon:Ic.thermometer}]},
     {id:'apps', label:'Programy', description:'Polecane aplikacje', icon:Ic.box, defaultTab:'apps',
       tabs:[{id:'apps',label:'Polecane programy',icon:Ic.box}]},
   ];
@@ -5776,7 +5776,7 @@ Aplikacja zostanie zamkniÄ™ta, a Windows uruchomi zweryfikowany instalator.`)
               <span className="brand-edition">MACIEK</span>
               <span style={{fontSize:'.66rem',color:'var(--t3)',fontWeight:700}}>v{APP_VERSION}</span>
             </div>
-            <span className="brand-subtitle">Centrum bezpieczeĹ„stwa i porzÄ…dkĂłw Windows</span>
+            <span className="brand-subtitle">Centrum bezpieczeństwa i porządków Windows</span>
           </div>
         </div>
         <div className="nav-right">
@@ -5785,14 +5785,14 @@ Aplikacja zostanie zamkniÄ™ta, a Windows uruchomi zweryfikowany instalator.`)
             onClick={() => aiChatOpen ? setAiChatOpen(false) : requestAIUse({type:'chat'})}
             style={{background: aiChatOpen ? 'rgba(99,102,241,.2)' : ''}}
           >
-            {Ic.robot} AI Asystent {aiChatOpen ? 'âś“' : ''}
+            {Ic.robot} AI Asystent {aiChatOpen ? '✓' : ''}
           </button>
           <button 
             className="btn btn-ghost"
             style={{background:'linear-gradient(135deg,#f59e0b,#f97316)',color:'#fff',fontWeight:600}}
             onClick={handleAIAutoScan}
           >
-            đź¤– AI Auto-Scan
+            🤖 AI Auto-Scan
           </button>
           <button 
             className="btn btn-ghost"
@@ -5820,7 +5820,7 @@ Aplikacja zostanie zamkniÄ™ta, a Windows uruchomi zweryfikowany instalator.`)
               </>
             ) : (
               <>
-                <span style={{fontSize: '1.5rem'}}>đź‘¤</span>
+                <span style={{fontSize: '1.5rem'}}>👤</span>
                 <span style={{fontSize: '.9rem'}}>Konto</span>
               </>
             )}
@@ -5835,13 +5835,13 @@ Aplikacja zostanie zamkniÄ™ta, a Windows uruchomi zweryfikowany instalator.`)
           <button 
             className="btn btn-ghost"
             onClick={() => {
-              // OtwĂłrz stronÄ™ zgĹ‚aszania bĹ‚Ä™dĂłw
+              // Otwórz stronę zgłaszania błędów
               api('open_bug_report_page');
             }}
-            title="ZgĹ‚oĹ› bĹ‚Ä…d lub sugestiÄ™"
+            title="Zgłoś błąd lub sugestię"
             style={{color:'#fbbf24'}}
           >
-            đź›
+            🐛
           </button>
         </div>
       </nav>
@@ -5872,24 +5872,24 @@ Aplikacja zostanie zamkniÄ™ta, a Windows uruchomi zweryfikowany instalator.`)
               fontSize:'1.4rem',
               flexShrink:0
             }}>
-              đźŽ‰
+              🎉
             </div>
             <div>
               <div style={{fontWeight:700,fontSize:'1.05rem',marginBottom:'4px'}}>
-                DostÄ™pna nowa wersja v{updateInfo.latest_version}!
+                Dostępna nowa wersja v{updateInfo.latest_version}!
               </div>
               <div style={{fontSize:'.85rem',color:'var(--t2)'}}>
-                Aktualna wersja: v{updateInfo.current_version} â€˘ Wydana: {updateInfo.release_date}
+                Aktualna wersja: v{updateInfo.current_version} • Wydana: {updateInfo.release_date}
               </div>
               {updateInfo.changelog && updateInfo.changelog.length > 0 && (
                 <div style={{fontSize:'.8rem',color:'var(--t2)',marginTop:'6px'}}>
-                  <strong>NowoĹ›ci:</strong> {updateInfo.changelog.slice(0,2).join(', ')}
+                  <strong>Nowości:</strong> {updateInfo.changelog.slice(0,2).join(', ')}
                   {updateInfo.changelog.length > 2 && '...'}
                 </div>
               )}
               {updateDownload && (
                 <div className="update-progress-box">
-                  <div><strong>{updateDownload.status || 'Pobieranieâ€¦'}</strong><span>{updateDownload.progress || 0}%</span></div>
+                  <div><strong>{updateDownload.status || 'Pobieranie…'}</strong><span>{updateDownload.progress || 0}%</span></div>
                   <div className="progress-track"><div style={{width:`${updateDownload.progress || 0}%`}}></div></div>
                   <small>{Math.round((updateDownload.downloaded_bytes || 0) / 1048576)} MB{updateDownload.total_bytes ? ` z ${Math.round(updateDownload.total_bytes / 1048576)} MB` : ''}</small>
                   {updateDownload.error && <small className="update-error">{updateDownload.error}</small>}
@@ -5906,7 +5906,7 @@ Aplikacja zostanie zamkniÄ™ta, a Windows uruchomi zweryfikowany instalator.`)
               <button className="btn btn-uninstall" onClick={abortUpdateDownload} style={{whiteSpace:'nowrap'}}>Anuluj pobieranie</button>
             ) : (
               <button className="btn btn-primary" onClick={startUpdateDownload} style={{whiteSpace:'nowrap'}}>
-                {Ic.download} Pobierz aktualizacjÄ™
+                {Ic.download} Pobierz aktualizację
               </button>
             )}
             <button 
@@ -5915,14 +5915,14 @@ Aplikacja zostanie zamkniÄ™ta, a Windows uruchomi zweryfikowany instalator.`)
               disabled={updateDownload?.active}
               style={{whiteSpace:'nowrap'}}
             >
-              PĂłĹşniej
+              Później
             </button>
           </div>
         </div>
       )}
 
-      {/* GĹ‚Ăłwna nawigacja grupuje funkcje, zamiast pokazywaÄ‡ kilkanaĹ›cie maĹ‚ych zakĹ‚adek. */}
-      <nav className="primary-navigation" aria-label="GĹ‚Ăłwne sekcje">
+      {/* Główna nawigacja grupuje funkcje, zamiast pokazywać kilkanaście małych zakładek. */}
+      <nav className="primary-navigation" aria-label="Główne sekcje">
         {navigationGroups.map(group => (
           <button key={group.id} className={`primary-navigation-item ${activeNavigation.id === group.id ? 'active' : ''}`}
             onClick={() => setActiveTab(group.defaultTab)}>
@@ -5956,7 +5956,7 @@ Aplikacja zostanie zamkniÄ™ta, a Windows uruchomi zweryfikowany instalator.`)
         </div>
       )}
 
-      {/* ModuĹ‚ Ĺ‚aduje siÄ™ przy pierwszym wejĹ›ciu, a pĂłĹşniej zachowuje swĂłj stan. */}
+      {/* Moduł ładuje się przy pierwszym wejściu, a później zachowuje swój stan. */}
       {isTabMounted('home') && <div style={{display: activeTab === 'home' ? 'block' : 'none'}}>
         <HomeSection onNavigate={setActiveTab} />
       </div>}
@@ -6025,7 +6025,7 @@ function ProcessManagerSection({ showToast, safetyMode='safe' }) {
       setProcesses(r.processes || []);
       setKeep(new Set(r.keep_apps || []));
     } catch {
-      showToast('Nie udaĹ‚o siÄ™ odczytaÄ‡ procesĂłw.', 'warning');
+      showToast('Nie udało się odczytać procesów.', 'warning');
     } finally {
       setLoading(false);
     }
@@ -6054,7 +6054,7 @@ function ProcessManagerSection({ showToast, safetyMode='safe' }) {
 
   const closeOthers = async () => {
     const selected = closableProcesses;
-    if (!selected.length || !window.confirm('ZamknÄ…Ä‡ wybrane aplikacje? Najpierw zapisz swojÄ… pracÄ™.')) return;
+    if (!selected.length || !window.confirm('Zamknąć wybrane aplikacje? Najpierw zapisz swoją pracę.')) return;
     const r = await api(
       'system_manager_close',
       selected.map(p => ({
@@ -6069,16 +6069,16 @@ function ProcessManagerSection({ showToast, safetyMode='safe' }) {
     setProcesses(r.processes || []);
     const closed = (r.results || []).filter(item => item.success).length;
     if (closed > 0) {
-      showToast(`ZamkniÄ™to ${closed} ${closed === 1 ? 'grupÄ™' : 'grupy'} aplikacji.`, 'success');
+      showToast(`Zamknięto ${closed} ${closed === 1 ? 'grupę' : 'grupy'} aplikacji.`, 'success');
     } else {
-      showToast('Nie udaĹ‚o siÄ™ zamknÄ…Ä‡ wybranych aplikacji.', 'warning');
+      showToast('Nie udało się zamknąć wybranych aplikacji.', 'warning');
     }
   };
 
   const closeOne = async p => {
     if (p.protected || keep.has(p.name)) return;
     const label = p.description || p.product || p.name;
-    if (!window.confirm(`Czy zamknÄ…Ä‡ program "${label}"?`)) return;
+    if (!window.confirm(`Czy zamknąć program "${label}"?`)) return;
     const r = await api('system_manager_close', [{
       pid: p.pid,
       pids: Array.isArray(p.pids) ? p.pids : [p.pid],
@@ -6087,11 +6087,11 @@ function ProcessManagerSection({ showToast, safetyMode='safe' }) {
     }], safetyMode === 'advanced', true);
     setProcesses(r.processes || []);
     const closed = (r.results || []).some(item => item.success);
-    showToast(closed ? 'ZamkniÄ™to program.' : 'Nie udaĹ‚o siÄ™ zamknÄ…Ä‡ programu.', closed ? 'success' : 'warning');
+    showToast(closed ? 'Zamknięto program.' : 'Nie udało się zamknąć programu.', closed ? 'success' : 'warning');
   };
 
   const badgeLabel = p =>
-    `${p.count > 1 ? `Ă—${p.count} Â· ` : ''}${p.protected ? 'Chroniony' : keep.has(p.name) ? 'Zostaw' : 'Do zamkniÄ™cia'}`;
+    `${p.count > 1 ? `×${p.count} · ` : ''}${p.protected ? 'Chroniony' : keep.has(p.name) ? 'Zostaw' : 'Do zamknięcia'}`;
 
   return (
     <div className="section-wrap process-manager-wrap">
@@ -6101,25 +6101,25 @@ function ProcessManagerSection({ showToast, safetyMode='safe' }) {
             <span className="process-manager-title-icon">{Ic.layers}</span>
             <span>Aplikacje w tle</span>
           </h2>
-          <p>Wybierz programy, ktĂłre majÄ… pozostaÄ‡ uruchomione.</p>
+          <p>Wybierz programy, które mają pozostać uruchomione.</p>
         </div>
-        <button className="btn btn-ghost process-refresh-btn" onClick={load} disabled={loading}>OdĹ›wieĹĽ</button>
+        <button className="btn btn-ghost process-refresh-btn" onClick={load} disabled={loading}>Odśwież</button>
       </div>
       <div className="panel process-manager-panel">
         <div className="process-toolbar">
           <div className="process-toolbar-meta">
-            <strong>{loading ? 'Odczytywanieâ€¦' : `${visibleProcesses.length} grup`}</strong>
-            {!loading && <span>{totalInstances} {totalInstances === 1 ? 'proces' : 'procesĂłw'}</span>}
-            {!loading && hiddenCount > 0 && <span className="process-hidden-note">Â· {hiddenCount} ukrytych</span>}
+            <strong>{loading ? 'Odczytywanie…' : `${visibleProcesses.length} grup`}</strong>
+            {!loading && <span>{totalInstances} {totalInstances === 1 ? 'proces' : 'procesów'}</span>}
+            {!loading && hiddenCount > 0 && <span className="process-hidden-note">· {hiddenCount} ukrytych</span>}
           </div>
           <div className="process-toolbar-actions">
             {!loading && hiddenCount > 0 && (
               <button className="btn btn-ghost process-toggle-btn" onClick={() => setShowAll(value => !value)}>
-                {showAll ? 'Ukryj pomocnicze' : `PokaĹĽ ukryte (${hiddenInstances})`}
+                {showAll ? 'Ukryj pomocnicze' : `Pokaż ukryte (${hiddenInstances})`}
               </button>
             )}
             <button className="btn btn-primary process-close-btn" onClick={closeOthers} disabled={loading || !closableProcesses.length}>
-              Zamknij pozostaĹ‚e
+              Zamknij pozostałe
             </button>
           </div>
         </div>
@@ -6131,7 +6131,7 @@ function ProcessManagerSection({ showToast, safetyMode='safe' }) {
                   <input type="checkbox" checked={keep.has(p.name)} disabled={p.protected} onChange={() => toggle(p.name)} />
                   <span className="process-main">
                     <strong>{p.description || p.product || p.name}</strong>
-                    <small>{p.name}{p.count > 1 ? ` Â· Ă—${p.count}` : ''} Â· {p.memory_mb} MB</small>
+                    <small>{p.name}{p.count > 1 ? ` · ×${p.count}` : ''} · {p.memory_mb} MB</small>
                   </span>
                   <span className={`process-badge${p.protected ? ' protected' : keep.has(p.name) ? ' kept' : ''}`}>{badgeLabel(p)}</span>
                   <button type="button" className="btn process-row-close" disabled={p.protected || keep.has(p.name)} onClick={event => { event.stopPropagation(); closeOne(p); }}>Zamknij</button>
@@ -6139,7 +6139,7 @@ function ProcessManagerSection({ showToast, safetyMode='safe' }) {
               ))}
             </div>
           ) : (
-            <div className="process-empty">Nie znaleziono dodatkowych aplikacji dziaĹ‚ajÄ…cych w tle.</div>
+            <div className="process-empty">Nie znaleziono dodatkowych aplikacji działających w tle.</div>
           )
         )}
       </div>
